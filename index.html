@@ -37,15 +37,18 @@
         radial-gradient(circle at 20% 65%, rgba(168,85,247,0.07), transparent 40%);
       color: var(--text);
       font-family: var(--font-body);
-      padding: 12px;
+      padding: 10px 0 92px 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       min-height: 100vh;
+      overflow-x: hidden;
     }
-    .app-wrap { width: 100%; max-width: 465px; display: flex; flex-direction: column; gap: 16px; padding-bottom: 32px; }
-    .brand-bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px; }
+    .app-header {
+      width: 100%; max-width: 465px; padding: 4px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
     .brand-title { font-family: var(--font-title); font-size: 24px; font-weight: 800; letter-spacing: 2px; color: #FFFFFF; }
     .live-pill {
       font-size: 12px; font-weight: 700; color: var(--muted);
@@ -53,6 +56,19 @@
       padding: 4px 10px; border-radius: 99px; display: inline-flex; align-items: center; gap: 6px;
     }
     .live-pill.on { color: #6EE7B7; border-color: rgba(52,211,153,0.45); background: rgba(52,211,153,0.12); }
+
+    /* Carrusel horizontal con scroll-snap */
+    .swipe-container {
+      width: 100%; max-width: 465px;
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .swipe-container::-webkit-scrollbar { display: none; }
+    .tab-pane {
+      min-width: 100%; width: 100%; flex-shrink: 0;
+      scroll-snap-align: start; padding: 0 12px;
+    }
+
     .section-card {
       background: var(--glass-card);
       border-radius: 18px;
@@ -63,7 +79,7 @@
       flex-direction: column;
       gap: 13px;
     }
-    .sec-header { display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; }
+    .sec-header { display: flex; align-items: center; justify-content: space-between; }
     .sec-title-wrap { display: flex; align-items: center; gap: 10px; }
     .sec-icon { font-size: 18px; }
     .sec-title { font-family: var(--font-title); font-size: 19.5px; font-weight: 700; letter-spacing: 0.6px; }
@@ -72,14 +88,12 @@
       color: #D1D5DB; font-size: 13.5px; font-weight: 700; min-width: 25px; height: 25px;
       border-radius: 99px; display: inline-flex; align-items: center; justify-content: center; padding: 0 7px;
     }
-    .header-right { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #FFFFFF; }
-    .chev { color: var(--muted); font-size: 14px; }
-    .collapsed .chev { transform: rotate(-90deg); }
-    .collapsed .sec-body { display: none; }
+    .header-right { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #FFFFFF; }
     .sec-body { display: flex; flex-direction: column; gap: 12px; }
-    .label-caps { font-size: 13.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.5px; }
+    .label-caps { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.5px; }
     .label-sm { font-size: 13.5px; font-weight: 700; color: var(--sub); }
     .label-muted { font-size: 13.5px; color: var(--muted); }
+
     .days-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .day-btn {
       background: var(--glass-surface); color: var(--muted); border: 1px solid var(--glass-border-soft);
@@ -115,7 +129,13 @@
     .chip.active-blue { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.8); color: var(--sky); font-weight: 700; }
     .chip.active-purple { background: rgba(168,85,247,0.18); border-color: rgba(168,85,247,0.8); color: #E9D5FF; font-weight: 700; }
     .chip.active-green { background: rgba(52,211,153,0.16); border-color: rgba(52,211,153,0.8); color: #6EE7B7; font-weight: 700; }
-    .catalog-scroll { max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding-right: 4px; }
+    .btn-hist {
+      background: var(--glass-surface); border: 1px solid var(--glass-border-soft); color: var(--sub);
+      border-radius: 99px; padding: 4px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-hist.active { background: rgba(56,189,248,0.16); border-color: var(--sky); color: var(--sky); }
+
+    .catalog-scroll { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding-right: 4px; }
     .dish-item { padding: 9px 0; border-bottom: 1px solid var(--glass-border-soft); display: flex; flex-direction: column; gap: 10px; }
     .dish-item:last-child { border-bottom: none; }
     .dish-item.expanded { background: rgba(255,255,255,0.045); border: 1px solid rgba(56,189,248,0.7); border-radius: 13px; padding: 13px; }
@@ -156,7 +176,7 @@
       border: 1px solid var(--glass-border-soft); box-shadow: var(--glass-highlight); border-radius: 13px;
       padding: 12px 13px; display: flex; align-items: center; gap: 12px;
     }
-    .item-card.done { opacity: 0.65; }
+    .item-card.done { opacity: 0.72; }
     .chk-box {
       width: 22px; height: 22px; border-radius: 6px; border: 1.6px solid var(--muted); background: rgba(255,255,255,0.03);
       cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
@@ -172,7 +192,12 @@
     .thumb-box img { width: 100%; height: 100%; object-fit: cover; }
     .item-main { flex: 1; min-width: 0; }
     .item-title { font-size: 15px; font-weight: 700; color: #FFFFFF; word-break: break-word; line-height: 1.3; }
-    .item-card.done .item-title { text-decoration: line-through; color: var(--muted); font-weight: 400; }
+    .item-link {
+      font-size: 15px; font-weight: 700; color: #E9D5FF; text-decoration: none;
+      border-bottom: 1px dashed rgba(168,85,247,0.65); word-break: break-word; line-height: 1.35; display: inline-block;
+    }
+    .item-link:hover { color: #FFFFFF; border-bottom-color: #FFFFFF; }
+    .item-card.done .item-title, .item-card.done .item-link { text-decoration: line-through; color: var(--muted); font-weight: 400; border-bottom: none; }
     .item-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 4px; font-size: 13px; color: var(--muted); }
     .price-txt { color: #FBBF24; font-weight: 700; font-size: 13.5px; }
     .who-badge {
@@ -222,6 +247,30 @@
     }
     .cal-day-title { font-family: var(--font-title); font-size: 14.5px; font-weight: 700; color: var(--sky); }
     .cal-row { font-size: 13.5px; color: #E5E7EB; }
+
+    /* Barra de navegación inferior fija (Liquid Glass) */
+    .bottom-nav {
+      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 20px); max-width: 445px;
+      background: rgba(14, 16, 21, 0.92);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 10px 30px rgba(0,0,0,0.85);
+      border-radius: 18px; padding: 6px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; z-index: 90;
+    }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; border-radius: 12px;
+      padding: 6px 2px; color: var(--muted); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-family: var(--font-body); font-size: 11px; font-weight: 700;
+    }
+    .nav-btn .nav-ico { font-size: 17px; line-height: 1; }
+    .nav-btn.active {
+      background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.16);
+      color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+    }
+
     #loader {
       position: fixed; top: 10px; right: 14px; background: rgba(16,29,54,0.9); border: 1px solid var(--sky);
       color: var(--sky); font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 99px; display: none; z-index: 99;
@@ -231,98 +280,129 @@
 <body>
   <div id="loader">Guardando...</div>
 
-  <div class="app-wrap">
-    <div class="brand-bar">
-      <span class="brand-title">FVS</span>
-      <span class="live-pill" id="live-pill">● Conectando...</span>
-    </div>
+  <div class="app-header">
+    <span class="brand-title">FVS</span>
+    <span class="live-pill" id="live-pill">● Conectando...</span>
+  </div>
 
-    <div id="api-warning" class="warn-box" style="display:none;"></div>
+  <div id="api-warning" class="warn-box" style="display:none;width:calc(100% - 24px);max-width:441px;"></div>
 
-    <div class="section-card" id="sec-cal">
-      <div class="sec-header" onclick="toggleSection('sec-cal')">
-        <div class="sec-title-wrap">
-          <span class="sec-icon" style="color:#38BDF8;">📅</span>
-          <span class="sec-title">CALENDARIO</span>
-          <span class="badge-count" id="cal-count">0</span>
+  <div class="swipe-container" id="swipe-container">
+    <!-- TAB 0: CALENDARIO -->
+    <div class="tab-pane">
+      <div class="section-card">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-icon" style="color:#38BDF8;">📅</span>
+            <span class="sec-title">CALENDARIO</span>
+            <span class="badge-count" id="cal-count">0</span>
+          </div>
+          <div class="header-right"><span style="color:var(--muted);font-size:13.5px;">Semana</span></div>
         </div>
-        <div class="header-right"><span style="color:var(--muted);font-size:14px;">Semana</span><span class="chev">▼</span></div>
-      </div>
-      <div class="sec-body" id="cal-body"></div>
-    </div>
-
-    <div class="section-card" id="sec-menu">
-      <div class="sec-header" onclick="toggleSection('sec-menu')">
-        <div class="sec-title-wrap">
-          <span class="sec-icon" style="color:#F59E0B;">🍴</span>
-          <span class="sec-title">MENÚ</span>
-          <span class="badge-count" id="menu-count">0</span>
-        </div>
-        <div class="header-right"><span class="chev">▼</span></div>
-      </div>
-      <div class="sec-body">
-        <div class="label-caps">DÍA BASE</div>
-        <div class="days-strip" id="menu-days-strip"></div>
-        <div class="added-title">YA AÑADIDO EN CALENDARIO</div>
-        <div id="menu-added-list" style="display:flex;flex-direction:column;gap:7px;"></div>
-        <input type="text" class="search-input" id="menu-search" placeholder="Buscar plato o ingrediente..." oninput="renderMenuCatalog()" />
-        <div class="chips-row" id="menu-prot-chips"></div>
-        <div class="chips-row" id="menu-tipo-chips"></div>
-        <div class="label-caps" style="margin-top:3px;">PLATOS ELEGIBLES</div>
-        <div class="catalog-scroll" id="menu-catalog-list"></div>
-        <div id="menu-form-container"></div>
+        <div class="sec-body" id="cal-body"></div>
       </div>
     </div>
 
-    <div class="section-card" id="sec-compras">
-      <div class="sec-header" onclick="toggleSection('sec-compras')">
-        <div class="sec-title-wrap">
-          <span class="sec-icon" style="color:#A855F7;">🛒</span>
-          <span class="sec-title">COMPRAS</span>
-          <span class="badge-count" id="compras-count">0</span>
+    <!-- TAB 1: MENÚ -->
+    <div class="tab-pane">
+      <div class="section-card">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-icon" style="color:#F59E0B;">🍴</span>
+            <span class="sec-title">MENÚ</span>
+            <span class="badge-count" id="menu-count">0</span>
+          </div>
         </div>
-        <div class="header-right"><span id="compras-total">S/ 0.00</span><span class="chev">▼</span></div>
-      </div>
-      <div class="sec-body">
-        <div class="chips-row" id="compras-filter-chips"></div>
-        <div id="compras-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-        <div id="compras-form-container"></div>
+        <div class="sec-body">
+          <div class="label-caps">DÍA BASE</div>
+          <div class="days-strip" id="menu-days-strip"></div>
+          <div class="added-title" id="menu-added-title">YA AÑADIDO EN CALENDARIO</div>
+          <div id="menu-added-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+          <input type="text" class="search-input" id="menu-search" placeholder="Buscar plato o ingrediente (sin tildes)..." oninput="renderMenuCatalog()" />
+          <div class="chips-row" id="menu-prot-chips"></div>
+          <div class="chips-row" id="menu-tipo-chips"></div>
+          <div class="label-caps" style="margin-top:3px;">PLATOS ELEGIBLES</div>
+          <div class="catalog-scroll" id="menu-catalog-list"></div>
+          <div id="menu-form-container"></div>
+        </div>
       </div>
     </div>
 
-    <div class="section-card" id="sec-pendientes">
-      <div class="sec-header" onclick="toggleSection('sec-pendientes')">
-        <div class="sec-title-wrap">
-          <span class="sec-icon" style="color:#34D399;">☑</span>
-          <span class="sec-title">PENDIENTES</span>
-          <span class="badge-count" id="pend-count">0</span>
+    <!-- TAB 2: COMPRAS -->
+    <div class="tab-pane">
+      <div class="section-card">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-icon" style="color:#A855F7;">🛒</span>
+            <span class="sec-title">COMPRAS</span>
+            <span class="badge-count" id="compras-count">0</span>
+          </div>
+          <div class="header-right">
+            <span id="compras-total">S/ 0.00</span>
+            <button class="btn-hist" id="compras-hist-btn" onclick="toggleComprasHistory()">📜 Historial (0)</button>
+          </div>
         </div>
-        <div class="header-right"><span class="chev">▼</span></div>
-      </div>
-      <div class="sec-body">
-        <div class="chips-row" id="pend-filter-chips"></div>
-        <div id="pend-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-        <div id="pend-form-container"></div>
+        <div class="sec-body">
+          <div class="chips-row" id="compras-filter-chips"></div>
+          <div id="compras-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="compras-form-container"></div>
+        </div>
       </div>
     </div>
 
-    <div class="section-card" id="sec-gastos">
-      <div class="sec-header" onclick="toggleSection('sec-gastos')">
-        <div class="sec-title-wrap">
-          <span class="sec-icon" style="color:#38BDF8;">⚡</span>
-          <span class="sec-title">GASTOS CORRIENTES</span>
+    <!-- TAB 3: PENDIENTES -->
+    <div class="tab-pane">
+      <div class="section-card">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-icon" style="color:#34D399;">☑</span>
+            <span class="sec-title">PENDIENTES</span>
+            <span class="badge-count" id="pend-count">0</span>
+          </div>
+          <div class="header-right">
+            <button class="btn-hist" id="pend-hist-btn" onclick="togglePendHistory()">📜 Historial (0)</button>
+          </div>
         </div>
-        <div class="header-right"><span id="gastos-total">Mes: S/ 0.00</span><span class="chev">▼</span></div>
+        <div class="sec-body">
+          <div class="chips-row" id="pend-filter-chips"></div>
+          <div id="pend-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="pend-form-container"></div>
+        </div>
       </div>
-      <div class="sec-body">
-        <div id="gastos-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-        <div id="gastos-form-container"></div>
+    </div>
+
+    <!-- TAB 4: GASTOS CORRIENTES -->
+    <div class="tab-pane">
+      <div class="section-card">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <span class="sec-icon" style="color:#38BDF8;">⚡</span>
+            <span class="sec-title">GASTOS</span>
+          </div>
+          <div class="header-right">
+            <span id="gastos-total">S/ 0.00</span>
+            <button class="btn-hist" id="gastos-hist-btn" onclick="toggleGastosHistory()">📜 Historial (0)</button>
+          </div>
+        </div>
+        <div class="sec-body">
+          <div id="gastos-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="gastos-form-container"></div>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- MENÚ INFERIOR -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-btn active" onclick="goToTab(0)"><span class="nav-ico">📅</span><span>Cal.</span></button>
+    <button class="nav-btn" onclick="goToTab(1)"><span class="nav-ico">🍴</span><span>Menú</span></button>
+    <button class="nav-btn" onclick="goToTab(2)"><span class="nav-ico">🛒</span><span>Compras</span></button>
+    <button class="nav-btn" onclick="goToTab(3)"><span class="nav-ico">☑</span><span>Pend.</span></button>
+    <button class="nav-btn" onclick="goToTab(4)"><span class="nav-ico">⚡</span><span>Gastos</span></button>
+  </nav>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="db.js?v=5"></script>
+  <script src="db.js?v=6"></script>
   <script>
     const DAYS = [
       { key: 'L', label: 'Lun' }, { key: 'M', label: 'Mar' }, { key: 'X', label: 'Mié', display: 'M' },
@@ -335,11 +415,35 @@
 
     let state = { catalogo: [], calendario: [], compras: [], pendientes: [], gastos: [] };
     let ui = {
+      activeTab: 0,
       selectedDay: 'J', menuProts: ['Todo'], menuTipo: 'Todo', expandedDishId: null, menuFormOpen: false, editingPlato: null,
-      comprasFilter: 'Todos', comprasFormOpen: false, editingCompra: null, urlFetchFailed: false,
-      pendFilter: 'Todos', pendFormOpen: false, editingPend: null,
-      gastoFormOpen: false, editingGasto: null
+      comprasFilter: 'Todos', comprasShowHistory: false, comprasFormOpen: false, editingCompra: null, urlFetchFailed: false,
+      pendFilter: 'Todos', pendShowHistory: false, pendFormOpen: false, editingPend: null,
+      gastosShowHistory: false, gastoFormOpen: false, editingGasto: null
     };
+
+    function normStr(s) {
+      return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    }
+
+    function goToTab(idx) {
+      ui.activeTab = idx;
+      const sc = document.getElementById('swipe-container');
+      sc.scrollTo({ left: idx * sc.clientWidth, behavior: 'smooth' });
+      updateBottomNav(idx);
+    }
+
+    function updateBottomNav(idx) {
+      document.querySelectorAll('#bottom-nav .nav-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    }
+
+    document.getElementById('swipe-container').addEventListener('scroll', function() {
+      const idx = Math.round(this.scrollLeft / (this.clientWidth || 1));
+      if (idx !== ui.activeTab) {
+        ui.activeTab = idx;
+        updateBottomNav(idx);
+      }
+    });
 
     function setLoading(on) { document.getElementById('loader').style.display = on ? 'block' : 'none'; }
     function showApiWarning(msg) { const b = document.getElementById('api-warning'); b.textContent = msg; b.style.display = 'block'; }
@@ -350,13 +454,8 @@
 
     function updateLivePill(status) {
       const pill = document.getElementById('live-pill');
-      if (status === 'SUBSCRIBED') {
-        pill.textContent = '● En vivo';
-        pill.classList.add('on');
-      } else {
-        pill.textContent = '● Reconectando...';
-        pill.classList.remove('on');
-      }
+      if (status === 'SUBSCRIBED') { pill.textContent = '● En vivo'; pill.classList.add('on'); }
+      else { pill.textContent = '● Reconectando...'; pill.classList.remove('on'); }
     }
 
     function renderAll(skipOpenForms = false) {
@@ -369,29 +468,18 @@
 
     window.onload = async function() {
       renderAll();
-      try {
-        state = await runServer('getAllData');
-        renderAll();
-      } catch (e) {}
-
+      try { state = await runServer('getAllData'); renderAll(); } catch (e) {}
       if (window.FVS_DB && FVS_DB.subscribeRealtime) {
-        FVS_DB.subscribeRealtime((updatedCache) => {
-          state = updatedCache;
-          renderAll(true);
-        }, updateLivePill);
+        FVS_DB.subscribeRealtime((updatedCache) => { state = updatedCache; renderAll(true); }, updateLivePill);
       }
     };
 
     document.addEventListener('visibilitychange', async () => {
       if (document.visibilityState === 'visible') {
-        try {
-          state = await runServer('getAllData');
-          renderAll(true);
-        } catch (e) {}
+        try { state = await runServer('getAllData'); renderAll(true); } catch (e) {}
       }
     });
 
-    function toggleSection(id) { document.getElementById(id).classList.toggle('collapsed'); }
     function todayDDMMYYYY(offset = 0) {
       const d = new Date(); d.setDate(d.getDate() + offset);
       return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
@@ -419,12 +507,14 @@
         return `<button class="day-btn ${has ? 'has-items' : ''} ${ui.selectedDay === d.key ? 'active' : ''}" onclick="selectBaseDay('${d.key}')">${d.display || d.key}${has ? '<span class="dot-amber"></span>' : ''}</button>`;
       }).join('');
 
-      document.getElementById('menu-added-list').innerHTML = state.calendario.length === 0
-        ? `<div class="label-muted">Nada añadido todavía.</div>`
-        : state.calendario.map(c => {
-            const dayObj = DAYS.find(d => d.key === c.dia) || { label: c.dia };
-            return `<div class="added-card"><div class="added-text"><span class="dot-amber" style="width:7.5px;height:7.5px;flex-shrink:0;"></span><span>${dayObj.label} · ${c.comida}: ${esc(c.platoNombre)}</span></div><button class="btn-del" onclick="removeCalMeal('${c.id}')">✕</button></div>`;
-          }).join('');
+      const selDayObj = DAYS.find(d => d.key === ui.selectedDay) || { label: ui.selectedDay };
+      document.getElementById('menu-added-title').textContent = `YA AÑADIDO EN ${selDayObj.label.toUpperCase()}`;
+
+      // Solo se ve lo del día seleccionado
+      const dayMeals = state.calendario.filter(c => c.dia === ui.selectedDay);
+      document.getElementById('menu-added-list').innerHTML = dayMeals.length === 0
+        ? `<div class="label-muted">Nada añadido para ${selDayObj.label}.</div>`
+        : dayMeals.map(c => `<div class="added-card"><div class="added-text"><span class="dot-amber" style="width:7.5px;height:7.5px;flex-shrink:0;"></span><span>${c.comida}: ${esc(c.platoNombre)}</span></div><button class="btn-del" onclick="removeCalMeal('${c.id}')">✕</button></div>`).join('');
 
       document.getElementById('menu-prot-chips').innerHTML = `<span class="label-muted">Proteína:</span>` + PROTEINS.map(p =>
         `<button class="chip ${ui.menuProts.includes(p) ? 'active-amber' : ''}" onclick="toggleProtFilter('${p}')">${p}</button>`).join('');
@@ -448,9 +538,9 @@
     function setTipoFilter(t) { ui.menuTipo = t; renderMenu(); }
 
     function renderMenuCatalog() {
-      const q = (document.getElementById('menu-search').value || '').toLowerCase().trim();
+      const q = normStr(document.getElementById('menu-search').value);
       const filtered = state.catalogo.filter(p => {
-        const matchQ = !q || p.nombre.toLowerCase().includes(q) || p.proteinas.join(' ').toLowerCase().includes(q);
+        const matchQ = !q || normStr(p.nombre).includes(q) || normStr(p.proteinas.join(' ')).includes(q);
         const matchProt = ui.menuProts.includes('Todo') || ui.menuProts.some(mp => p.proteinas.includes(mp));
         const matchTipo = ui.menuTipo === 'Todo' || (p.tipos || []).includes(ui.menuTipo);
         return matchQ && matchProt && matchTipo;
@@ -547,25 +637,41 @@
       runServer('deletePlato', id).catch(() => {});
     }
 
+    /* COMPRAS + HISTORIAL */
+    function toggleComprasHistory() { ui.comprasShowHistory = !ui.comprasShowHistory; renderCompras(); }
+
     function renderCompras(skipOpenForms = false) {
       const pending = state.compras.filter(c => !c.comprado);
+      const bought = state.compras.filter(c => c.comprado);
       document.getElementById('compras-count').textContent = pending.length;
       document.getElementById('compras-total').textContent = `S/ ${pending.reduce((s,c) => s + Number(c.precio || 0), 0).toFixed(2)}`;
+
+      const hBtn = document.getElementById('compras-hist-btn');
+      hBtn.textContent = ui.comprasShowHistory ? `← Activos (${pending.length})` : `📜 Historial (${bought.length})`;
+      hBtn.classList.toggle('active', ui.comprasShowHistory);
+
       document.getElementById('compras-filter-chips').innerHTML = `<span class="label-muted">Quién compra:</span>` + PEOPLE.map(p =>
         `<button class="chip ${ui.comprasFilter === p ? 'active-purple' : ''}" onclick="setComprasFilter('${p}')">${p}</button>`).join('');
 
-      const filtered = state.compras.filter(c => ui.comprasFilter === 'Todos' || c.quien === ui.comprasFilter);
-      document.getElementById('compras-list').innerHTML = filtered.map(c => `
-        <div class="item-card ${c.comprado ? 'done' : ''}">
-          <button class="chk-box ${c.comprado ? 'checked-blue' : ''}" onclick="onToggleCompra('${c.id}', ${!c.comprado})">${c.comprado ? '✓' : ''}</button>
+      const sourceList = ui.comprasShowHistory ? bought : pending;
+      const filtered = sourceList.filter(c => ui.comprasFilter === 'Todos' || c.quien === ui.comprasFilter);
+
+      document.getElementById('compras-list').innerHTML = filtered.map(c => {
+        const hasUrl = c.url && /^https?:\/\//i.test(c.url.trim());
+        const titleHtml = hasUrl
+          ? `<a href="${esc(c.url.trim())}" target="_blank" rel="noopener noreferrer" class="item-link">${esc(c.nombre)} ↗</a>`
+          : `<div class="item-title">${esc(c.nombre)}</div>`;
+        return `<div class="item-card ${c.comprado ? 'done' : ''}">
+          <button class="chk-box ${c.comprado ? 'checked-blue' : ''}" onclick="onToggleCompra('${c.id}', ${!c.comprado})" title="${c.comprado ? 'Volver a activos' : 'Marcar comprado'}">${c.comprado ? '✓' : ''}</button>
           <div class="thumb-box">${c.imagen ? `<img src="${esc(c.imagen)}" alt="IMG" />` : 'IMG'}</div>
           <div class="item-main">
-            <div class="item-title">${esc(c.nombre)}</div>
+            ${titleHtml}
             <div class="item-meta"><span class="price-txt">S/ ${Number(c.precio).toFixed(2)}</span>${c.comprado ? `<span>· ${c.quien} (Comprado)</span>` : `<span class="who-badge">${c.quien}</span>`}</div>
           </div>
           <button class="btn-edit" onclick="openCompraForm('${c.id}')">✎</button>
           <button class="btn-del" onclick="onDeleteCompra('${c.id}')">✕</button>
-        </div>`).join('') || `<div class="label-muted">Sin compras en esta vista.</div>`;
+        </div>`;
+      }).join('') || `<div class="label-muted">${ui.comprasShowHistory ? 'Historial de compras vacío.' : 'Sin compras pendientes.'}</div>`;
       if (!(skipOpenForms && ui.comprasFormOpen)) renderCompraForm();
     }
 
@@ -622,12 +728,23 @@
       runServer('saveCompra', item).catch(() => {});
     }
 
+    /* PENDIENTES + HISTORIAL */
+    function togglePendHistory() { ui.pendShowHistory = !ui.pendShowHistory; renderPendientes(); }
+
     function renderPendientes(skipOpenForms = false) {
-      document.getElementById('pend-count').textContent = state.pendientes.filter(p => !p.hecho).length;
+      const active = state.pendientes.filter(p => !p.hecho);
+      const done = state.pendientes.filter(p => p.hecho);
+      document.getElementById('pend-count').textContent = active.length;
+
+      const hBtn = document.getElementById('pend-hist-btn');
+      hBtn.textContent = ui.pendShowHistory ? `← Activos (${active.length})` : `📜 Historial (${done.length})`;
+      hBtn.classList.toggle('active', ui.pendShowHistory);
+
       document.getElementById('pend-filter-chips').innerHTML = `<span class="label-muted">Quién lo hace:</span>` + PEOPLE.map(p =>
         `<button class="chip ${ui.pendFilter === p ? 'active-green' : ''}" onclick="setPendFilter('${p}')">${p}</button>`).join('');
 
-      const filtered = state.pendientes.filter(p => ui.pendFilter === 'Todos' || p.quien === ui.pendFilter);
+      const sourceList = ui.pendShowHistory ? done : active;
+      const filtered = sourceList.filter(p => ui.pendFilter === 'Todos' || p.quien === ui.pendFilter);
       document.getElementById('pend-list').innerHTML = filtered.map(p => `
         <div class="item-card ${p.hecho ? 'done' : ''}">
           <button class="chk-box ${p.hecho ? 'checked-green' : ''}" onclick="onTogglePendiente('${p.id}', ${!p.hecho})">${p.hecho ? '✓' : ''}</button>
@@ -637,7 +754,7 @@
           </div>
           <button class="btn-edit" onclick="openPendForm('${p.id}')">✎</button>
           <button class="btn-del" onclick="onDeletePendiente('${p.id}')">✕</button>
-        </div>`).join('') || `<div class="label-muted">Sin pendientes en esta vista.</div>`;
+        </div>`).join('') || `<div class="label-muted">${ui.pendShowHistory ? 'Historial de pendientes vacío.' : 'Sin pendientes activos.'}</div>`;
       if (!(skipOpenForms && ui.pendFormOpen)) renderPendForm();
     }
 
@@ -688,19 +805,30 @@
       runServer('savePendiente', item).catch(() => {});
     }
 
+    /* GASTOS CORRIENTES + HISTORIAL */
+    function toggleGastosHistory() { ui.gastosShowHistory = !ui.gastosShowHistory; renderGastos(); }
+
     function renderGastos(skipOpenForms = false) {
+      const unpaid = state.gastos.filter(g => !g.pagado);
+      const paid = state.gastos.filter(g => g.pagado);
       const total = state.gastos.reduce((s, g) => s + Number(g.monto || 0), 0);
       document.getElementById('gastos-total').textContent = `Mes: S/ ${total.toFixed(2)}`;
-      document.getElementById('gastos-list').innerHTML = state.gastos.map(g => `
+
+      const hBtn = document.getElementById('gastos-hist-btn');
+      hBtn.textContent = ui.gastosShowHistory ? `← Por pagar (${unpaid.length})` : `📜 Historial (${paid.length})`;
+      hBtn.classList.toggle('active', ui.gastosShowHistory);
+
+      const sourceList = ui.gastosShowHistory ? paid : unpaid;
+      document.getElementById('gastos-list').innerHTML = sourceList.map(g => `
         <div class="item-card ${g.pagado ? 'done' : ''}">
-          <button class="chk-box ${g.pagado ? 'checked-sky' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">${g.pagado ? '✓' : ''}</button>
+          <button class="chk-box ${g.pagado ? 'checked-sky' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})" title="${g.pagado ? 'Reactivar para el mes' : 'Marcar pagado'}">${g.pagado ? '✓' : ''}</button>
           <div class="item-main">
             <div class="item-title">${esc(g.servicio)}</div>
-            <div class="item-meta">${g.pagado ? `<span>S/ ${Number(g.monto).toFixed(2)} · Registrado ${esc(g.fecha)} · ${g.quien}</span>` : `<span class="price-txt">S/ ${Number(g.monto).toFixed(2)}</span><span>· Fecha: ${esc(g.fecha)} · ${g.quien}</span>`}</div>
+            <div class="item-meta">${g.pagado ? `<span>S/ ${Number(g.monto).toFixed(2)} · Pagado ${esc(g.fecha)} · ${g.quien}</span>` : `<span class="price-txt">S/ ${Number(g.monto).toFixed(2)}</span><span>· Fecha: ${esc(g.fecha)} · ${g.quien}</span>`}</div>
           </div>
           <button class="btn-edit" onclick="openGastoForm('${g.id}')">✎</button>
-          <button class="btn-pag ${g.pagado ? 'paid' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">Pag.</button>
-        </div>`).join('');
+          <button class="btn-pag ${g.pagado ? 'paid' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">${g.pagado ? 'React.' : 'Pag.'}</button>
+        </div>`).join('') || `<div class="label-muted">${ui.gastosShowHistory ? 'Sin pagos registrados en historial.' : 'Todos los gastos del mes están pagados 🎉'}</div>`;
       if (!(skipOpenForms && ui.gastoFormOpen)) renderGastoForm();
     }
 
