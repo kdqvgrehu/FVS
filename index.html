@@ -45,7 +45,7 @@
       --bg: #000000;
       --glass: linear-gradient(145deg, rgba(255,255,255,0.085) 0%, rgba(255,255,255,0.025) 50%, rgba(255,255,255,0.05) 100%);
       --glass-soft: linear-gradient(145deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.018) 100%);
-      --glass-deep: rgba(16, 16, 20, 0.72);
+      --glass-deep: rgba(16, 16, 20, 0.74);
       --border: rgba(255, 255, 255, 0.12);
       --border-strong: rgba(255, 255, 255, 0.22);
       --spec-top: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
@@ -58,6 +58,8 @@
       --lime-grad: linear-gradient(160deg, #7DFF24 0%, #5EE600 100%);
       --yellow: #FFE600;
       --yellow-grad: linear-gradient(160deg, #FFF24D 0%, #FFE600 100%);
+      --orange: #FFAA00;
+      --orange-grad: linear-gradient(160deg, #FFC233 0%, #FFAA00 100%);
       --danger: #FF5A5F;
       --f-roman: 'HN-Roman', 'Helvetica Neue', Helvetica, Arial, sans-serif;
       --f-med: 'HN-Medium', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -71,9 +73,9 @@
     body {
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 70% 35% at 15% 6%, rgba(94, 230, 0, 0.085), transparent 65%),
-        radial-gradient(ellipse 65% 35% at 88% 22%, rgba(255, 230, 0, 0.075), transparent 65%),
-        radial-gradient(ellipse 75% 40% at 50% 85%, rgba(94, 230, 0, 0.055), transparent 70%);
+        radial-gradient(ellipse 68% 34% at 14% 6%, rgba(94, 230, 0, 0.08), transparent 65%),
+        radial-gradient(ellipse 65% 36% at 88% 20%, rgba(255, 170, 0, 0.09), transparent 65%),
+        radial-gradient(ellipse 72% 38% at 48% 82%, rgba(255, 230, 0, 0.055), transparent 70%);
       color: var(--text);
       font-family: var(--f-roman);
       padding: 10px 0 100px 0;
@@ -103,7 +105,7 @@
     }
     .brand-title {
       font-family: var(--f-black); font-size: 30px; letter-spacing: 1px; color: #FFFFFF;
-      text-shadow: 0 2px 18px rgba(255,255,255,0.22);
+      text-shadow: 0 2px 18px rgba(255,255,255,0.20);
     }
     .live-pill {
       grid-column: 3; justify-self: end;
@@ -123,11 +125,11 @@
     }
     .live-pill.on .live-dot { background: var(--lime); box-shadow: 0 0 6px var(--lime); }
     .live-pill.syncing {
-      color: var(--yellow); border-color: rgba(255, 230, 0, 0.65);
-      background: rgba(255, 230, 0, 0.10);
-      box-shadow: var(--spec-top), 0 0 14px rgba(255, 230, 0, 0.22);
+      color: var(--orange); border-color: rgba(255, 170, 0, 0.65);
+      background: rgba(255, 170, 0, 0.10);
+      box-shadow: var(--spec-top), 0 0 14px rgba(255, 170, 0, 0.22);
     }
-    .live-pill.syncing .live-dot { background: var(--yellow); }
+    .live-pill.syncing .live-dot { background: var(--orange); }
 
     /* Carrusel horizontal */
     .swipe-container {
@@ -148,16 +150,16 @@
       font-family: var(--f-black); font-size: 28px; letter-spacing: -0.4px; color: #FFFFFF;
     }
     .badge-count {
-      font-family: var(--f-bold); color: var(--yellow); font-size: 13px;
-      border: 1px solid rgba(255, 230, 0, 0.45);
-      background: rgba(255, 230, 0, 0.08);
+      font-family: var(--f-bold); color: var(--orange); font-size: 13px;
+      border: 1px solid rgba(255, 170, 0, 0.50);
+      background: rgba(255, 170, 0, 0.09);
       box-shadow: var(--spec-top);
       min-width: 34px; height: 24px; border-radius: 99px;
       display: inline-flex; align-items: center; justify-content: center; padding: 0 9px;
     }
     .header-right {
       font-family: var(--f-heavy); display: flex; align-items: center; gap: 8px;
-      font-size: 15px; color: var(--yellow);
+      font-size: 15px; color: var(--orange);
     }
     .sec-body { display: flex; flex-direction: column; gap: 13px; }
 
@@ -174,7 +176,7 @@
       box-shadow: var(--spec-top); color: var(--sub);
       border-radius: 10px; height: 29px; padding: 0 11px; font-size: 13px; cursor: pointer;
     }
-    .week-btn:hover { border-color: var(--lime); color: var(--lime); }
+    .week-btn:hover { border-color: var(--orange); color: var(--orange); }
 
     .days-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .day-btn {
@@ -186,12 +188,12 @@
     }
     .day-btn:active { transform: scale(0.95); }
     .day-btn .d-num { font-family: var(--f-heavy); font-size: 14px; }
-    .day-btn.has-items { border-color: var(--border-strong); color: #FFFFFF; }
+    .day-btn.has-items { border-color: rgba(255, 170, 0, 0.35); color: #FFFFFF; }
     .day-btn.active {
       background: var(--lime-grad); border-color: rgba(255,255,255,0.45); color: #000000;
       box-shadow: var(--spec-btn), 0 4px 16px rgba(94, 230, 0, 0.28);
     }
-    .dot-amber { width: 5px; height: 5px; border-radius: 50%; background: var(--yellow); display: inline-block; }
+    .dot-amber { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); display: inline-block; }
     .day-btn.active .dot-amber { background: #000000; }
 
     .added-title { font-family: var(--f-heavy); font-size: 14px; color: #FFFFFF; }
@@ -319,14 +321,15 @@
       font-family: var(--f-roman); text-decoration: line-through; color: var(--muted);
     }
     .item-meta { font-family: var(--f-roman); display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 5px; font-size: 12.5px; color: var(--muted); }
-    .price-txt { font-family: var(--f-bold); color: var(--yellow); font-size: 13px; }
+    .price-txt { font-family: var(--f-bold); color: var(--orange); font-size: 13px; }
     .who-badge {
       font-family: var(--f-med); background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--sub);
       font-size: 11px; padding: 2px 8px; border-radius: 99px;
     }
     .btn-pag {
-      font-family: var(--f-bold); background: var(--yellow-grad); border: none; color: #000000;
-      box-shadow: var(--spec-btn); border-radius: 99px; padding: 6px 12px; font-size: 12px; cursor: pointer;
+      font-family: var(--f-bold); background: var(--orange-grad); border: none; color: #000000;
+      box-shadow: var(--spec-btn), 0 3px 12px rgba(255, 170, 0, 0.24);
+      border-radius: 99px; padding: 6px 12px; font-size: 12px; cursor: pointer;
     }
     .btn-pag.paid { background: var(--glass-soft); border: 1px solid var(--border); box-shadow: var(--spec-top); color: var(--muted); }
 
@@ -346,7 +349,7 @@
       box-shadow: var(--spec-btn); border-radius: 10px; padding: 0 14px; font-size: 13px; cursor: pointer; white-space: nowrap;
     }
     .warn-box {
-      font-family: var(--f-bold); background: rgba(255, 230, 0, 0.08); border: 1px solid rgba(255, 230, 0, 0.5); color: var(--yellow);
+      font-family: var(--f-bold); background: rgba(255, 170, 0, 0.09); border: 1px solid rgba(255, 170, 0, 0.5); color: var(--orange);
       border-radius: 12px; padding: 9px 12px; font-size: 13px;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -392,8 +395,8 @@
     }
     .cal-tag {
       font-family: var(--f-bold); font-size: 10px; text-transform: uppercase;
-      color: var(--muted); border: 1px solid var(--border); background: rgba(255,255,255,0.04);
-      padding: 2px 7px; border-radius: 99px; flex-shrink: 0;
+      color: var(--orange); border: 1px solid rgba(255, 170, 0, 0.32); background: rgba(255, 170, 0, 0.08);
+      padding: 2px 8px; border-radius: 99px; flex-shrink: 0;
     }
 
     /* Cápsula inferior Liquid Glass */
@@ -1072,7 +1075,7 @@
         <div class="form-head"><span>Editar / Agregar gasto fijo</span><button class="btn-close-txt" onclick="closeGastoForm()">Cerrar ▲</button></div>
         <div class="label-sm">Servicio</div><input type="text" id="gas-servicio" class="text-input sm" placeholder="Ej. Luz, Gas, Internet" value="${esc(g.servicio)}" oninput="ui.editingGasto.servicio=this.value" />
         <div class="grid-2">
-          <div><div class="label-sm" style="margin-bottom:5px;">Monto exacto (S/)</div><input type="number" step="0.01" id="gas-monto" class="text-input sm" style="color:var(--yellow);font-weight:700;" value="${g.monto}" oninput="ui.editingGasto.monto=this.value" /></div>
+          <div><div class="label-sm" style="margin-bottom:5px;">Monto exacto (S/)</div><input type="number" step="0.01" id="gas-monto" class="text-input sm" style="color:var(--orange);font-weight:700;" value="${g.monto}" oninput="ui.editingGasto.monto=this.value" /></div>
           <div><div class="label-sm" style="margin-bottom:5px;">Fecha de pago</div><input type="date" id="gas-fecha" class="text-input sm" value="${toIsoDate(g.fecha)}" onchange="ui.editingGasto.fecha=fromIsoDate(this.value)" /></div>
         </div>
         <div class="form-hint">Al marcar pagado o registrar, el día se actualiza automáticamente.</div>
