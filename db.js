@@ -152,8 +152,7 @@ const FVS_DB = {
   },
 
   subscribeRealtime(onUpdate, onStatus) {
-    if (!window.supabase || !window.supabase.createClient) return;
-    if (_rtChannel) return;
+    if (!window.supabase || !window.supabase.createClient || _rtChannel) return;
 
     const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
       auth: { persistSession: false, autoRefreshToken: false }
