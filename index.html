@@ -79,7 +79,7 @@
       background-color: var(--bg);
       color: var(--text);
       font-family: var(--f-roman);
-      padding: 14px 0 106px 0;
+      padding: 12px 0 106px 0;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -94,26 +94,28 @@
 
     button, input { font-family: var(--f-roman); }
 
-    /* Cabecera editorial minimalista */
+    /* Cabecera centrada HOGAR / FVS + pill sólido SYNC */
     .app-header {
-      width: 100%; max-width: 465px; padding: 8px 16px 12px 16px;
-      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; max-width: 465px; padding: 8px 16px 10px 16px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
     }
     .masthead {
-      display: flex; flex-direction: column; align-items: flex-start; line-height: 0.95;
+      grid-column: 2;
+      display: flex; flex-direction: column; align-items: center; line-height: 1;
     }
     .masthead-sub {
-      font-family: var(--f-bold); font-size: 9.5px; letter-spacing: 2.6px;
-      color: var(--muted); text-transform: uppercase; margin-bottom: 4px;
+      font-family: var(--f-med); font-size: 10px; letter-spacing: 3px;
+      color: var(--muted); text-transform: uppercase; margin-bottom: 3px;
     }
     .brand-title {
-      font-family: var(--f-black); font-size: 28px; letter-spacing: -0.8px; color: #FFFFFF;
+      font-family: var(--f-black); font-size: 30px; letter-spacing: 1px; color: #FFFFFF;
     }
     .live-pill {
-      font-family: var(--f-bold); font-size: 10.5px; letter-spacing: 0.8px; text-transform: uppercase;
+      grid-column: 3; justify-self: end;
+      font-family: var(--f-bold); font-size: 10px; letter-spacing: 0.7px; text-transform: uppercase;
       color: var(--muted); background: var(--raised); border: none;
-      padding: 7px 13px; border-radius: 99px;
-      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 12px; border-radius: 99px;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
     }
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
     .live-pill.on { color: var(--lime); background: #14220A; }
@@ -133,12 +135,15 @@
       scroll-snap-align: start; padding: 0 16px;
     }
 
-    .section-wrap { display: flex; flex-direction: column; gap: 16px; }
-    .sec-header { display: flex; align-items: flex-end; justify-content: space-between; padding: 4px 0 2px 0; }
-    .sec-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .section-wrap { display: flex; flex-direction: column; gap: 15px; }
+    .sec-header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; padding: 4px 0;
+    }
+    .sec-title-wrap { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
     .sec-title {
-      font-family: var(--f-black); font-size: 34px; letter-spacing: -1.3px;
-      line-height: 0.95; color: #FFFFFF;
+      font-family: var(--f-black); font-size: 28px; letter-spacing: -0.9px;
+      line-height: 1; color: #FFFFFF;
     }
     .badge-count {
       font-family: var(--f-black); color: #000000; font-size: 12.5px;
@@ -149,6 +154,7 @@
     .header-right {
       font-family: var(--f-heavy); display: flex; align-items: center; gap: 8px;
       font-size: 15px; color: var(--orange); letter-spacing: -0.2px;
+      white-space: nowrap; flex-shrink: 0; margin-left: auto;
     }
     .sec-body { display: flex; flex-direction: column; gap: 14px; }
 
@@ -163,7 +169,6 @@
     .week-btn {
       font-family: var(--f-bold); background: var(--raised-sm); border: none;
       color: #FFFFFF; border-radius: 10px; height: 32px; padding: 0 12px; font-size: 13px; cursor: pointer;
-      transition: background 0.12s, transform 0.1s;
     }
     .week-btn:hover { background: var(--raised-hi); }
     .week-btn:active { transform: scale(0.96); }
@@ -175,7 +180,6 @@
       border: none;
       border-radius: 14px; height: 54px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.4px;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      transition: transform 0.1s, background 0.12s;
     }
     .day-btn:active { transform: scale(0.96); }
     .day-btn .d-num { font-family: var(--f-black); font-size: 15px; letter-spacing: -0.4px; color: #FFFFFF; }
@@ -202,7 +206,6 @@
       font-family: var(--f-bold); background: #2A1417; border: none;
       color: var(--danger);
       border-radius: 10px; width: 30px; height: 30px; font-size: 12px; cursor: pointer; flex-shrink: 0;
-      transition: background 0.12s;
     }
     .btn-del:hover { background: #3A1A1E; }
 
@@ -211,7 +214,6 @@
       width: 100%; background: var(--raised); border: none;
       border-radius: 14px; padding: 13px 15px; color: #FFFFFF;
       font-family: var(--f-roman); font-size: 14px; outline: none;
-      transition: background 0.15s, box-shadow 0.15s;
     }
     .text-input.sm { border-radius: 11px; padding: 10px 13px; font-size: 14px; background: var(--raised-sm); }
     .search-input::placeholder, .text-input::placeholder { color: var(--dim); }
@@ -222,7 +224,6 @@
     .chip {
       font-family: var(--f-med); background: var(--raised); border: none;
       color: var(--sub); border-radius: 99px; padding: 7px 14px; font-size: 12.5px; cursor: pointer;
-      transition: background 0.12s, color 0.12s;
     }
     .chip:hover { background: var(--raised-sm); color: #FFFFFF; }
     .chip.active-amber { font-family: var(--f-black); background: var(--orange); color: #000000; }
@@ -233,7 +234,7 @@
     .btn-hist {
       font-family: var(--f-bold); background: var(--raised-sm); border: none;
       color: #FFFFFF; border-radius: 99px; padding: 6px 13px; font-size: 12px; cursor: pointer;
-      transition: background 0.12s;
+      white-space: nowrap; flex-shrink: 0;
     }
     .btn-hist:hover { background: var(--raised-hi); }
     .btn-hist.active {
@@ -246,7 +247,6 @@
     .dish-item {
       background: var(--raised); border: none;
       border-radius: 16px; padding: 15px 16px; display: flex; flex-direction: column; gap: 11px;
-      transition: background 0.15s;
     }
     .dish-item.expanded { background: var(--raised-sm); }
     .dish-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -264,7 +264,6 @@
     .btn-add-sm {
       font-family: var(--f-black); background: var(--yellow); border: none; color: #000000;
       border-radius: 99px; padding: 8px 15px; font-size: 12.5px; letter-spacing: -0.1px; cursor: pointer;
-      transition: transform 0.1s;
     }
     .btn-add-sm:active { transform: scale(0.96); }
 
@@ -272,7 +271,6 @@
     .meal-btn {
       font-family: var(--f-bold); background: var(--raised-hi); border: none;
       color: #FFFFFF; border-radius: 12px; height: 42px; font-size: 13px; cursor: pointer;
-      transition: background 0.12s, color 0.12s;
     }
     .meal-btn:hover { background: var(--lime); color: #000000; font-family: var(--f-black); }
 
@@ -280,7 +278,6 @@
     .dashed-bar {
       background: var(--raised-sm); border: none;
       border-radius: 16px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
-      transition: background 0.15s;
     }
     .dashed-bar:hover { background: var(--raised-hi); }
     .dashed-bar span { font-family: var(--f-bold); font-size: 14px; color: #FFFFFF; letter-spacing: -0.2px; }
@@ -295,7 +292,6 @@
     .item-card {
       background: var(--raised); border: none;
       border-radius: 16px; padding: 14px 15px; display: flex; align-items: center; gap: 12px;
-      transition: background 0.15s;
     }
     .item-card:hover { background: #18181D; }
     .item-card.done { opacity: 0.55; }
@@ -303,7 +299,7 @@
       font-family: var(--f-black); width: 24px; height: 24px; border-radius: 8px;
       border: none; background: var(--raised-hi);
       cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
-      color: #000000; font-size: 13px; transition: background 0.12s;
+      color: #000000; font-size: 13px;
     }
     .chk-box.checked {
       background: var(--lime); color: #000000;
@@ -320,15 +316,16 @@
       font-family: var(--f-roman); text-decoration: line-through; color: var(--muted);
     }
     .item-meta { font-family: var(--f-roman); display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
-    .price-txt { font-family: var(--f-heavy); color: var(--orange); font-size: 13.5px; letter-spacing: -0.2px; }
+    .price-txt { font-family: var(--f-heavy); color: var(--orange); font-size: 13.5px; letter-spacing: -0.2px; white-space: nowrap; }
     .who-badge {
       font-family: var(--f-bold); background: var(--raised-hi); border: none;
       color: var(--sub); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.4px;
-      padding: 3px 9px; border-radius: 99px;
+      padding: 3px 9px; border-radius: 99px; white-space: nowrap;
     }
     .btn-pag {
       font-family: var(--f-black); background: var(--orange); border: none;
       color: #000000; border-radius: 99px; padding: 7px 13px; font-size: 12px; cursor: pointer;
+      white-space: nowrap; flex-shrink: 0;
     }
     .btn-pag.paid { background: var(--raised-hi); border: none; color: var(--muted); font-family: var(--f-bold); }
 
@@ -363,7 +360,6 @@
     .btn-primary {
       font-family: var(--f-black); width: 100%; border: none; border-radius: 12px; height: 45px;
       background: var(--yellow); color: #000000; font-size: 14.5px; letter-spacing: -0.2px; cursor: pointer;
-      transition: transform 0.1s;
     }
     .btn-primary:active { transform: scale(0.98); }
     .btn-cancel {
@@ -397,7 +393,7 @@
       padding: 4px 9px; border-radius: 99px; flex-shrink: 0;
     }
 
-    /* Dock inferior flotante sólido */
+    /* Dock inferior flotante sólido (cambio instantáneo sin parpadeo) */
     .bottom-nav {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
       width: calc(100% - 28px); max-width: 440px;
@@ -411,7 +407,7 @@
       padding: 8px 2px; color: var(--muted); cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
       font-size: 9.5px; letter-spacing: 0.5px;
-      transition: background 0.14s, color 0.14s;
+      -webkit-tap-highlight-color: transparent;
     }
     .nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .nav-btn.active {
@@ -423,6 +419,7 @@
 <body>
 
   <div class="app-header">
+    <div></div>
     <div class="masthead">
       <span class="masthead-sub">HOGAR</span>
       <span class="brand-title">FVS</span>
@@ -630,17 +627,35 @@
       return dia;
     }
 
+    let scrollTargetIdx = null;
+    let scrollLockTimer = null;
+    const swipeEl = document.getElementById('swipe-container');
+
     function goToTab(idx) {
       ui.activeTab = idx;
-      const sc = document.getElementById('swipe-container');
-      sc.scrollTo({ left: idx * sc.clientWidth, behavior: 'smooth' });
+      scrollTargetIdx = idx;
+      clearTimeout(scrollLockTimer);
+      scrollLockTimer = setTimeout(() => { scrollTargetIdx = null; }, 550);
+      swipeEl.scrollTo({ left: idx * swipeEl.clientWidth, behavior: 'smooth' });
       updateBottomNav(idx);
     }
     function updateBottomNav(idx) {
       document.querySelectorAll('#bottom-nav .nav-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
     }
-    document.getElementById('swipe-container').addEventListener('scroll', function() {
-      const idx = Math.round(this.scrollLeft / (this.clientWidth || 1));
+    swipeEl.addEventListener('touchstart', () => {
+      scrollTargetIdx = null;
+      clearTimeout(scrollLockTimer);
+    }, { passive: true });
+    swipeEl.addEventListener('scroll', function() {
+      const w = this.clientWidth || 1;
+      if (scrollTargetIdx !== null) {
+        if (Math.abs(this.scrollLeft - scrollTargetIdx * w) < 4) {
+          scrollTargetIdx = null;
+          clearTimeout(scrollLockTimer);
+        }
+        return;
+      }
+      const idx = Math.round(this.scrollLeft / w);
       if (idx !== ui.activeTab) { ui.activeTab = idx; updateBottomNav(idx); }
     });
 
@@ -709,7 +724,7 @@
 
       state.calendario.forEach(m => addEvent(resolveMealDate(m.dia), { tag: 'Menú', text: `${m.comida}: ${m.platoNombre}` }));
       state.pendientes.filter(p => !p.hecho && p.fecha).forEach(p => addEvent(p.fecha, { tag: 'Pend.', text: `${p.titulo} · ${p.quien}` }));
-      state.gastos.filter(g => !g.pagado && g.fecha).forEach(g => addEvent(g.fecha, { tag: 'Gasto', text: `${g.servicio} · S/ ${Number(g.monto).toFixed(2)} · ${g.quien}` }));
+      state.gastos.filter(g => !g.pagado && g.fecha).forEach(g => addEvent(g.fecha, { tag: 'Gasto', text: `${g.servicio} · S/ ${Number(g.monto || 0).toFixed(2)} · ${g.quien}` }));
 
       const dates = Object.keys(byDate).sort((a, b) => dateSortKey(a).localeCompare(dateSortKey(b)));
       document.getElementById('cal-count').textContent = dates.reduce((s, d) => s + byDate[d].length, 0);
@@ -881,7 +896,7 @@
       const pending = state.compras.filter(c => !c.comprado);
       const bought = state.compras.filter(c => c.comprado);
       document.getElementById('compras-count').textContent = pending.length;
-      document.getElementById('compras-total').textContent = `S/ ${pending.reduce((s,c) => s + Number(c.precio || 0), 0).toFixed(2)}`;
+      document.getElementById('compras-total').textContent = `S/ ${pending.reduce((s,c) => s + (Number(c.precio) || 0), 0).toFixed(2)}`;
 
       const hBtn = document.getElementById('compras-hist-btn');
       hBtn.textContent = ui.comprasShowHistory ? `← Activos (${pending.length})` : `Historial (${bought.length})`;
@@ -902,7 +917,7 @@
           <button class="chk-box ${c.comprado ? 'checked' : ''}" onclick="onToggleCompra('${c.id}', ${!c.comprado})">${c.comprado ? '✓' : ''}</button>
           <div class="item-main">
             ${titleHtml}
-            <div class="item-meta"><span class="price-txt">S/ ${Number(c.precio).toFixed(2)}</span>${c.comprado ? `<span>· ${c.quien} (Comprado)</span>` : `<span class="who-badge">${c.quien}</span>`}</div>
+            <div class="item-meta"><span class="price-txt">S/ ${(Number(c.precio) || 0).toFixed(2)}</span>${c.comprado ? `<span>· ${c.quien} (Comprado)</span>` : `<span class="who-badge">${c.quien}</span>`}</div>
           </div>
           <button class="btn-edit" onclick="openCompraForm('${c.id}')">✎</button>
           <button class="btn-del" onclick="onDeleteCompra('${c.id}')">✕</button>
@@ -1036,7 +1051,7 @@
     function renderGastos(skipOpenForms = false) {
       const unpaid = state.gastos.filter(g => !g.pagado);
       const paid = state.gastos.filter(g => g.pagado);
-      const total = state.gastos.reduce((s, g) => s + Number(g.monto || 0), 0);
+      const total = state.gastos.reduce((s, g) => s + (Number(g.monto) || 0), 0);
       document.getElementById('gastos-total').textContent = `S/ ${total.toFixed(2)}`;
 
       const hBtn = document.getElementById('gastos-hist-btn');
@@ -1049,7 +1064,7 @@
           <button class="chk-box ${g.pagado ? 'checked' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">${g.pagado ? '✓' : ''}</button>
           <div class="item-main">
             <div class="item-title">${esc(g.servicio)}</div>
-            <div class="item-meta">${g.pagado ? `<span>S/ ${Number(g.monto).toFixed(2)} · Pagado ${esc(g.fecha)} · ${g.quien}</span>` : `<span class="price-txt">S/ ${Number(g.monto).toFixed(2)}</span><span>· Fecha: ${esc(g.fecha)} · ${g.quien}</span>`}</div>
+            <div class="item-meta">${g.pagado ? `<span>S/ ${(Number(g.monto) || 0).toFixed(2)} · Pagado ${esc(g.fecha)} · ${g.quien}</span>` : `<span class="price-txt">S/ ${(Number(g.monto) || 0).toFixed(2)}</span><span>· Fecha: ${esc(g.fecha)} · ${g.quien}</span>`}</div>
           </div>
           <button class="btn-edit" onclick="openGastoForm('${g.id}')">✎</button>
           <button class="btn-pag ${g.pagado ? 'paid' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">${g.pagado ? 'React.' : 'Pag.'}</button>
