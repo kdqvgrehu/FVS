@@ -6,58 +6,72 @@
   <title>FVS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #000000;
-      --glass-card: linear-gradient(155deg, rgba(255,255,255,0.065) 0%, rgba(18,20,23,0.92) 45%, rgba(10,12,16,0.96) 100%);
-      --glass-inner: rgba(255,255,255,0.035);
-      --glass-surface: rgba(255,255,255,0.06);
-      --glass-border: rgba(255,255,255,0.11);
-      --glass-border-soft: rgba(255,255,255,0.07);
-      --glass-highlight: inset 0 1px 0 rgba(255,255,255,0.14);
-      --text: #FFFFFF;
-      --sub: #D1D5DB;
-      --muted: #9CA3AF;
-      --dim: #6B7280;
-      --amber: #F59E0B;
-      --purple: #A855F7;
-      --green: #34D399;
-      --sky: #38BDF8;
-      --blue: #2563EB;
-      --font-title: 'Outfit', Helvetica, Arial, sans-serif;
-      --font-body: Helvetica, Arial, sans-serif;
+      --card: #090909;
+      --surface: #141414;
+      --inner: #050505;
+      --border: #262626;
+      --border-strong: #3A3A3A;
+      --text: #F5F5F5;
+      --sub: #D4D4D4;
+      --muted: #8E8E93;
+      --dim: #636366;
+      --ny-blue: #1D72B8;
+      --ny-blue-soft: rgba(29, 114, 184, 0.16);
+      --ny-cream: #EAE6DF;
+      --amber: #D99B26;
+      --green: #34C77B;
+      --red: #E56B6F;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-editorial: 'Newsreader', Georgia, serif;
+      --font-ui: Helvetica, Arial, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 4%, rgba(56,189,248,0.09), transparent 38%),
-        radial-gradient(circle at 88% 28%, rgba(245,158,11,0.07), transparent 36%),
-        radial-gradient(circle at 20% 65%, rgba(168,85,247,0.07), transparent 40%);
       color: var(--text);
-      font-family: var(--font-body);
+      font-family: var(--font-ui);
       padding: 10px 0 92px 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-height: 100vh;
       overflow-x: hidden;
     }
-    .app-header {
-      width: 100%; max-width: 465px; padding: 4px 16px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .brand-title { font-family: var(--font-title); font-size: 24px; font-weight: 800; letter-spacing: 2px; color: #FFFFFF; }
-    .live-pill {
-      font-size: 12px; font-weight: 700; color: var(--muted);
-      background: var(--glass-surface); border: 1px solid var(--glass-border-soft);
-      padding: 4px 10px; border-radius: 99px; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .live-pill.on { color: #6EE7B7; border-color: rgba(52,211,153,0.45); background: rgba(52,211,153,0.12); }
 
-    /* Carrusel horizontal con scroll-snap */
+    /* Cabecera estilo New Yorker */
+    .app-header {
+      width: 100%; max-width: 465px; padding: 8px 16px 10px 16px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .masthead {
+      grid-column: 2;
+      display: flex; flex-direction: column; align-items: center; line-height: 1;
+    }
+    .masthead-sub {
+      font-family: var(--font-display); font-size: 9px; font-weight: 700;
+      letter-spacing: 2.5px; color: var(--sub); text-transform: uppercase; margin-bottom: 2px;
+    }
+    .brand-title {
+      font-family: var(--font-display); font-size: 26px; font-weight: 700;
+      letter-spacing: 3px; color: #FFFFFF;
+    }
+    .live-pill {
+      grid-column: 3; justify-self: end;
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 4px;
+    }
+    .live-pill.on {
+      color: #FFFFFF; background: var(--ny-blue); border-color: var(--ny-blue);
+    }
+
+    /* Carrusel horizontal */
     .swipe-container {
       width: 100%; max-width: 465px;
       display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -70,210 +84,227 @@
     }
 
     .section-card {
-      background: var(--glass-card);
-      border-radius: 18px;
-      padding: 18px 20px;
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-highlight), 0 10px 26px rgba(0,0,0,0.7);
+      background: var(--card);
+      border-radius: 6px;
+      padding: 18px 18px;
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 14px;
     }
-    .sec-header { display: flex; align-items: center; justify-content: space-between; }
-    .sec-title-wrap { display: flex; align-items: center; gap: 10px; }
-    .sec-icon { font-size: 18px; }
-    .sec-title { font-family: var(--font-title); font-size: 19.5px; font-weight: 700; letter-spacing: 0.6px; }
+    .sec-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .sec-title-wrap { display: flex; align-items: center; gap: 9px; }
+    .sec-icon { font-size: 16px; opacity: 0.9; }
+    .sec-title {
+      font-family: var(--font-display); font-size: 21px; font-weight: 700;
+      letter-spacing: 1px; color: #FFFFFF;
+    }
     .badge-count {
-      background: var(--glass-surface); border: 1px solid var(--glass-border); box-shadow: var(--glass-highlight);
-      color: #D1D5DB; font-size: 13.5px; font-weight: 700; min-width: 25px; height: 25px;
-      border-radius: 99px; display: inline-flex; align-items: center; justify-content: center; padding: 0 7px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--sub); font-size: 12.5px; font-weight: 700;
+      min-width: 24px; height: 24px; border-radius: 4px;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0 6px;
     }
-    .header-right { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #FFFFFF; }
+    .header-right { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ny-cream); }
     .sec-body { display: flex; flex-direction: column; gap: 12px; }
-    .label-caps { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.5px; }
-    .label-sm { font-size: 13.5px; font-weight: 700; color: var(--sub); }
-    .label-muted { font-size: 13.5px; color: var(--muted); }
+    .label-caps { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; }
+    .label-sm { font-size: 13px; font-weight: 700; color: var(--sub); }
+    .label-muted { font-size: 13.5px; color: var(--muted); font-family: var(--font-editorial); }
 
-    .days-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .days-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
     .day-btn {
-      background: var(--glass-surface); color: var(--muted); border: 1px solid var(--glass-border-soft);
-      box-shadow: var(--glass-highlight); border-radius: 9px; height: 32px; font-size: 14px; font-weight: 700;
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 4px; height: 32px; font-size: 13.5px; font-weight: 700;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;
     }
-    .day-btn.has-items { color: #F3F4F6; }
-    .day-btn.active { background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.75); color: #FBBF24; }
-    .dot-amber { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--amber); display: inline-block; }
-    .added-title { font-size: 13px; font-weight: 700; color: #FBBF24; letter-spacing: 0.5px; }
+    .day-btn.has-items { color: #FFFFFF; }
+    .day-btn.active { background: var(--ny-cream); border-color: var(--ny-cream); color: #000000; }
+    .dot-amber { width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--amber); display: inline-block; }
+    .day-btn.active .dot-amber { background: #000000; }
+
+    .added-title { font-size: 11.5px; font-weight: 700; color: var(--ny-cream); letter-spacing: 1.2px; }
     .added-card {
-      background: var(--glass-inner); border: 1px solid var(--glass-border-soft); box-shadow: var(--glass-highlight);
-      border-radius: 10px; padding: 8px 10px 8px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--inner); border: 1px solid var(--border);
+      border-radius: 4px; padding: 9px 10px 9px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .added-text { display: flex; align-items: center; gap: 9px; font-size: 14px; color: #E5E7EB; line-height: 1.35; }
+    .added-text {
+      display: flex; align-items: center; gap: 9px;
+      font-family: var(--font-editorial); font-size: 15px; color: var(--text); line-height: 1.3;
+    }
     .btn-del {
-      background: rgba(239,68,68,0.14); border: 1px solid rgba(248,113,113,0.28); color: #FCA5A5;
-      border-radius: 7px; width: 28px; height: 26px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+      background: transparent; border: 1px solid #3B1E1E; color: var(--red);
+      border-radius: 4px; width: 26px; height: 24px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
     .search-input, .text-input {
-      width: 100%; background: rgba(0,0,0,0.45); border: 1px solid var(--glass-border); border-radius: 10px;
-      padding: 10px 13px; color: #FFFFFF; font-family: var(--font-body); font-size: 15px; outline: none;
+      width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+      padding: 10px 12px; color: #FFFFFF; font-family: var(--font-ui); font-size: 14.5px; outline: none;
     }
-    .text-input.sm { background: rgba(255,255,255,0.05); border-radius: 9px; padding: 8px 12px; font-size: 14px; }
+    .text-input.sm { background: var(--surface); padding: 8px 11px; font-size: 14px; }
     .search-input::placeholder, .text-input::placeholder { color: var(--dim); }
-    .search-input:focus, .text-input:focus { border-color: rgba(56,189,248,0.6); }
-    .chips-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
-    .chip {
-      background: var(--glass-inner); border: 1px solid var(--glass-border-soft); color: var(--sub);
-      border-radius: 99px; padding: 4px 11px; font-size: 13px; cursor: pointer;
-    }
-    .chip.active-amber { background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.8); color: #FBBF24; font-weight: 700; }
-    .chip.active-blue { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.8); color: var(--sky); font-weight: 700; }
-    .chip.active-purple { background: rgba(168,85,247,0.18); border-color: rgba(168,85,247,0.8); color: #E9D5FF; font-weight: 700; }
-    .chip.active-green { background: rgba(52,211,153,0.16); border-color: rgba(52,211,153,0.8); color: #6EE7B7; font-weight: 700; }
-    .btn-hist {
-      background: var(--glass-surface); border: 1px solid var(--glass-border-soft); color: var(--sub);
-      border-radius: 99px; padding: 4px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
-    .btn-hist.active { background: rgba(56,189,248,0.16); border-color: var(--sky); color: var(--sky); }
+    .search-input:focus, .text-input:focus { border-color: #FFFFFF; }
 
-    .catalog-scroll { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding-right: 4px; }
-    .dish-item { padding: 9px 0; border-bottom: 1px solid var(--glass-border-soft); display: flex; flex-direction: column; gap: 10px; }
+    .chips-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: var(--bg); border: 1px solid var(--border); color: var(--sub);
+      border-radius: 99px; padding: 4px 11px; font-size: 12.5px; cursor: pointer;
+    }
+    .chip.active-amber { background: var(--ny-cream); border-color: var(--ny-cream); color: #000000; font-weight: 700; }
+    .chip.active-blue { background: var(--ny-blue); border-color: var(--ny-blue); color: #FFFFFF; font-weight: 700; }
+    .chip.active-purple { background: var(--ny-cream); border-color: var(--ny-cream); color: #000000; font-weight: 700; }
+    .chip.active-green { background: var(--ny-cream); border-color: var(--ny-cream); color: #000000; font-weight: 700; }
+
+    .btn-hist {
+      background: var(--surface); border: 1px solid var(--border); color: var(--sub);
+      border-radius: 4px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-hist.active { background: var(--ny-blue); border-color: var(--ny-blue); color: #FFFFFF; }
+
+    .catalog-scroll { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding-right: 4px; }
+    .dish-item { padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
     .dish-item:last-child { border-bottom: none; }
-    .dish-item.expanded { background: rgba(255,255,255,0.045); border: 1px solid rgba(56,189,248,0.7); border-radius: 13px; padding: 13px; }
+    .dish-item.expanded { background: var(--inner); border: 1px solid #FFFFFF; border-radius: 4px; padding: 12px; }
     .dish-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .dish-name { font-size: 15.5px; font-weight: 700; color: #FFFFFF; }
+    .dish-name { font-family: var(--font-editorial); font-size: 16.5px; font-weight: 600; color: #FFFFFF; }
     .tags-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
-    .tag { font-size: 11.5px; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
-    .tag-Pollo { background: rgba(245,158,11,0.15); color: #FBBF24; }
-    .tag-Huevo { background: rgba(253,230,138,0.14); color: #FDE68A; }
-    .tag-Cerdo { background: rgba(249,168,212,0.14); color: #F9A8D4; }
-    .tag-Res { background: rgba(252,165,165,0.14); color: #FCA5A5; }
-    .tag-Pescado { background: rgba(56,189,248,0.15); color: #38BDF8; }
-    .tag-Embutido { background: rgba(253,186,116,0.15); color: #FDBA74; }
-    .tag-tipo { background: var(--glass-surface); color: var(--sub); }
+    .tag { font-size: 11px; padding: 2px 7px; border-radius: 3px; font-weight: 700; border: 1px solid var(--border); background: var(--surface); color: var(--sub); }
+    .tag-Pollo { color: #F3C677; }
+    .tag-Huevo { color: #EAE6DF; }
+    .tag-Cerdo { color: #E5989B; }
+    .tag-Res { color: #E56B6F; }
+    .tag-Pescado { color: #6EB5FF; }
+    .tag-Embutido { color: #E09F3E; }
+    .tag-tipo { color: var(--muted); }
+
     .actions-inline { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .btn-edit { background: transparent; border: none; color: var(--muted); font-size: 17px; cursor: pointer; padding: 3px 5px; }
+    .btn-edit { background: transparent; border: none; color: var(--muted); font-size: 16px; cursor: pointer; padding: 3px 5px; }
     .btn-add-sm {
-      background: rgba(37,99,235,0.85); border: 1px solid rgba(96,165,250,0.4); color: #FFFFFF;
-      border-radius: 8px; padding: 6px 12px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      background: var(--ny-blue); border: none; color: #FFFFFF;
+      border-radius: 4px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .meal-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .meal-btn {
-      background: var(--glass-surface); border: 1px solid var(--glass-border); color: #FFFFFF;
-      border-radius: 10px; height: 42px; font-size: 14px; font-weight: 700; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border-strong); color: #FFFFFF;
+      border-radius: 4px; height: 40px; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
-    .meal-btn:hover { background: rgba(245,158,11,0.18); border-color: var(--amber); color: #FBBF24; }
+    .meal-btn:hover { background: var(--ny-cream); color: #000000; border-color: var(--ny-cream); }
+
     .dashed-bar {
-      background: var(--glass-inner); border: 1px dashed rgba(255,255,255,0.18); border-radius: 12px;
+      background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 4px;
       padding: 10px 13px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
     }
-    .dashed-bar span { font-size: 15px; font-weight: 700; color: var(--sub); }
+    .dashed-bar span { font-size: 14px; font-weight: 700; color: var(--sub); }
     .plus-sq {
-      width: 44px; height: 29px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22);
-      color: #FFFFFF; font-size: 19px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 28px; border-radius: 4px; border: none;
+      background: var(--ny-blue) !important; color: #FFFFFF; font-size: 18px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
+
     .item-card {
-      background: linear-gradient(145deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.015) 100%);
-      border: 1px solid var(--glass-border-soft); box-shadow: var(--glass-highlight); border-radius: 13px;
+      background: var(--inner); border: 1px solid var(--border); border-radius: 4px;
       padding: 12px 13px; display: flex; align-items: center; gap: 12px;
     }
-    .item-card.done { opacity: 0.72; }
+    .item-card.done { opacity: 0.65; }
     .chk-box {
-      width: 22px; height: 22px; border-radius: 6px; border: 1.6px solid var(--muted); background: rgba(255,255,255,0.03);
+      width: 21px; height: 21px; border-radius: 3px; border: 1.5px solid var(--muted); background: transparent;
       cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
-      color: #FFFFFF; font-size: 14px; font-weight: 700;
+      color: #000000; font-size: 13px; font-weight: 700;
     }
-    .chk-box.checked-blue { background: var(--blue); border-color: #60A5FA; }
-    .chk-box.checked-green { background: #10B981; border-color: #6EE7B7; }
-    .chk-box.checked-sky { background: #0EA5E9; border-color: #7DD3FC; }
+    .chk-box.checked-blue, .chk-box.checked-green, .chk-box.checked-sky {
+      background: var(--ny-cream); border-color: var(--ny-cream); color: #000000;
+    }
     .thumb-box {
-      width: 46px; height: 46px; border-radius: 9px; background: var(--glass-surface); border: 1px solid var(--glass-border-soft);
-      color: var(--muted); font-size: 11px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 4px; background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); font-size: 10.5px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
     }
     .thumb-box img { width: 100%; height: 100%; object-fit: cover; }
     .item-main { flex: 1; min-width: 0; }
-    .item-title { font-size: 15px; font-weight: 700; color: #FFFFFF; word-break: break-word; line-height: 1.3; }
+    .item-title { font-family: var(--font-editorial); font-size: 16px; font-weight: 600; color: #FFFFFF; word-break: break-word; line-height: 1.3; }
     .item-link {
-      font-size: 15px; font-weight: 700; color: #E9D5FF; text-decoration: none;
-      border-bottom: 1px dashed rgba(168,85,247,0.65); word-break: break-word; line-height: 1.35; display: inline-block;
+      font-family: var(--font-editorial); font-size: 16px; font-weight: 600; color: #FFFFFF; text-decoration: none;
+      border-bottom: 1px solid var(--ny-blue); word-break: break-word; line-height: 1.3; display: inline-block;
     }
-    .item-link:hover { color: #FFFFFF; border-bottom-color: #FFFFFF; }
+    .item-link:hover { color: #6EB5FF; }
     .item-card.done .item-title, .item-card.done .item-link { text-decoration: line-through; color: var(--muted); font-weight: 400; border-bottom: none; }
-    .item-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 4px; font-size: 13px; color: var(--muted); }
-    .price-txt { color: #FBBF24; font-weight: 700; font-size: 13.5px; }
+    .item-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+    .price-txt { color: var(--ny-cream); font-weight: 700; font-size: 13px; }
     .who-badge {
-      background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.3); color: var(--sky);
-      font-size: 11px; padding: 2px 8px; border-radius: 5px; font-weight: 700;
+      background: var(--surface); border: 1px solid var(--border); color: var(--sub);
+      font-size: 11px; padding: 1px 7px; border-radius: 3px; font-weight: 700;
     }
     .btn-pag {
-      background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.35); color: var(--sky);
-      border-radius: 7px; padding: 5px 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: var(--ny-blue); border: none; color: #FFFFFF;
+      border-radius: 4px; padding: 5px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .btn-pag.paid { background: var(--glass-surface); border-color: var(--glass-border-soft); color: var(--muted); }
+    .btn-pag.paid { background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+
     .inline-form {
-      background: rgba(14,16,20,0.96); border-radius: 13px; padding: 14px; border: 1.2px solid var(--glass-border);
-      box-shadow: var(--glass-highlight); display: flex; flex-direction: column; gap: 10px;
+      background: var(--bg); border-radius: 6px; padding: 14px; border: 1px solid var(--border-strong);
+      display: flex; flex-direction: column; gap: 10px;
     }
-    .form-head { font-family: var(--font-title); display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 700; }
-    .btn-close-txt { background: transparent; border: none; font-family: var(--font-body); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .form-head { font-family: var(--font-display); display: flex; justify-content: space-between; align-items: center; font-size: 17px; font-weight: 700; }
+    .btn-close-txt { background: transparent; border: none; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; color: var(--sub) !important; }
     .url-row { display: flex; gap: 8px; }
     .btn-fetch {
-      background: rgba(126,34,206,0.9); border: 1px solid rgba(192,132,252,0.35); color: #FFFFFF;
-      border-radius: 9px; padding: 0 14px; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      background: var(--ny-blue); border: none; color: #FFFFFF;
+      border-radius: 4px; padding: 0 14px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .warn-box {
-      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.65); color: #FBBF24;
-      border-radius: 9px; padding: 8px 11px; font-size: 13px; font-weight: 700;
+      background: var(--surface); border: 1px solid var(--amber); color: var(--amber);
+      border-radius: 4px; padding: 8px 11px; font-size: 13px; font-weight: 700;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .seg-btn {
-      background: var(--glass-surface); border: 1px solid var(--glass-border-soft); color: var(--sub);
-      border-radius: 9px; height: 33px; font-size: 13.5px; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border); color: var(--sub);
+      border-radius: 4px; height: 33px; font-size: 13.5px; cursor: pointer;
     }
-    .seg-btn.active-blue { background: rgba(56,189,248,0.16); border-color: var(--sky); color: var(--sky); font-weight: 700; }
-    .seg-btn.active-green { background: rgba(52,211,153,0.16); border-color: var(--green); color: #6EE7B7; font-weight: 700; }
+    .seg-btn.active-blue, .seg-btn.active-green { background: var(--ny-cream); border-color: var(--ny-cream); color: #000000; font-weight: 700; }
     .btn-primary {
-      width: 100%; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; height: 40px;
-      color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer;
+      width: 100%; border: none; border-radius: 4px; height: 40px;
+      background: var(--ny-blue) !important; color: #FFFFFF; font-size: 14.5px; font-weight: 700; cursor: pointer;
     }
     .btn-cancel {
-      background: var(--glass-surface); border: 1px solid var(--glass-border); border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
       height: 40px; color: var(--sub); font-size: 14px; font-weight: 700; cursor: pointer;
     }
-    .form-hint { font-size: 12.5px; color: var(--muted); }
+    .form-hint { font-size: 12px; color: var(--muted); }
     .cal-day-block {
-      background: var(--glass-inner); border: 1px solid var(--glass-border-soft); border-radius: 10px;
-      padding: 9px 13px; display: flex; flex-direction: column; gap: 5px;
+      background: var(--inner); border: 1px solid var(--border); border-radius: 4px;
+      padding: 10px 13px; display: flex; flex-direction: column; gap: 5px;
     }
-    .cal-day-title { font-family: var(--font-title); font-size: 14.5px; font-weight: 700; color: var(--sky); }
-    .cal-row { font-size: 13.5px; color: #E5E7EB; }
+    .cal-day-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--ny-cream); border-bottom: 1px solid var(--border); padding-bottom: 3px; margin-bottom: 2px; }
+    .cal-row { font-family: var(--font-editorial); font-size: 14.5px; color: var(--text); }
 
-    /* Barra de navegación inferior fija (Liquid Glass) */
+    /* Píldora inferior estilo Safari / New Yorker */
     .bottom-nav {
-      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 20px); max-width: 445px;
-      background: rgba(14, 16, 21, 0.92);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.14);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 10px 30px rgba(0,0,0,0.85);
-      border-radius: 18px; padding: 6px;
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 440px;
+      background: rgba(28, 28, 30, 0.78);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.85);
+      border-radius: 99px; padding: 5px 8px;
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; z-index: 90;
     }
     .nav-btn {
-      background: transparent; border: 1px solid transparent; border-radius: 12px;
+      background: transparent; border: none; border-radius: 99px;
       padding: 6px 2px; color: var(--muted); cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-family: var(--font-body); font-size: 11px; font-weight: 700;
+      font-family: var(--font-ui); font-size: 10.5px; font-weight: 700;
     }
-    .nav-btn .nav-ico { font-size: 17px; line-height: 1; }
+    .nav-btn .nav-ico { font-size: 16px; line-height: 1; }
     .nav-btn.active {
-      background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.16);
-      color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.14);
+      color: #FFFFFF;
     }
 
     #loader {
-      position: fixed; top: 10px; right: 14px; background: rgba(16,29,54,0.9); border: 1px solid var(--sky);
-      color: var(--sky); font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 99px; display: none; z-index: 99;
+      position: fixed; top: 10px; right: 14px; background: var(--surface); border: 1px solid var(--border-strong);
+      color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 4px; display: none; z-index: 99;
     }
   </style>
 </head>
@@ -281,8 +312,12 @@
   <div id="loader">Guardando...</div>
 
   <div class="app-header">
-    <span class="brand-title">FVS</span>
-    <span class="live-pill" id="live-pill">● Conectando...</span>
+    <div></div>
+    <div class="masthead">
+      <span class="masthead-sub">HOGAR</span>
+      <span class="brand-title">FVS</span>
+    </div>
+    <span class="live-pill" id="live-pill">Conectando</span>
   </div>
 
   <div id="api-warning" class="warn-box" style="display:none;width:calc(100% - 24px);max-width:441px;"></div>
@@ -293,11 +328,10 @@
       <div class="section-card">
         <div class="sec-header">
           <div class="sec-title-wrap">
-            <span class="sec-icon" style="color:#38BDF8;">📅</span>
             <span class="sec-title">CALENDARIO</span>
             <span class="badge-count" id="cal-count">0</span>
           </div>
-          <div class="header-right"><span style="color:var(--muted);font-size:13.5px;">Semana</span></div>
+          <div class="header-right"><span style="color:var(--muted);font-size:12.5px;letter-spacing:1px;">SEMANA</span></div>
         </div>
         <div class="sec-body" id="cal-body"></div>
       </div>
@@ -308,7 +342,6 @@
       <div class="section-card">
         <div class="sec-header">
           <div class="sec-title-wrap">
-            <span class="sec-icon" style="color:#F59E0B;">🍴</span>
             <span class="sec-title">MENÚ</span>
             <span class="badge-count" id="menu-count">0</span>
           </div>
@@ -333,13 +366,12 @@
       <div class="section-card">
         <div class="sec-header">
           <div class="sec-title-wrap">
-            <span class="sec-icon" style="color:#A855F7;">🛒</span>
             <span class="sec-title">COMPRAS</span>
             <span class="badge-count" id="compras-count">0</span>
           </div>
           <div class="header-right">
             <span id="compras-total">S/ 0.00</span>
-            <button class="btn-hist" id="compras-hist-btn" onclick="toggleComprasHistory()">📜 Historial (0)</button>
+            <button class="btn-hist" id="compras-hist-btn" onclick="toggleComprasHistory()">Historial (0)</button>
           </div>
         </div>
         <div class="sec-body">
@@ -355,12 +387,11 @@
       <div class="section-card">
         <div class="sec-header">
           <div class="sec-title-wrap">
-            <span class="sec-icon" style="color:#34D399;">☑</span>
             <span class="sec-title">PENDIENTES</span>
             <span class="badge-count" id="pend-count">0</span>
           </div>
           <div class="header-right">
-            <button class="btn-hist" id="pend-hist-btn" onclick="togglePendHistory()">📜 Historial (0)</button>
+            <button class="btn-hist" id="pend-hist-btn" onclick="togglePendHistory()">Historial (0)</button>
           </div>
         </div>
         <div class="sec-body">
@@ -376,12 +407,11 @@
       <div class="section-card">
         <div class="sec-header">
           <div class="sec-title-wrap">
-            <span class="sec-icon" style="color:#38BDF8;">⚡</span>
             <span class="sec-title">GASTOS</span>
           </div>
           <div class="header-right">
             <span id="gastos-total">S/ 0.00</span>
-            <button class="btn-hist" id="gastos-hist-btn" onclick="toggleGastosHistory()">📜 Historial (0)</button>
+            <button class="btn-hist" id="gastos-hist-btn" onclick="toggleGastosHistory()">Historial (0)</button>
           </div>
         </div>
         <div class="sec-body">
@@ -392,7 +422,7 @@
     </div>
   </div>
 
-  <!-- MENÚ INFERIOR -->
+  <!-- PÍLDORA INFERIOR -->
   <nav class="bottom-nav" id="bottom-nav">
     <button class="nav-btn active" onclick="goToTab(0)"><span class="nav-ico">📅</span><span>Cal.</span></button>
     <button class="nav-btn" onclick="goToTab(1)"><span class="nav-ico">🍴</span><span>Menú</span></button>
@@ -454,8 +484,8 @@
 
     function updateLivePill(status) {
       const pill = document.getElementById('live-pill');
-      if (status === 'SUBSCRIBED') { pill.textContent = '● En vivo'; pill.classList.add('on'); }
-      else { pill.textContent = '● Reconectando...'; pill.classList.remove('on'); }
+      if (status === 'SUBSCRIBED') { pill.textContent = 'En vivo'; pill.classList.add('on'); }
+      else { pill.textContent = 'Offline'; pill.classList.remove('on'); }
     }
 
     function renderAll(skipOpenForms = false) {
@@ -510,11 +540,10 @@
       const selDayObj = DAYS.find(d => d.key === ui.selectedDay) || { label: ui.selectedDay };
       document.getElementById('menu-added-title').textContent = `YA AÑADIDO EN ${selDayObj.label.toUpperCase()}`;
 
-      // Solo se ve lo del día seleccionado
       const dayMeals = state.calendario.filter(c => c.dia === ui.selectedDay);
       document.getElementById('menu-added-list').innerHTML = dayMeals.length === 0
         ? `<div class="label-muted">Nada añadido para ${selDayObj.label}.</div>`
-        : dayMeals.map(c => `<div class="added-card"><div class="added-text"><span class="dot-amber" style="width:7.5px;height:7.5px;flex-shrink:0;"></span><span>${c.comida}: ${esc(c.platoNombre)}</span></div><button class="btn-del" onclick="removeCalMeal('${c.id}')">✕</button></div>`).join('');
+        : dayMeals.map(c => `<div class="added-card"><div class="added-text"><span class="dot-amber" style="width:6px;height:6px;flex-shrink:0;"></span><span><b>${c.comida}:</b> ${esc(c.platoNombre)}</span></div><button class="btn-del" onclick="removeCalMeal('${c.id}')">✕</button></div>`).join('');
 
       document.getElementById('menu-prot-chips').innerHTML = `<span class="label-muted">Proteína:</span>` + PROTEINS.map(p =>
         `<button class="chip ${ui.menuProts.includes(p) ? 'active-amber' : ''}" onclick="toggleProtFilter('${p}')">${p}</button>`).join('');
@@ -553,7 +582,7 @@
             <div><div class="dish-name">${esc(p.nombre)}</div>
               <div class="tags-row">${p.proteinas.map(pr => `<span class="tag tag-${pr}">${pr}</span>`).join('')}${(p.tipos || []).map(tp => `<span class="tag tag-tipo">${tp}</span>`).join('')}</div>
             </div>
-            ${isExp ? `<button class="btn-close-txt" style="color:var(--muted)" onclick="expandDish(null)">✕</button>` :
+            ${isExp ? `<button class="btn-close-txt" onclick="expandDish(null)">✕</button>` :
               `<div class="actions-inline"><button class="btn-edit" onclick="openPlatoForm('${p.id}')">✎</button><button class="btn-add-sm" onclick="expandDish('${p.id}')">+ Añadir</button></div>`}
           </div>
           ${isExp ? `<div class="meal-btns">
@@ -608,16 +637,16 @@
       const box = document.getElementById('menu-form-container');
       if (!ui.menuFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openPlatoForm()"><span>+ Crear plato o editar catálogo</span></div>`; return; }
       const p = ui.editingPlato;
-      box.innerHTML = `<div class="inline-form" style="border-color:rgba(245,158,11,0.7);">
-        <div class="form-head"><span>${p.id ? 'Editar plato' : '+ Nuevo plato'}</span><button class="btn-close-txt" style="color:#FBBF24;" onclick="closePlatoForm()">Cerrar ▲</button></div>
+      box.innerHTML = `<div class="inline-form">
+        <div class="form-head"><span>${p.id ? 'Editar plato' : 'Nuevo plato'}</span><button class="btn-close-txt" onclick="closePlatoForm()">Cerrar ▲</button></div>
         <input type="text" id="plato-nombre-inp" class="text-input sm" placeholder="Nombre del plato" value="${esc(p.nombre)}" oninput="ui.editingPlato.nombre=this.value" />
         <div class="label-sm">Proteínas (múltiple):</div>
         <div class="chips-row">${PROTEINS.filter(x => x !== 'Todo').map(pr => `<button class="chip ${p.proteinas.includes(pr) ? 'active-amber' : ''}" onclick="togglePlatoFormProt('${pr}')">${pr}</button>`).join('')}</div>
         <div class="label-sm">Tipo:</div>
         <div class="chips-row">${['Hacer','Comprar'].map(t => `<button class="chip ${(p.tipos || []).includes(t) ? 'active-blue' : ''}" onclick="togglePlatoFormTipo('${t}')">${t}</button>`).join('')}</div>
         <div style="display:flex;gap:10px;margin-top:4px;">
-          ${p.id ? `<button class="btn-cancel" style="padding:0 15px;color:#FCA5A5;background:rgba(239,68,68,0.14);border-color:rgba(248,113,113,0.3);" onclick="deleteCurrentPlato('${p.id}')">Eliminar</button>` : ''}
-          <button class="btn-primary" style="background:rgba(37,99,235,0.9);" onclick="submitPlato()">Guardar plato</button>
+          ${p.id ? `<button class="btn-cancel" style="padding:0 15px;color:var(--red);" onclick="deleteCurrentPlato('${p.id}')">Eliminar</button>` : ''}
+          <button class="btn-primary" onclick="submitPlato()">Guardar plato</button>
         </div>
       </div>`;
     }
@@ -637,7 +666,6 @@
       runServer('deletePlato', id).catch(() => {});
     }
 
-    /* COMPRAS + HISTORIAL */
     function toggleComprasHistory() { ui.comprasShowHistory = !ui.comprasShowHistory; renderCompras(); }
 
     function renderCompras(skipOpenForms = false) {
@@ -647,7 +675,7 @@
       document.getElementById('compras-total').textContent = `S/ ${pending.reduce((s,c) => s + Number(c.precio || 0), 0).toFixed(2)}`;
 
       const hBtn = document.getElementById('compras-hist-btn');
-      hBtn.textContent = ui.comprasShowHistory ? `← Activos (${pending.length})` : `📜 Historial (${bought.length})`;
+      hBtn.textContent = ui.comprasShowHistory ? `← Activos (${pending.length})` : `Historial (${bought.length})`;
       hBtn.classList.toggle('active', ui.comprasShowHistory);
 
       document.getElementById('compras-filter-chips').innerHTML = `<span class="label-muted">Quién compra:</span>` + PEOPLE.map(p =>
@@ -662,7 +690,7 @@
           ? `<a href="${esc(c.url.trim())}" target="_blank" rel="noopener noreferrer" class="item-link">${esc(c.nombre)} ↗</a>`
           : `<div class="item-title">${esc(c.nombre)}</div>`;
         return `<div class="item-card ${c.comprado ? 'done' : ''}">
-          <button class="chk-box ${c.comprado ? 'checked-blue' : ''}" onclick="onToggleCompra('${c.id}', ${!c.comprado})" title="${c.comprado ? 'Volver a activos' : 'Marcar comprado'}">${c.comprado ? '✓' : ''}</button>
+          <button class="chk-box ${c.comprado ? 'checked-blue' : ''}" onclick="onToggleCompra('${c.id}', ${!c.comprado})">${c.comprado ? '✓' : ''}</button>
           <div class="thumb-box">${c.imagen ? `<img src="${esc(c.imagen)}" alt="IMG" />` : 'IMG'}</div>
           <div class="item-main">
             ${titleHtml}
@@ -696,17 +724,17 @@
 
     function renderCompraForm() {
       const box = document.getElementById('compras-form-container');
-      if (!ui.comprasFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openCompraForm()"><span>Añadir compra</span><button class="plus-sq" style="background:rgba(126,34,206,0.9);">+</button></div>`; return; }
+      if (!ui.comprasFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openCompraForm()"><span>Añadir compra</span><button class="plus-sq">+</button></div>`; return; }
       const c = ui.editingCompra;
-      box.innerHTML = `<div class="inline-form" style="border-color:rgba(168,85,247,0.75);">
-        <div class="form-head"><span>${c.id ? '✎ Editar compra' : '+ Nueva compra por URL'}</span><button class="btn-close-txt" style="color:#E9D5FF;" onclick="closeCompraForm()">Cerrar ▲</button></div>
+      box.innerHTML = `<div class="inline-form">
+        <div class="form-head"><span>${c.id ? 'Editar compra' : 'Nueva compra por URL'}</span><button class="btn-close-txt" onclick="closeCompraForm()">Cerrar ▲</button></div>
         <div class="url-row"><input type="text" id="cmp-url" class="text-input sm" placeholder="https://tienda.ejemplo.com/producto..." value="${esc(c.url)}" oninput="ui.editingCompra.url=this.value" /><button class="btn-fetch" onclick="onFetchUrl()">Fetchear</button></div>
         ${ui.urlFetchFailed ? `<div class="warn-box">No logré leer la URL — introduce tú el dato</div>` : ''}
         <div class="label-sm">Nombre del producto</div><input type="text" id="cmp-nombre" class="text-input sm" placeholder="Ej. Mochila escolar" value="${esc(c.nombre)}" oninput="ui.editingCompra.nombre=this.value" />
         <div class="label-sm">Precio (S/)</div><input type="number" step="0.01" id="cmp-precio" class="text-input sm" placeholder="S/ 0.00" value="${c.precio}" oninput="ui.editingCompra.precio=this.value" />
         <div class="label-sm">Quién lo compra:</div>
         <div class="seg-3">${ASSIGN_PEOPLE.map(p => `<button class="seg-btn ${c.quien === p ? 'active-blue' : ''}" onclick="ui.editingCompra.quien='${p}';renderCompraForm()">${p}</button>`).join('')}</div>
-        <button class="btn-primary" style="background:rgba(37,99,235,0.9);margin-top:4px;" onclick="submitCompra()">Guardar en Compras</button>
+        <button class="btn-primary" style="margin-top:4px;" onclick="submitCompra()">Guardar en Compras</button>
       </div>`;
     }
 
@@ -728,7 +756,6 @@
       runServer('saveCompra', item).catch(() => {});
     }
 
-    /* PENDIENTES + HISTORIAL */
     function togglePendHistory() { ui.pendShowHistory = !ui.pendShowHistory; renderPendientes(); }
 
     function renderPendientes(skipOpenForms = false) {
@@ -737,7 +764,7 @@
       document.getElementById('pend-count').textContent = active.length;
 
       const hBtn = document.getElementById('pend-hist-btn');
-      hBtn.textContent = ui.pendShowHistory ? `← Activos (${active.length})` : `📜 Historial (${done.length})`;
+      hBtn.textContent = ui.pendShowHistory ? `← Activos (${active.length})` : `Historial (${done.length})`;
       hBtn.classList.toggle('active', ui.pendShowHistory);
 
       document.getElementById('pend-filter-chips').innerHTML = `<span class="label-muted">Quién lo hace:</span>` + PEOPLE.map(p =>
@@ -750,7 +777,7 @@
           <button class="chk-box ${p.hecho ? 'checked-green' : ''}" onclick="onTogglePendiente('${p.id}', ${!p.hecho})">${p.hecho ? '✓' : ''}</button>
           <div class="item-main">
             <div class="item-title">${esc(p.titulo)}</div>
-            <div class="item-meta">${p.hecho ? `<span>${p.quien} (Hecho) · ${esc(p.fecha)}</span>` : `<span class="who-badge">${p.quien}</span><span>📅 ${esc(p.fecha)}</span>`}</div>
+            <div class="item-meta">${p.hecho ? `<span>${p.quien} (Hecho) · ${esc(p.fecha)}</span>` : `<span class="who-badge">${p.quien}</span><span>${esc(p.fecha)}</span>`}</div>
           </div>
           <button class="btn-edit" onclick="openPendForm('${p.id}')">✎</button>
           <button class="btn-del" onclick="onDeletePendiente('${p.id}')">✕</button>
@@ -779,10 +806,10 @@
 
     function renderPendForm() {
       const box = document.getElementById('pend-form-container');
-      if (!ui.pendFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openPendForm()"><span>Añadir pendiente</span><button class="plus-sq" style="background:rgba(5,150,105,0.9);">+</button></div>`; return; }
+      if (!ui.pendFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openPendForm()"><span>Añadir pendiente</span><button class="plus-sq">+</button></div>`; return; }
       const p = ui.editingPend, hoy = todayDDMMYYYY(0), manana = todayDDMMYYYY(1);
-      box.innerHTML = `<div class="inline-form" style="border-color:rgba(52,211,153,0.75);">
-        <div class="form-head"><span>${p.id ? '✎ Editar pendiente' : '+ Nuevo pendiente'}</span><button class="btn-close-txt" style="color:#6EE7B7;" onclick="closePendForm()">Cerrar ▲</button></div>
+      box.innerHTML = `<div class="inline-form">
+        <div class="form-head"><span>${p.id ? 'Editar pendiente' : 'Nuevo pendiente'}</span><button class="btn-close-txt" onclick="closePendForm()">Cerrar ▲</button></div>
         <div class="label-sm">Pendiente</div><input type="text" id="pen-titulo" class="text-input sm" placeholder="Ej. Agendar cita con el dentista" value="${esc(p.titulo)}" oninput="ui.editingPend.titulo=this.value" />
         <div class="label-sm">Fecha:</div>
         <div style="display:flex;gap:8px;align-items:center;">
@@ -792,7 +819,7 @@
         </div>
         <div class="label-sm">Quién lo hace:</div>
         <div class="seg-3">${ASSIGN_PEOPLE.map(per => `<button class="seg-btn ${p.quien === per ? 'active-green' : ''}" onclick="ui.editingPend.quien='${per}';renderPendForm()">${per}</button>`).join('')}</div>
-        <button class="btn-primary" style="background:rgba(5,150,105,0.9);margin-top:4px;" onclick="submitPendiente()">Guardar en Pendientes</button>
+        <button class="btn-primary" style="margin-top:4px;" onclick="submitPendiente()">Guardar en Pendientes</button>
       </div>`;
     }
 
@@ -805,30 +832,29 @@
       runServer('savePendiente', item).catch(() => {});
     }
 
-    /* GASTOS CORRIENTES + HISTORIAL */
     function toggleGastosHistory() { ui.gastosShowHistory = !ui.gastosShowHistory; renderGastos(); }
 
     function renderGastos(skipOpenForms = false) {
       const unpaid = state.gastos.filter(g => !g.pagado);
       const paid = state.gastos.filter(g => g.pagado);
       const total = state.gastos.reduce((s, g) => s + Number(g.monto || 0), 0);
-      document.getElementById('gastos-total').textContent = `Mes: S/ ${total.toFixed(2)}`;
+      document.getElementById('gastos-total').textContent = `S/ ${total.toFixed(2)}`;
 
       const hBtn = document.getElementById('gastos-hist-btn');
-      hBtn.textContent = ui.gastosShowHistory ? `← Por pagar (${unpaid.length})` : `📜 Historial (${paid.length})`;
+      hBtn.textContent = ui.gastosShowHistory ? `← Por pagar (${unpaid.length})` : `Historial (${paid.length})`;
       hBtn.classList.toggle('active', ui.gastosShowHistory);
 
       const sourceList = ui.gastosShowHistory ? paid : unpaid;
       document.getElementById('gastos-list').innerHTML = sourceList.map(g => `
         <div class="item-card ${g.pagado ? 'done' : ''}">
-          <button class="chk-box ${g.pagado ? 'checked-sky' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})" title="${g.pagado ? 'Reactivar para el mes' : 'Marcar pagado'}">${g.pagado ? '✓' : ''}</button>
+          <button class="chk-box ${g.pagado ? 'checked-sky' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">${g.pagado ? '✓' : ''}</button>
           <div class="item-main">
             <div class="item-title">${esc(g.servicio)}</div>
             <div class="item-meta">${g.pagado ? `<span>S/ ${Number(g.monto).toFixed(2)} · Pagado ${esc(g.fecha)} · ${g.quien}</span>` : `<span class="price-txt">S/ ${Number(g.monto).toFixed(2)}</span><span>· Fecha: ${esc(g.fecha)} · ${g.quien}</span>`}</div>
           </div>
           <button class="btn-edit" onclick="openGastoForm('${g.id}')">✎</button>
           <button class="btn-pag ${g.pagado ? 'paid' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">${g.pagado ? 'React.' : 'Pag.'}</button>
-        </div>`).join('') || `<div class="label-muted">${ui.gastosShowHistory ? 'Sin pagos registrados en historial.' : 'Todos los gastos del mes están pagados 🎉'}</div>`;
+        </div>`).join('') || `<div class="label-muted">${ui.gastosShowHistory ? 'Sin pagos registrados en historial.' : 'Todos los gastos del mes están pagados.'}</div>`;
       if (!(skipOpenForms && ui.gastoFormOpen)) renderGastoForm();
     }
 
@@ -848,19 +874,19 @@
 
     function renderGastoForm() {
       const box = document.getElementById('gastos-form-container');
-      if (!ui.gastoFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openGastoForm()"><span>Agregar gasto fijo</span><button class="plus-sq" style="background:rgba(2,132,199,0.9);">+</button></div>`; return; }
+      if (!ui.gastoFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openGastoForm()"><span>Agregar gasto fijo</span><button class="plus-sq">+</button></div>`; return; }
       const g = ui.editingGasto;
-      box.innerHTML = `<div class="inline-form" style="border-color:rgba(56,189,248,0.75);">
-        <div class="form-head"><span>Editar / Agregar gasto fijo</span><button class="btn-close-txt" style="color:var(--sky);" onclick="closeGastoForm()">Cerrar ▲</button></div>
+      box.innerHTML = `<div class="inline-form">
+        <div class="form-head"><span>Editar / Agregar gasto fijo</span><button class="btn-close-txt" onclick="closeGastoForm()">Cerrar ▲</button></div>
         <div class="label-sm">Servicio</div><input type="text" id="gas-servicio" class="text-input sm" placeholder="Ej. Luz, Gas, Internet" value="${esc(g.servicio)}" oninput="ui.editingGasto.servicio=this.value" />
         <div class="grid-2">
-          <div><div class="label-sm" style="margin-bottom:5px;">Monto exacto (S/)</div><input type="number" step="0.01" id="gas-monto" class="text-input sm" style="color:#FBBF24;font-weight:700;" value="${g.monto}" oninput="ui.editingGasto.monto=this.value" /></div>
+          <div><div class="label-sm" style="margin-bottom:5px;">Monto exacto (S/)</div><input type="number" step="0.01" id="gas-monto" class="text-input sm" style="color:var(--ny-cream);font-weight:700;" value="${g.monto}" oninput="ui.editingGasto.monto=this.value" /></div>
           <div><div class="label-sm" style="margin-bottom:5px;">Fecha de pago</div><input type="date" id="gas-fecha" class="text-input sm" value="${toIsoDate(g.fecha)}" onchange="ui.editingGasto.fecha=fromIsoDate(this.value)" /></div>
         </div>
         <div class="form-hint">Al marcar pagado o registrar, el día se actualiza automáticamente.</div>
         <div class="label-sm">Quién paga:</div>
         <div class="seg-3">${ASSIGN_PEOPLE.map(per => `<button class="seg-btn ${g.quien === per ? 'active-blue' : ''}" onclick="ui.editingGasto.quien='${per}';renderGastoForm()">${per}</button>`).join('')}</div>
-        <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:4px;"><button class="btn-cancel" onclick="closeGastoForm()">Cancelar</button><button class="btn-primary" style="background:rgba(2,132,199,0.9);" onclick="submitGasto()">Guardar gasto fijo</button></div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:4px;"><button class="btn-cancel" onclick="closeGastoForm()">Cancelar</button><button class="btn-primary" onclick="submitGasto()">Guardar gasto fijo</button></div>
       </div>`;
     }
 
