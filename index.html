@@ -4,23 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <title>FVS</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css" />
   <style>
+    @font-face {
+      font-family: 'Helvetica Neue Black';
+      src: local('Helvetica Neue Black'), local('HelveticaNeue-Black'), local('HelveticaNeueBlack'), local('HelveticaNeue-CondensedBlack'), local('Helvetica Neue');
+      font-weight: 900;
+    }
+    @font-face {
+      font-family: 'Helvetica Neue Bold';
+      src: local('Helvetica Neue Bold'), local('HelveticaNeue-Bold'), local('HelveticaNeueBold'), local('Helvetica Neue');
+      font-weight: 700;
+    }
+
     :root {
       --bg: #000000;
       --card: #080808;
       --surface: #121212;
-      --inner: #040404;
-      --border: #222222;
-      --border-strong: #383838;
-      --text: #F4F4F2;
-      --sub: #C8C8C4;
-      --muted: #848480;
-      --dim: #555552;
-      --ivory: #E8E2D5;
-      --danger: #C9686B;
-      --live: #7FB069;
-      --font-cm: 'Computer Modern Serif', 'Times New Roman', Georgia, serif;
+      --border: #242424;
+      --border-strong: #363636;
+      --text: #FFFFFF;
+      --sub: #D4D4D8;
+      --muted: #8E8E93;
+      --dim: #52525B;
+      --lime: #5EE600;
+      --yellow: #FFE600;
+      --danger: #FF5A5F;
+      --font-reg: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --font-bold: 'Helvetica Neue Bold', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --font-black: 'Helvetica Neue Black', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,51 +39,49 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: var(--font-cm);
-      padding: 10px 0 94px 0;
+      font-family: var(--font-reg);
+      font-weight: 400;
+      padding: 8px 0 96px 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-height: 100vh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input {
-      font-family: var(--font-cm);
-    }
+    button, input { font-family: var(--font-reg); }
 
-    /* Cabecera editorial */
     .app-header {
-      width: 100%; max-width: 465px; padding: 10px 18px 12px 18px;
+      width: 100%; max-width: 465px; padding: 8px 16px 10px 16px;
       display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-      border-bottom: 1px solid var(--border);
     }
     .masthead {
       grid-column: 2;
       display: flex; flex-direction: column; align-items: center; line-height: 1;
     }
     .masthead-sub {
-      font-size: 11px; font-weight: 400; letter-spacing: 2.5px;
-      color: var(--muted); font-variant: small-caps; margin-bottom: 3px;
+      font-family: var(--font-reg); font-size: 10px; font-weight: 400; letter-spacing: 2.6px;
+      color: var(--muted); text-transform: uppercase; margin-bottom: 2px;
     }
     .brand-title {
-      font-size: 28px; font-weight: 700; letter-spacing: 4px; color: #FFFFFF;
+      font-family: var(--font-black); font-size: 28px; font-weight: 900; letter-spacing: 1.5px; color: #FFFFFF;
     }
     .live-pill {
       grid-column: 3; justify-self: end;
-      font-size: 11.5px; color: var(--muted);
-      border: 1px solid var(--border); background: var(--surface);
-      padding: 4px 9px; border-radius: 3px;
-      display: inline-flex; align-items: center; gap: 5px;
-      font-variant: small-caps; letter-spacing: 0.6px;
+      font-family: var(--font-bold); font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
+      color: var(--muted); background: var(--card); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 99px;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s;
     }
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
-    .live-pill.on { color: var(--text); border-color: var(--border-strong); }
-    .live-pill.on .live-dot { background: var(--live); }
+    .live-pill.on { color: var(--lime); border-color: rgba(94, 230, 0, 0.5); }
+    .live-pill.on .live-dot { background: var(--lime); }
+    .live-pill.syncing { color: var(--yellow); border-color: var(--yellow); }
+    .live-pill.syncing .live-dot { background: var(--yellow); }
 
-    /* Carrusel horizontal */
     .swipe-container {
       width: 100%; max-width: 465px;
       display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -84,275 +93,261 @@
       scroll-snap-align: start; padding: 0 14px;
     }
 
-    .section-card {
-      background: var(--card);
-      border-radius: 4px;
-      padding: 18px 18px;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .sec-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 10px; border-bottom: 1px solid var(--border);
-    }
-    .sec-title-wrap { display: flex; align-items: baseline; gap: 9px; }
+    .section-wrap { display: flex; flex-direction: column; gap: 14px; }
+    .sec-header { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+    .sec-title-wrap { display: flex; align-items: center; gap: 10px; }
     .sec-title {
-      font-size: 23px; font-weight: 700; letter-spacing: 1px;
-      color: #FFFFFF; font-variant: small-caps;
+      font-family: var(--font-black); font-size: 28px; font-weight: 900; letter-spacing: -0.4px; color: #FFFFFF;
     }
     .badge-count {
-      color: var(--muted); font-size: 13.5px; font-weight: 400;
-      border: 1px solid var(--border); background: var(--surface);
-      min-width: 24px; height: 22px; border-radius: 3px;
-      display: inline-flex; align-items: center; justify-content: center; padding: 0 6px;
+      font-family: var(--font-bold); color: var(--yellow); font-size: 13px; font-weight: 700;
+      border: 1px solid rgba(255, 230, 0, 0.6); background: transparent;
+      min-width: 36px; height: 24px; border-radius: 99px;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0 9px;
     }
-    .header-right { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--ivory); }
+    .header-right { font-family: var(--font-black); display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 900; color: #FFFFFF; }
     .sec-body { display: flex; flex-direction: column; gap: 13px; }
 
-    .label-caps {
-      font-size: 13.5px; font-weight: 700; color: var(--muted);
-      font-variant: small-caps; letter-spacing: 0.9px;
-    }
-    .label-sm { font-size: 14px; font-weight: 700; color: var(--sub); font-variant: small-caps; letter-spacing: 0.5px; }
-    .label-muted { font-size: 14px; color: var(--muted); font-style: italic; }
+    .label-caps { font-family: var(--font-bold); font-size: 14px; font-weight: 700; color: #FFFFFF; }
+    .label-sm { font-family: var(--font-bold); font-size: 13px; font-weight: 700; color: var(--sub); }
+    .label-muted { font-family: var(--font-reg); font-size: 13px; font-weight: 400; color: var(--muted); }
 
-    /* Tira de días */
-    .days-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-    .day-btn {
-      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
-      border-radius: 3px; height: 32px; font-size: 14px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;
+    .week-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .week-label { font-family: var(--font-bold); font-size: 14px; font-weight: 700; color: #FFFFFF; }
+    .week-arrows { display: flex; align-items: center; gap: 6px; }
+    .week-btn {
+      font-family: var(--font-bold); background: var(--card); border: 1px solid var(--border); color: var(--sub);
+      border-radius: 8px; height: 28px; padding: 0 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .day-btn.has-items { color: var(--text); }
-    .day-btn.active { background: var(--ivory); border-color: var(--ivory); color: #000000; }
-    .dot-amber { width: 5px; height: 5px; border-radius: 50%; background: var(--ivory); display: inline-block; }
+    .week-btn:hover { border-color: var(--lime); color: var(--lime); }
+
+    .days-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .day-btn {
+      font-family: var(--font-bold); background: var(--card); color: var(--sub); border: 1px solid var(--border);
+      border-radius: 10px; height: 44px; font-size: 12px; font-weight: 700;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    }
+    .day-btn .d-num { font-size: 13.5px; }
+    .day-btn.has-items { border-color: var(--border-strong); color: #FFFFFF; }
+    .day-btn.active { background: var(--lime); border-color: var(--lime); color: #000000; }
+    .dot-amber { width: 5px; height: 5px; border-radius: 50%; background: var(--yellow); display: inline-block; }
     .day-btn.active .dot-amber { background: #000000; }
 
-    .added-title { font-size: 13.5px; font-weight: 700; color: var(--ivory); font-variant: small-caps; letter-spacing: 0.9px; }
+    .added-title { font-family: var(--font-bold); font-size: 14px; font-weight: 700; color: #FFFFFF; }
+    .empty-dashed {
+      font-family: var(--font-reg); border: 1px dashed var(--border); border-radius: 12px; padding: 14px;
+      font-size: 13.5px; font-weight: 400; color: var(--muted);
+    }
     .added-card {
-      background: var(--inner); border: 1px solid var(--border);
-      border-radius: 3px; padding: 9px 10px 9px 12px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 12px 11px 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .added-text { display: flex; align-items: center; gap: 9px; font-size: 15.5px; color: var(--text); line-height: 1.3; }
+    .added-text { font-family: var(--font-bold); display: flex; align-items: center; gap: 9px; font-size: 14.5px; font-weight: 700; color: #FFFFFF; line-height: 1.3; }
     .btn-del {
-      background: transparent; border: 1px solid #3A2224; color: var(--danger);
-      border-radius: 3px; width: 26px; height: 24px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+      font-family: var(--font-bold); background: transparent; border: 1px solid #3A2022; color: var(--danger);
+      border-radius: 8px; width: 28px; height: 26px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
 
-    /* Buscador e inputs */
     .search-input, .text-input {
-      width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 3px;
-      padding: 9px 12px; color: #FFFFFF; font-size: 15px; outline: none;
+      width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; color: #FFFFFF; font-family: var(--font-reg); font-size: 14px; font-weight: 400; outline: none;
     }
-    .text-input.sm { background: var(--surface); padding: 8px 11px; font-size: 14.5px; }
-    .search-input::placeholder, .text-input::placeholder { color: var(--dim); font-style: italic; }
-    .search-input:focus, .text-input:focus { border-color: var(--ivory); }
+    .text-input.sm { background: var(--surface); border-radius: 9px; padding: 9px 12px; font-size: 14px; }
+    .search-input::placeholder, .text-input::placeholder { color: var(--dim); }
+    .search-input:focus, .text-input:focus { border-color: var(--lime); }
 
-    /* Filtros */
-    .chips-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .chips-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
     .chip {
-      background: var(--bg); border: 1px solid var(--border); color: var(--sub);
-      border-radius: 3px; padding: 3px 10px; font-size: 13.5px; cursor: pointer;
+      font-family: var(--font-bold); background: var(--card); border: 1px solid var(--border); color: var(--sub);
+      border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .chip.active-amber, .chip.active-blue, .chip.active-purple, .chip.active-green {
-      background: var(--ivory); border-color: var(--ivory); color: #000000; font-weight: 700;
+      background: var(--lime); border-color: var(--lime); color: #000000;
     }
 
     .btn-hist {
-      background: var(--surface); border: 1px solid var(--border); color: var(--sub);
-      border-radius: 3px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-      font-variant: small-caps; letter-spacing: 0.5px;
+      font-family: var(--font-bold); background: var(--card); border: 1px solid var(--border); color: var(--sub);
+      border-radius: 99px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .btn-hist.active { background: var(--ivory); border-color: var(--ivory); color: #000000; }
+    .btn-hist.active { background: var(--lime); border-color: var(--lime); color: #000000; }
 
-    /* Catálogo */
-    .catalog-scroll { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; padding-right: 4px; }
-    .dish-item { padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
-    .dish-item:last-child { border-bottom: none; }
-    .dish-item.expanded { background: var(--inner); border: 1px solid var(--ivory); border-radius: 3px; padding: 12px; margin: 4px 0; }
+    .divider-line { border-top: 1px solid var(--border); margin: 2px 0; }
+    .catalog-scroll { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 2px; }
+    .dish-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .dish-item.expanded { border-color: var(--yellow); }
     .dish-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .dish-name { font-size: 16.5px; font-weight: 700; color: #FFFFFF; }
-    .tags-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .dish-name { font-family: var(--font-bold); font-size: 15.5px; font-weight: 700; color: #FFFFFF; }
+    .tags-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
     .tag {
-      font-size: 12px; padding: 1px 7px; border-radius: 2px;
+      font-family: var(--font-reg); font-size: 11.5px; font-weight: 400; padding: 3px 9px; border-radius: 7px;
       border: 1px solid var(--border); background: var(--surface); color: var(--sub);
     }
-    .tag-tipo { color: var(--muted); font-style: italic; }
 
-    .actions-inline { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .btn-edit { background: transparent; border: none; color: var(--muted); font-size: 16px; cursor: pointer; padding: 3px 5px; }
+    .actions-inline { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .btn-edit { background: transparent; border: none; color: var(--muted); font-size: 16px; cursor: pointer; padding: 4px; }
     .btn-add-sm {
-      background: var(--ivory); border: none; color: #000000;
-      border-radius: 3px; padding: 5px 11px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      font-family: var(--font-bold); background: var(--yellow); border: none; color: #000000;
+      border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .meal-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .meal-btn {
-      background: var(--surface); border: 1px solid var(--border-strong); color: #FFFFFF;
-      border-radius: 3px; height: 38px; font-size: 14px; font-weight: 700; cursor: pointer;
+      font-family: var(--font-bold); background: var(--surface); border: 1px solid var(--border-strong); color: #FFFFFF;
+      border-radius: 10px; height: 38px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .meal-btn:hover { background: var(--ivory); color: #000000; border-color: var(--ivory); }
+    .meal-btn:hover { background: var(--lime); color: #000000; border-color: var(--lime); }
 
     .dashed-bar {
-      background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 3px;
-      padding: 10px 13px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+      background: var(--card); border: 1px dashed var(--border-strong); border-radius: 12px;
+      padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
     }
-    .dashed-bar span { font-size: 14.5px; font-weight: 700; color: var(--sub); font-variant: small-caps; letter-spacing: 0.6px; }
+    .dashed-bar span { font-family: var(--font-bold); font-size: 14px; font-weight: 700; color: var(--sub); }
     .plus-sq {
-      width: 38px; height: 26px; border-radius: 3px; border: none;
-      background: var(--ivory) !important; color: #000000; font-size: 18px; font-weight: 700;
+      font-family: var(--font-bold); width: 38px; height: 28px; border-radius: 8px; border: none;
+      background: var(--yellow); color: #000000; font-size: 18px; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
 
-    /* Ítems de Compras, Pendientes y Gastos */
     .item-card {
-      background: var(--inner); border: 1px solid var(--border); border-radius: 3px;
-      padding: 11px 12px; display: flex; align-items: center; gap: 12px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 14px; display: flex; align-items: center; gap: 12px;
     }
-    .item-card.done { opacity: 0.6; }
+    .item-card.done { opacity: 0.65; }
     .chk-box {
-      width: 20px; height: 20px; border-radius: 2px; border: 1.5px solid var(--muted); background: transparent;
+      font-family: var(--font-black); width: 22px; height: 22px; border-radius: 6px; border: 1.6px solid var(--muted); background: transparent;
       cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
-      color: #000000; font-size: 13px; font-weight: 700;
+      color: #000000; font-size: 13px; font-weight: 900;
     }
-    .chk-box.checked-blue, .chk-box.checked-green, .chk-box.checked-sky {
-      background: var(--ivory); border-color: var(--ivory); color: #000000;
-    }
-    .thumb-box {
-      width: 44px; height: 44px; border-radius: 3px; background: var(--surface); border: 1px solid var(--border);
-      color: var(--dim); font-size: 11px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
-    }
-    .thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+    .chk-box.checked { background: var(--lime); border-color: var(--lime); color: #000000; }
+
     .item-main { flex: 1; min-width: 0; }
-    .item-title { font-size: 16px; font-weight: 700; color: #FFFFFF; word-break: break-word; line-height: 1.3; }
+    .item-title { font-family: var(--font-bold); font-size: 15px; font-weight: 700; color: #FFFFFF; word-break: break-word; line-height: 1.3; }
     .item-link {
-      font-size: 16px; font-weight: 700; color: #FFFFFF; text-decoration: none;
-      border-bottom: 1px solid var(--ivory); word-break: break-word; line-height: 1.3; display: inline-block;
+      font-family: var(--font-bold); font-size: 15px; font-weight: 700; color: #FFFFFF; text-decoration: none;
+      border-bottom: 1px solid var(--lime); word-break: break-word; line-height: 1.3; display: inline-block;
     }
-    .item-link:hover { color: var(--ivory); }
-    .item-card.done .item-title, .item-card.done .item-link { text-decoration: line-through; color: var(--muted); font-weight: 400; border-bottom: none; }
-    .item-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 4px; font-size: 13px; color: var(--muted); }
-    .price-txt { color: var(--ivory); font-weight: 700; font-size: 13.5px; }
+    .item-link:hover { color: var(--lime); }
+    .item-card.done .item-title, .item-card.done .item-link { font-family: var(--font-reg); text-decoration: line-through; color: var(--muted); font-weight: 400; border-bottom: none; }
+    .item-meta { font-family: var(--font-reg); display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 5px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+    .price-txt { font-family: var(--font-bold); color: var(--yellow); font-weight: 700; font-size: 13px; }
     .who-badge {
-      background: var(--surface); border: 1px solid var(--border); color: var(--sub);
-      font-size: 11.5px; padding: 1px 7px; border-radius: 2px; font-weight: 700;
+      font-family: var(--font-bold); background: var(--surface); border: 1px solid var(--border); color: var(--sub);
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
     }
     .btn-pag {
-      background: var(--ivory); border: none; color: #000000;
-      border-radius: 3px; padding: 5px 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      font-family: var(--font-bold); background: var(--yellow); border: none; color: #000000;
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .btn-pag.paid { background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
 
-    /* Formularios en flujo */
     .inline-form {
-      background: var(--bg); border-radius: 4px; padding: 14px; border: 1px solid var(--border-strong);
+      background: var(--card); border-radius: 14px; padding: 14px; border: 1px solid var(--border-strong);
       display: flex; flex-direction: column; gap: 10px;
     }
-    .form-head {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 17px; font-weight: 700; font-variant: small-caps; letter-spacing: 0.7px;
-    }
-    .btn-close-txt { background: transparent; border: none; font-size: 13.5px; font-weight: 700; cursor: pointer; color: var(--sub) !important; }
+    .form-head { font-family: var(--font-black); display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 900; }
+    .btn-close-txt { font-family: var(--font-bold); background: transparent; border: none; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--sub); }
     .url-row { display: flex; gap: 8px; }
     .btn-fetch {
-      background: var(--ivory); border: none; color: #000000;
-      border-radius: 3px; padding: 0 14px; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      font-family: var(--font-bold); background: var(--lime); border: none; color: #000000;
+      border-radius: 9px; padding: 0 14px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .warn-box {
-      background: var(--surface); border: 1px solid var(--border-strong); color: var(--ivory);
-      border-radius: 3px; padding: 8px 11px; font-size: 13.5px; font-style: italic;
+      font-family: var(--font-bold); background: var(--card); border: 1px solid var(--yellow); color: var(--yellow);
+      border-radius: 10px; padding: 9px 12px; font-size: 13px; font-weight: 700;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .seg-btn {
-      background: var(--surface); border: 1px solid var(--border); color: var(--sub);
-      border-radius: 3px; height: 33px; font-size: 14px; cursor: pointer;
+      font-family: var(--font-bold); background: var(--surface); border: 1px solid var(--border); color: var(--sub);
+      border-radius: 9px; height: 34px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .seg-btn.active-blue, .seg-btn.active-green { background: var(--ivory); border-color: var(--ivory); color: #000000; font-weight: 700; }
+    .seg-btn.active-sel { background: var(--lime); border-color: var(--lime); color: #000000; }
     .btn-primary {
-      width: 100%; border: none; border-radius: 3px; height: 40px;
-      background: var(--ivory) !important; color: #000000; font-size: 15px; font-weight: 700; cursor: pointer;
-      font-variant: small-caps; letter-spacing: 0.8px;
+      font-family: var(--font-black); width: 100%; border: none; border-radius: 10px; height: 42px;
+      background: var(--yellow); color: #000000; font-size: 14.5px; font-weight: 900; cursor: pointer;
     }
     .btn-cancel {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
-      height: 40px; color: var(--sub); font-size: 14px; font-weight: 700; cursor: pointer;
+      font-family: var(--font-bold); background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      height: 42px; color: var(--sub); font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
-    .form-hint { font-size: 12.5px; color: var(--muted); font-style: italic; }
+    .form-hint { font-family: var(--font-reg); font-size: 12px; font-weight: 400; color: var(--muted); }
 
     .cal-day-block {
-      background: var(--inner); border: 1px solid var(--border); border-radius: 3px;
-      padding: 10px 13px; display: flex; flex-direction: column; gap: 5px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 14px; display: flex; flex-direction: column; gap: 7px;
     }
-    .cal-day-title {
-      font-size: 17px; font-weight: 700; color: var(--ivory); font-variant: small-caps;
-      letter-spacing: 0.8px; border-bottom: 1px solid var(--border); padding-bottom: 3px; margin-bottom: 2px;
+    .cal-day-head {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 2px;
     }
-    .cal-row { font-size: 15px; color: var(--text); }
+    .cal-day-title { font-family: var(--font-black); font-size: 16px; font-weight: 900; color: #FFFFFF; }
+    .cal-badge-today {
+      font-family: var(--font-bold); font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      background: var(--lime); color: #000000; padding: 2px 8px; border-radius: 99px;
+    }
+    .cal-row {
+      font-family: var(--font-reg); font-size: 14px; font-weight: 400; color: var(--text);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .cal-tag {
+      font-family: var(--font-bold); font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      color: var(--muted); border: 1px solid var(--border); padding: 2px 7px; border-radius: 6px; flex-shrink: 0;
+    }
 
-    /* Cápsula inferior estilo editorial / Safari */
     .bottom-nav {
       position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
       width: calc(100% - 24px); max-width: 440px;
-      background: rgba(20, 20, 22, 0.82);
+      background: rgba(18, 18, 20, 0.88);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255,255,255,0.16);
+      border: 1px solid var(--border-strong);
       box-shadow: 0 10px 30px rgba(0,0,0,0.9);
-      border-radius: 99px; padding: 5px 8px;
+      border-radius: 99px; padding: 5px 7px;
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; z-index: 90;
     }
     .nav-btn {
-      background: transparent; border: none; border-radius: 99px;
-      padding: 6px 2px; color: var(--muted); cursor: pointer;
+      font-family: var(--font-bold); background: transparent; border: none; border-radius: 99px;
+      padding: 7px 2px; color: var(--muted); cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 11px; font-weight: 700; font-variant: small-caps; letter-spacing: 0.5px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.4px;
     }
-    .nav-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-    .nav-btn.active {
-      background: rgba(255,255,255,0.12);
-      color: var(--ivory);
-    }
-
-    #loader {
-      position: fixed; top: 10px; right: 14px; background: var(--surface); border: 1px solid var(--border-strong);
-      color: var(--ivory); font-size: 12px; font-style: italic; padding: 4px 10px; border-radius: 3px; display: none; z-index: 99;
-    }
+    .nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-btn.active { background: var(--lime); color: #000000; }
   </style>
 </head>
 <body>
-  <div id="loader">Guardando...</div>
 
   <div class="app-header">
     <div></div>
     <div class="masthead">
-      <span class="masthead-sub">Hogar</span>
+      <span class="masthead-sub">HOGAR</span>
       <span class="brand-title">FVS</span>
     </div>
-    <span class="live-pill" id="live-pill"><span class="live-dot"></span><span>Sync</span></span>
+    <span class="live-pill" id="live-pill"><span class="live-dot"></span><span id="live-txt">SYNC</span></span>
   </div>
 
   <div id="api-warning" class="warn-box" style="display:none;width:calc(100% - 28px);max-width:437px;"></div>
 
   <div class="swipe-container" id="swipe-container">
-    <!-- TAB 0: CALENDARIO -->
+    <!-- TAB 0: CALENDARIO (COMPILADO SOLO LECTURA) -->
     <div class="tab-pane">
-      <div class="section-card">
+      <div class="section-wrap">
         <div class="sec-header">
           <div class="sec-title-wrap">
             <span class="sec-title">Calendario</span>
             <span class="badge-count" id="cal-count">0</span>
           </div>
-          <div class="header-right"><span class="label-caps">Semana</span></div>
+          <div class="header-right"><span class="label-muted">Agenda</span></div>
         </div>
         <div class="sec-body" id="cal-body"></div>
       </div>
     </div>
 
-    <!-- TAB 1: MENÚ -->
+    <!-- TAB 1: MENÚ POR SEMANAS -->
     <div class="tab-pane">
-      <div class="section-card">
+      <div class="section-wrap">
         <div class="sec-header">
           <div class="sec-title-wrap">
             <span class="sec-title">Menú</span>
@@ -360,14 +355,22 @@
           </div>
         </div>
         <div class="sec-body">
-          <div class="label-caps">Día base</div>
+          <div class="week-nav">
+            <span class="week-label" id="menu-week-label">Día Base</span>
+            <div class="week-arrows">
+              <button class="week-btn" onclick="shiftWeek(-1)">‹</button>
+              <button class="week-btn" id="btn-week-today" onclick="goTodayWeek()" style="display:none;">Hoy</button>
+              <button class="week-btn" onclick="shiftWeek(1)">›</button>
+            </div>
+          </div>
           <div class="days-strip" id="menu-days-strip"></div>
-          <div class="added-title" id="menu-added-title">Ya añadido en calendario</div>
-          <div id="menu-added-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+          <div class="added-title" id="menu-added-title">Ya Añadido</div>
+          <div id="menu-added-list" style="display:flex;flex-direction:column;gap:8px;"></div>
           <input type="text" class="search-input" id="menu-search" placeholder="Buscar plato o ingrediente (sin tildes)..." oninput="renderMenuCatalog()" />
           <div class="chips-row" id="menu-prot-chips"></div>
           <div class="chips-row" id="menu-tipo-chips"></div>
-          <div class="label-caps" style="margin-top:2px;">Platos elegibles</div>
+          <div class="divider-line"></div>
+          <div class="label-caps">Platos Elegibles</div>
           <div class="catalog-scroll" id="menu-catalog-list"></div>
           <div id="menu-form-container"></div>
         </div>
@@ -376,7 +379,7 @@
 
     <!-- TAB 2: COMPRAS -->
     <div class="tab-pane">
-      <div class="section-card">
+      <div class="section-wrap">
         <div class="sec-header">
           <div class="sec-title-wrap">
             <span class="sec-title">Compras</span>
@@ -397,7 +400,7 @@
 
     <!-- TAB 3: PENDIENTES -->
     <div class="tab-pane">
-      <div class="section-card">
+      <div class="section-wrap">
         <div class="sec-header">
           <div class="sec-title-wrap">
             <span class="sec-title">Pendientes</span>
@@ -415,9 +418,9 @@
       </div>
     </div>
 
-    <!-- TAB 4: GASTOS CORRIENTES -->
+    <!-- TAB 4: GASTOS -->
     <div class="tab-pane">
-      <div class="section-card">
+      <div class="section-wrap">
         <div class="sec-header">
           <div class="sec-title-wrap">
             <span class="sec-title">Gastos</span>
@@ -435,46 +438,48 @@
     </div>
   </div>
 
-  <!-- PÍLDORA INFERIOR CON ÍCONOS DE TRAZO FINO -->
+  <!-- PÍLDORA INFERIOR -->
   <nav class="bottom-nav" id="bottom-nav">
     <button class="nav-btn active" onclick="goToTab(0)">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span>Cal.</span>
+      <span>CAL.</span>
     </button>
     <button class="nav-btn" onclick="goToTab(1)">
       <svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
-      <span>Menú</span>
+      <span>MENÚ</span>
     </button>
     <button class="nav-btn" onclick="goToTab(2)">
       <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      <span>Compras</span>
+      <span>COMPRAS</span>
     </button>
     <button class="nav-btn" onclick="goToTab(3)">
       <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      <span>Pend.</span>
+      <span>PEND.</span>
     </button>
     <button class="nav-btn" onclick="goToTab(4)">
       <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      <span>Gastos</span>
+      <span>GASTOS</span>
     </button>
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="db.js?v=6"></script>
   <script>
-    const DAYS = [
-      { key: 'L', label: 'Lun' }, { key: 'M', label: 'Mar' }, { key: 'X', label: 'Mié', display: 'M' },
-      { key: 'J', label: 'Jue' }, { key: 'V', label: 'Vie' }, { key: 'S', label: 'Sáb' }, { key: 'D', label: 'Dom' }
-    ];
+    const MONTHS_SHORT = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    const DAYS_SHORT = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+    const LEGACY_KEYS = { L: 0, M: 1, X: 2, J: 3, V: 4, S: 5, D: 6 };
     const PROTEINS = ['Todo', 'Pollo', 'Cerdo', 'Res', 'Pescado', 'Huevo', 'Embutido'];
     const TIPOS = ['Todo', 'Hacer', 'Comprar'];
     const PEOPLE = ['Todos', 'Papá', 'Mamá', 'Hijo'];
     const ASSIGN_PEOPLE = ['Papá', 'Mamá', 'Hijo'];
 
     let state = { catalogo: [], calendario: [], compras: [], pendientes: [], gastos: [] };
+    let rtOnline = false;
     let ui = {
       activeTab: 0,
-      selectedDay: 'J', menuProts: ['Todo'], menuTipo: 'Todo', expandedDishId: null, menuFormOpen: false, editingPlato: null,
+      weekOffset: 0,
+      selectedDate: todayDDMMYYYY(0),
+      menuProts: ['Todo'], menuTipo: 'Todo', expandedDishId: null, menuFormOpen: false, editingPlato: null,
       comprasFilter: 'Todos', comprasShowHistory: false, comprasFormOpen: false, editingCompra: null, urlFetchFailed: false,
       pendFilter: 'Todos', pendShowHistory: false, pendFormOpen: false, editingPend: null,
       gastosShowHistory: false, gastoFormOpen: false, editingGasto: null
@@ -483,6 +488,39 @@
     function normStr(s) {
       return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     }
+    function fmtDate(d) {
+      return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+    }
+    function todayDDMMYYYY(offset = 0) {
+      const d = new Date(); d.setDate(d.getDate() + offset);
+      return fmtDate(d);
+    }
+    function parseDDMMYYYY(s) {
+      const p = String(s || '').split('/');
+      return p.length === 3 ? new Date(Number(p[2]), Number(p[1]) - 1, Number(p[0])) : null;
+    }
+    function dateSortKey(s) {
+      const p = String(s || '').split('/');
+      return p.length === 3 ? `${p[2]}${p[1].padStart(2,'0')}${p[0].padStart(2,'0')}` : '99999999';
+    }
+    function getWeekDays(offset = 0) {
+      const now = new Date();
+      const dow = now.getDay();
+      const diffToMon = dow === 0 ? -6 : 1 - dow;
+      const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon + offset * 7);
+      const letters = ['L','M','M','J','V','S','D'];
+      return Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+        return {
+          letter: letters[i], num: d.getDate(), monthShort: MONTHS_SHORT[d.getMonth()],
+          dateStr: fmtDate(d), label: `${DAYS_SHORT[d.getDay()]} ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`
+        };
+      });
+    }
+    function resolveMealDate(dia) {
+      if (LEGACY_KEYS[dia] !== undefined) return getWeekDays(0)[LEGACY_KEYS[dia]].dateStr;
+      return dia;
+    }
 
     function goToTab(idx) {
       ui.activeTab = idx;
@@ -490,31 +528,42 @@
       sc.scrollTo({ left: idx * sc.clientWidth, behavior: 'smooth' });
       updateBottomNav(idx);
     }
-
     function updateBottomNav(idx) {
       document.querySelectorAll('#bottom-nav .nav-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
     }
-
     document.getElementById('swipe-container').addEventListener('scroll', function() {
       const idx = Math.round(this.scrollLeft / (this.clientWidth || 1));
-      if (idx !== ui.activeTab) {
-        ui.activeTab = idx;
-        updateBottomNav(idx);
-      }
+      if (idx !== ui.activeTab) { ui.activeTab = idx; updateBottomNav(idx); }
     });
 
-    function setLoading(on) { document.getElementById('loader').style.display = on ? 'block' : 'none'; }
+    function setLoading(on) {
+      const pill = document.getElementById('live-pill');
+      const txt = document.getElementById('live-txt');
+      if (on) {
+        pill.classList.remove('on');
+        pill.classList.add('syncing');
+        txt.textContent = 'SYNCING...';
+      } else {
+        pill.classList.remove('syncing');
+        if (rtOnline) { pill.classList.add('on'); txt.textContent = 'SYNC'; }
+        else { txt.textContent = 'OFFLINE'; }
+      }
+    }
+
+    function updateLivePill(status) {
+      rtOnline = status === 'SUBSCRIBED';
+      const pill = document.getElementById('live-pill');
+      const txt = document.getElementById('live-txt');
+      if (!pill.classList.contains('syncing')) {
+        if (rtOnline) { pill.classList.add('on'); txt.textContent = 'SYNC'; }
+        else { pill.classList.remove('on'); txt.textContent = 'OFFLINE'; }
+      }
+    }
+
     function showApiWarning(msg) { const b = document.getElementById('api-warning'); b.textContent = msg; b.style.display = 'block'; }
     function upsertLocalItem(list, item) {
       const i = list.findIndex(x => String(x.id) === String(item.id));
       if (i >= 0) list[i] = item; else list.push(item);
-    }
-
-    function updateLivePill(status) {
-      const pill = document.getElementById('live-pill');
-      const txt = pill.querySelector('span:last-child');
-      if (status === 'SUBSCRIBED') { txt.textContent = 'En vivo'; pill.classList.add('on'); }
-      else { txt.textContent = 'Offline'; pill.classList.remove('on'); }
     }
 
     function renderAll(skipOpenForms = false) {
@@ -539,40 +588,70 @@
       }
     });
 
-    function todayDDMMYYYY(offset = 0) {
-      const d = new Date(); d.setDate(d.getDate() + offset);
-      return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
-    }
     function toIsoDate(s) { const p = (s || '').split('/'); return p.length === 3 ? `${p[2]}-${p[1]}-${p[0]}` : ''; }
     function fromIsoDate(iso) { const p = (iso || '').split('-'); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : todayDDMMYYYY(); }
 
     function renderCalendario() {
-      document.getElementById('cal-count').textContent = state.calendario.length;
-      let html = '';
-      DAYS.forEach(d => {
-        const meals = state.calendario.filter(c => c.dia === d.key);
-        if (meals.length) {
-          html += `<div class="cal-day-block"><div class="cal-day-title">${d.label}</div>` +
-            meals.map(m => `<div class="cal-row">• <b>${m.comida}:</b> ${esc(m.platoNombre)}</div>`).join('') + `</div>`;
-        }
-      });
-      document.getElementById('cal-body').innerHTML = html || `<div class="label-muted">Aún no hay comidas programadas en Calendario.</div>`;
+      const byDate = {};
+      const addEvent = (dateStr, item) => {
+        if (!dateStr) return;
+        if (!byDate[dateStr]) byDate[dateStr] = [];
+        byDate[dateStr].push(item);
+      };
+
+      state.calendario.forEach(m => addEvent(resolveMealDate(m.dia), { tag: 'Menú', text: `${m.comida}: ${m.platoNombre}` }));
+      state.pendientes.filter(p => !p.hecho && p.fecha).forEach(p => addEvent(p.fecha, { tag: 'Pend.', text: `${p.titulo} · ${p.quien}` }));
+      state.gastos.filter(g => !g.pagado && g.fecha).forEach(g => addEvent(g.fecha, { tag: 'Gasto', text: `${g.servicio} · S/ ${Number(g.monto).toFixed(2)} · ${g.quien}` }));
+
+      const dates = Object.keys(byDate).sort((a, b) => dateSortKey(a).localeCompare(dateSortKey(b)));
+      document.getElementById('cal-count').textContent = dates.reduce((s, d) => s + byDate[d].length, 0);
+
+      const hoy = todayDDMMYYYY(0), manana = todayDDMMYYYY(1);
+      const html = dates.map(dateStr => {
+        const dObj = parseDDMMYYYY(dateStr);
+        const title = dObj ? `${DAYS_SHORT[dObj.getDay()]} ${dObj.getDate()} ${MONTHS_SHORT[dObj.getMonth()]}` : dateStr;
+        const badge = dateStr === hoy ? `<span class="cal-badge-today">Hoy</span>` : (dateStr === manana ? `<span class="cal-badge-today" style="background:var(--surface);color:var(--sub);border:1px solid var(--border);">Mañana</span>` : '');
+        return `<div class="cal-day-block">
+          <div class="cal-day-head"><span class="cal-day-title">${title}</span>${badge}</div>
+          ${byDate[dateStr].map(ev => `<div class="cal-row"><span>• ${esc(ev.text)}</span><span class="cal-tag">${ev.tag}</span></div>`).join('')}
+        </div>`;
+      }).join('');
+
+      document.getElementById('cal-body').innerHTML = html || `<div class="empty-dashed">Nada programado con fecha todavía.</div>`;
+    }
+
+    function shiftWeek(delta) {
+      ui.weekOffset += delta;
+      ui.selectedDate = getWeekDays(ui.weekOffset)[0].dateStr;
+      renderMenu();
+    }
+    function goTodayWeek() {
+      ui.weekOffset = 0;
+      ui.selectedDate = todayDDMMYYYY(0);
+      renderMenu();
     }
 
     function renderMenu(skipOpenForms = false) {
       document.getElementById('menu-count').textContent = state.catalogo.length;
-      document.getElementById('menu-days-strip').innerHTML = DAYS.map(d => {
-        const has = state.calendario.some(c => c.dia === d.key);
-        return `<button class="day-btn ${has ? 'has-items' : ''} ${ui.selectedDay === d.key ? 'active' : ''}" onclick="selectBaseDay('${d.key}')">${d.display || d.key}${has ? '<span class="dot-amber"></span>' : ''}</button>`;
+      const wk = getWeekDays(ui.weekOffset);
+      document.getElementById('menu-week-label').textContent = `Semana · ${wk[0].num} ${wk[0].monthShort} – ${wk[6].num} ${wk[6].monthShort}`;
+      document.getElementById('btn-week-today').style.display = ui.weekOffset === 0 ? 'none' : 'inline-block';
+
+      document.getElementById('menu-days-strip').innerHTML = wk.map(d => {
+        const has = state.calendario.some(c => resolveMealDate(c.dia) === d.dateStr);
+        const active = ui.selectedDate === d.dateStr;
+        return `<button class="day-btn ${has ? 'has-items' : ''} ${active ? 'active' : ''}" onclick="selectBaseDate('${d.dateStr}')">
+          <span>${d.letter}</span><span class="d-num">${d.num}</span>${has ? '<span class="dot-amber"></span>' : ''}
+        </button>`;
       }).join('');
 
-      const selDayObj = DAYS.find(d => d.key === ui.selectedDay) || { label: ui.selectedDay };
-      document.getElementById('menu-added-title').textContent = `Ya añadido en ${selDayObj.label}`;
+      const selObj = wk.find(d => d.dateStr === ui.selectedDate) || { label: ui.selectedDate };
+      document.getElementById('menu-added-title').textContent = `Ya Añadido en ${selObj.label}`;
 
-      const dayMeals = state.calendario.filter(c => c.dia === ui.selectedDay);
+      const dayMeals = state.calendario.filter(c => resolveMealDate(c.dia) === ui.selectedDate);
       document.getElementById('menu-added-list').innerHTML = dayMeals.length === 0
-        ? `<div class="label-muted">Nada añadido para ${selDayObj.label}.</div>`
-        : dayMeals.map(c => `<div class="added-card"><div class="added-text"><span class="dot-amber" style="width:5px;height:5px;flex-shrink:0;"></span><span><b>${c.comida}:</b> ${esc(c.platoNombre)}</span></div><button class="btn-del" onclick="removeCalMeal('${c.id}')">✕</button></div>`).join('');
+        ? `<div class="empty-dashed">Nada añadido para ${selObj.label} todavía.</div>`
+        : dayMeals.map(c => `<div class="added-card"><div class="added-text"><span class="dot-amber" style="width:6px;height:6px;flex-shrink:0;"></span><span>${c.comida}: ${esc(c.platoNombre)}</span></div><button class="btn-del" onclick="removeCalMeal('${c.id}')">✕</button></div>`).join('');
 
       document.getElementById('menu-prot-chips').innerHTML = `<span class="label-muted">Proteína:</span>` + PROTEINS.map(p =>
         `<button class="chip ${ui.menuProts.includes(p) ? 'active-amber' : ''}" onclick="toggleProtFilter('${p}')">${p}</button>`).join('');
@@ -583,7 +662,7 @@
       if (!(skipOpenForms && ui.menuFormOpen)) renderMenuForm();
     }
 
-    function selectBaseDay(k) { ui.selectedDay = k; renderMenu(); }
+    function selectBaseDate(dateStr) { ui.selectedDate = dateStr; renderMenu(); }
     function toggleProtFilter(prot) {
       if (prot === 'Todo') ui.menuProts = ['Todo'];
       else {
@@ -609,7 +688,7 @@
         return `<div class="dish-item ${isExp ? 'expanded' : ''}">
           <div class="dish-top">
             <div><div class="dish-name">${esc(p.nombre)}</div>
-              <div class="tags-row">${p.proteinas.map(pr => `<span class="tag">${pr}</span>`).join('')}${(p.tipos || []).map(tp => `<span class="tag tag-tipo">${tp}</span>`).join('')}</div>
+              <div class="tags-row">${p.proteinas.map(pr => `<span class="tag">${pr}</span>`).join('')}${(p.tipos || []).map(tp => `<span class="tag">${tp}</span>`).join('')}</div>
             </div>
             ${isExp ? `<button class="btn-close-txt" onclick="expandDish(null)">✕</button>` :
               `<div class="actions-inline"><button class="btn-edit" onclick="openPlatoForm('${p.id}')">✎</button><button class="btn-add-sm" onclick="expandDish('${p.id}')">+ Añadir</button></div>`}
@@ -620,27 +699,24 @@
             <button class="meal-btn" onclick="addMealToDay('${p.id}','Cena')">Cena</button>
           </div>` : ''}
         </div>`;
-      }).join('') || `<div class="label-muted">No hay platos con ese filtro.</div>`;
+      }).join('') || `<div class="empty-dashed">No hay platos con ese filtro.</div>`;
     }
 
     function expandDish(id) { ui.expandedDishId = id; renderMenuCatalog(); }
-
     function addMealToDay(platoId, comida) {
       const plato = state.catalogo.find(p => String(p.id) === String(platoId));
       if (!plato) return;
       const id = 'cal_' + Date.now();
       ui.expandedDishId = null;
-      state.calendario.push({ id, dia: ui.selectedDay, comida, platoId: plato.id, platoNombre: plato.nombre });
+      state.calendario.push({ id, dia: ui.selectedDate, comida, platoId: plato.id, platoNombre: plato.nombre });
       renderAll();
-      runServer('addMenuToCalendar', ui.selectedDay, comida, plato.id, plato.nombre, id).catch(() => {});
+      runServer('addMenuToCalendar', ui.selectedDate, comida, plato.id, plato.nombre, id).catch(() => {});
     }
-
     function removeCalMeal(id) {
       state.calendario = state.calendario.filter(x => String(x.id) !== String(id));
       renderAll();
       runServer('removeMenuFromCalendar', id).catch(() => {});
     }
-
     function openPlatoForm(id = null) {
       ui.menuFormOpen = true;
       if (id) {
@@ -661,7 +737,6 @@
       else ui.editingPlato.tipos = [...a, t];
       renderMenuForm();
     }
-
     function renderMenuForm() {
       const box = document.getElementById('menu-form-container');
       if (!ui.menuFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openPlatoForm()"><span>+ Crear plato o editar catálogo</span></div>`; return; }
@@ -679,7 +754,6 @@
         </div>
       </div>`;
     }
-
     function submitPlato() {
       const nombre = (document.getElementById('plato-nombre-inp').value || '').trim();
       if (!nombre) return alert('Escribe el nombre del plato.');
@@ -688,7 +762,6 @@
       closePlatoForm(); renderAll();
       runServer('savePlato', item).catch(() => {});
     }
-
     function deleteCurrentPlato(id) {
       state.catalogo = state.catalogo.filter(x => String(x.id) !== String(id));
       closePlatoForm(); renderAll();
@@ -696,7 +769,6 @@
     }
 
     function toggleComprasHistory() { ui.comprasShowHistory = !ui.comprasShowHistory; renderCompras(); }
-
     function renderCompras(skipOpenForms = false) {
       const pending = state.compras.filter(c => !c.comprado);
       const bought = state.compras.filter(c => c.comprado);
@@ -716,11 +788,10 @@
       document.getElementById('compras-list').innerHTML = filtered.map(c => {
         const hasUrl = c.url && /^https?:\/\//i.test(c.url.trim());
         const titleHtml = hasUrl
-          ? `<a href="${esc(c.url.trim())}" target="_blank" rel="noopener noreferrer" class="item-link">${esc(c.nombre)} ↗</a>`
+          ? `<a href="${esc(c.url.trim())}" target="_blank" rel="noopener noreferrer" class="item-link">${esc(c.nombre)}</a>`
           : `<div class="item-title">${esc(c.nombre)}</div>`;
         return `<div class="item-card ${c.comprado ? 'done' : ''}">
-          <button class="chk-box ${c.comprado ? 'checked-blue' : ''}" onclick="onToggleCompra('${c.id}', ${!c.comprado})">${c.comprado ? '✓' : ''}</button>
-          <div class="thumb-box">${c.imagen ? `<img src="${esc(c.imagen)}" alt="IMG" />` : 'IMG'}</div>
+          <button class="chk-box ${c.comprado ? 'checked' : ''}" onclick="onToggleCompra('${c.id}', ${!c.comprado})">${c.comprado ? '✓' : ''}</button>
           <div class="item-main">
             ${titleHtml}
             <div class="item-meta"><span class="price-txt">S/ ${Number(c.precio).toFixed(2)}</span>${c.comprado ? `<span>· ${c.quien} (Comprado)</span>` : `<span class="who-badge">${c.quien}</span>`}</div>
@@ -728,10 +799,9 @@
           <button class="btn-edit" onclick="openCompraForm('${c.id}')">✎</button>
           <button class="btn-del" onclick="onDeleteCompra('${c.id}')">✕</button>
         </div>`;
-      }).join('') || `<div class="label-muted">${ui.comprasShowHistory ? 'Historial de compras vacío.' : 'Sin compras pendientes.'}</div>`;
+      }).join('') || `<div class="empty-dashed">${ui.comprasShowHistory ? 'Historial de compras vacío.' : 'Sin compras pendientes.'}</div>`;
       if (!(skipOpenForms && ui.comprasFormOpen)) renderCompraForm();
     }
-
     function setComprasFilter(p) { ui.comprasFilter = p; renderCompras(); }
     function onToggleCompra(id, val) {
       const it = state.compras.find(x => String(x.id) === String(id));
@@ -750,7 +820,6 @@
       renderCompraForm();
     }
     function closeCompraForm() { ui.comprasFormOpen = false; ui.editingCompra = null; ui.urlFetchFailed = false; renderCompraForm(); }
-
     function renderCompraForm() {
       const box = document.getElementById('compras-form-container');
       if (!ui.comprasFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openCompraForm()"><span>Añadir compra</span><button class="plus-sq">+</button></div>`; return; }
@@ -762,20 +831,18 @@
         <div class="label-sm">Nombre del producto</div><input type="text" id="cmp-nombre" class="text-input sm" placeholder="Ej. Mochila escolar" value="${esc(c.nombre)}" oninput="ui.editingCompra.nombre=this.value" />
         <div class="label-sm">Precio (S/)</div><input type="number" step="0.01" id="cmp-precio" class="text-input sm" placeholder="S/ 0.00" value="${c.precio}" oninput="ui.editingCompra.precio=this.value" />
         <div class="label-sm">Quién lo compra:</div>
-        <div class="seg-3">${ASSIGN_PEOPLE.map(p => `<button class="seg-btn ${c.quien === p ? 'active-blue' : ''}" onclick="ui.editingCompra.quien='${p}';renderCompraForm()">${p}</button>`).join('')}</div>
+        <div class="seg-3">${ASSIGN_PEOPLE.map(p => `<button class="seg-btn ${c.quien === p ? 'active-sel' : ''}" onclick="ui.editingCompra.quien='${p}';renderCompraForm()">${p}</button>`).join('')}</div>
         <button class="btn-primary" style="margin-top:4px;" onclick="submitCompra()">Guardar en Compras</button>
       </div>`;
     }
-
     async function onFetchUrl() {
       const url = (document.getElementById('cmp-url').value || '').trim();
       ui.editingCompra.url = url;
       const res = await runServer('fetchUrlMetadata', url);
-      if (res && res.success) { ui.urlFetchFailed = false; ui.editingCompra.nombre = res.nombre || ''; ui.editingCompra.precio = res.precio || ''; ui.editingCompra.imagen = res.imagen || ''; }
+      if (res && res.success) { ui.urlFetchFailed = false; ui.editingCompra.nombre = res.nombre || ''; ui.editingCompra.precio = res.precio || ''; }
       else ui.urlFetchFailed = true;
       renderCompraForm();
     }
-
     function submitCompra() {
       const nombre = (document.getElementById('cmp-nombre').value || '').trim();
       if (!nombre) return alert('Introduce el nombre del producto.');
@@ -786,7 +853,6 @@
     }
 
     function togglePendHistory() { ui.pendShowHistory = !ui.pendShowHistory; renderPendientes(); }
-
     function renderPendientes(skipOpenForms = false) {
       const active = state.pendientes.filter(p => !p.hecho);
       const done = state.pendientes.filter(p => p.hecho);
@@ -803,27 +869,26 @@
       const filtered = sourceList.filter(p => ui.pendFilter === 'Todos' || p.quien === ui.pendFilter);
       document.getElementById('pend-list').innerHTML = filtered.map(p => `
         <div class="item-card ${p.hecho ? 'done' : ''}">
-          <button class="chk-box ${p.hecho ? 'checked-green' : ''}" onclick="onTogglePendiente('${p.id}', ${!p.hecho})">${p.hecho ? '✓' : ''}</button>
+          <button class="chk-box ${p.hecho ? 'checked' : ''}" onclick="onTogglePendiente('${p.id}', ${!p.hecho})">${p.hecho ? '✓' : ''}</button>
           <div class="item-main">
             <div class="item-title">${esc(p.titulo)}</div>
             <div class="item-meta">${p.hecho ? `<span>${p.quien} (Hecho) · ${esc(p.fecha)}</span>` : `<span class="who-badge">${p.quien}</span><span>${esc(p.fecha)}</span>`}</div>
           </div>
           <button class="btn-edit" onclick="openPendForm('${p.id}')">✎</button>
           <button class="btn-del" onclick="onDeletePendiente('${p.id}')">✕</button>
-        </div>`).join('') || `<div class="label-muted">${ui.pendShowHistory ? 'Historial de pendientes vacío.' : 'Sin pendientes activos.'}</div>`;
+        </div>`).join('') || `<div class="empty-dashed">${ui.pendShowHistory ? 'Historial de pendientes vacío.' : 'Sin pendientes activos.'}</div>`;
       if (!(skipOpenForms && ui.pendFormOpen)) renderPendForm();
     }
-
     function setPendFilter(p) { ui.pendFilter = p; renderPendientes(); }
     function onTogglePendiente(id, val) {
       const it = state.pendientes.find(x => String(x.id) === String(id));
       if (it) it.hecho = val;
-      renderPendientes();
+      renderAll();
       runServer('togglePendiente', id, val).catch(() => {});
     }
     function onDeletePendiente(id) {
       state.pendientes = state.pendientes.filter(x => String(x.id) !== String(id));
-      renderPendientes();
+      renderAll();
       runServer('deletePendiente', id).catch(() => {});
     }
     function openPendForm(id = null) {
@@ -832,7 +897,6 @@
       renderPendForm();
     }
     function closePendForm() { ui.pendFormOpen = false; ui.editingPend = null; renderPendForm(); }
-
     function renderPendForm() {
       const box = document.getElementById('pend-form-container');
       if (!ui.pendFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openPendForm()"><span>Añadir pendiente</span><button class="plus-sq">+</button></div>`; return; }
@@ -842,27 +906,25 @@
         <div class="label-sm">Pendiente</div><input type="text" id="pen-titulo" class="text-input sm" placeholder="Ej. Agendar cita con el dentista" value="${esc(p.titulo)}" oninput="ui.editingPend.titulo=this.value" />
         <div class="label-sm">Fecha:</div>
         <div style="display:flex;gap:8px;align-items:center;">
-          <button class="seg-btn ${p.fecha === hoy ? 'active-green' : ''}" style="padding:0 12px;" onclick="ui.editingPend.fecha='${hoy}';renderPendForm()">Hoy</button>
-          <button class="seg-btn ${p.fecha === manana ? 'active-green' : ''}" style="padding:0 12px;" onclick="ui.editingPend.fecha='${manana}';renderPendForm()">Mañana</button>
+          <button class="seg-btn ${p.fecha === hoy ? 'active-sel' : ''}" style="padding:0 12px;" onclick="ui.editingPend.fecha='${hoy}';renderPendForm()">Hoy</button>
+          <button class="seg-btn ${p.fecha === manana ? 'active-sel' : ''}" style="padding:0 12px;" onclick="ui.editingPend.fecha='${manana}';renderPendForm()">Mañana</button>
           <input type="date" class="text-input sm" style="flex:1;" value="${toIsoDate(p.fecha)}" onchange="ui.editingPend.fecha=fromIsoDate(this.value);renderPendForm()" />
         </div>
         <div class="label-sm">Quién lo hace:</div>
-        <div class="seg-3">${ASSIGN_PEOPLE.map(per => `<button class="seg-btn ${p.quien === per ? 'active-green' : ''}" onclick="ui.editingPend.quien='${per}';renderPendForm()">${per}</button>`).join('')}</div>
+        <div class="seg-3">${ASSIGN_PEOPLE.map(per => `<button class="seg-btn ${p.quien === per ? 'active-sel' : ''}" onclick="ui.editingPend.quien='${per}';renderPendForm()">${per}</button>`).join('')}</div>
         <button class="btn-primary" style="margin-top:4px;" onclick="submitPendiente()">Guardar en Pendientes</button>
       </div>`;
     }
-
     function submitPendiente() {
       const titulo = (document.getElementById('pen-titulo').value || '').trim();
       if (!titulo) return alert('Escribe el pendiente.');
       const item = { ...ui.editingPend, id: ui.editingPend.id || ('tar_' + Date.now()), titulo };
       upsertLocalItem(state.pendientes, item);
-      closePendForm(); renderPendientes();
+      closePendForm(); renderAll();
       runServer('savePendiente', item).catch(() => {});
     }
 
     function toggleGastosHistory() { ui.gastosShowHistory = !ui.gastosShowHistory; renderGastos(); }
-
     function renderGastos(skipOpenForms = false) {
       const unpaid = state.gastos.filter(g => !g.pagado);
       const paid = state.gastos.filter(g => g.pagado);
@@ -876,31 +938,28 @@
       const sourceList = ui.gastosShowHistory ? paid : unpaid;
       document.getElementById('gastos-list').innerHTML = sourceList.map(g => `
         <div class="item-card ${g.pagado ? 'done' : ''}">
-          <button class="chk-box ${g.pagado ? 'checked-sky' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">${g.pagado ? '✓' : ''}</button>
+          <button class="chk-box ${g.pagado ? 'checked' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">${g.pagado ? '✓' : ''}</button>
           <div class="item-main">
             <div class="item-title">${esc(g.servicio)}</div>
             <div class="item-meta">${g.pagado ? `<span>S/ ${Number(g.monto).toFixed(2)} · Pagado ${esc(g.fecha)} · ${g.quien}</span>` : `<span class="price-txt">S/ ${Number(g.monto).toFixed(2)}</span><span>· Fecha: ${esc(g.fecha)} · ${g.quien}</span>`}</div>
           </div>
           <button class="btn-edit" onclick="openGastoForm('${g.id}')">✎</button>
           <button class="btn-pag ${g.pagado ? 'paid' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">${g.pagado ? 'React.' : 'Pag.'}</button>
-        </div>`).join('') || `<div class="label-muted">${ui.gastosShowHistory ? 'Sin pagos registrados en historial.' : 'Todos los gastos del mes están pagados.'}</div>`;
+        </div>`).join('') || `<div class="empty-dashed">${ui.gastosShowHistory ? 'Sin pagos registrados en historial.' : 'Todos los gastos del mes están pagados.'}</div>`;
       if (!(skipOpenForms && ui.gastoFormOpen)) renderGastoForm();
     }
-
     function onToggleGasto(id, pagado) {
       const it = state.gastos.find(x => String(x.id) === String(id));
       if (it) { it.pagado = pagado; if (pagado) it.fecha = todayDDMMYYYY(0); }
-      renderGastos();
+      renderAll();
       runServer('toggleGastoPagado', id, pagado).catch(() => {});
     }
-
     function openGastoForm(id = null) {
       ui.gastoFormOpen = true;
       ui.editingGasto = id ? { ...state.gastos.find(x => String(x.id) === String(id)) } : { id: '', servicio: '', monto: '', fecha: todayDDMMYYYY(0), quien: 'Papá', pagado: false };
       renderGastoForm();
     }
     function closeGastoForm() { ui.gastoFormOpen = false; ui.editingGasto = null; renderGastoForm(); }
-
     function renderGastoForm() {
       const box = document.getElementById('gastos-form-container');
       if (!ui.gastoFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openGastoForm()"><span>Agregar gasto fijo</span><button class="plus-sq">+</button></div>`; return; }
@@ -909,16 +968,15 @@
         <div class="form-head"><span>Editar / Agregar gasto fijo</span><button class="btn-close-txt" onclick="closeGastoForm()">Cerrar ▲</button></div>
         <div class="label-sm">Servicio</div><input type="text" id="gas-servicio" class="text-input sm" placeholder="Ej. Luz, Gas, Internet" value="${esc(g.servicio)}" oninput="ui.editingGasto.servicio=this.value" />
         <div class="grid-2">
-          <div><div class="label-sm" style="margin-bottom:5px;">Monto exacto (S/)</div><input type="number" step="0.01" id="gas-monto" class="text-input sm" style="color:var(--ivory);font-weight:700;" value="${g.monto}" oninput="ui.editingGasto.monto=this.value" /></div>
+          <div><div class="label-sm" style="margin-bottom:5px;">Monto exacto (S/)</div><input type="number" step="0.01" id="gas-monto" class="text-input sm" style="color:var(--yellow);font-weight:700;" value="${g.monto}" oninput="ui.editingGasto.monto=this.value" /></div>
           <div><div class="label-sm" style="margin-bottom:5px;">Fecha de pago</div><input type="date" id="gas-fecha" class="text-input sm" value="${toIsoDate(g.fecha)}" onchange="ui.editingGasto.fecha=fromIsoDate(this.value)" /></div>
         </div>
         <div class="form-hint">Al marcar pagado o registrar, el día se actualiza automáticamente.</div>
         <div class="label-sm">Quién paga:</div>
-        <div class="seg-3">${ASSIGN_PEOPLE.map(per => `<button class="seg-btn ${g.quien === per ? 'active-blue' : ''}" onclick="ui.editingGasto.quien='${per}';renderGastoForm()">${per}</button>`).join('')}</div>
+        <div class="seg-3">${ASSIGN_PEOPLE.map(per => `<button class="seg-btn ${g.quien === per ? 'active-sel' : ''}" onclick="ui.editingGasto.quien='${per}';renderGastoForm()">${per}</button>`).join('')}</div>
         <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:4px;"><button class="btn-cancel" onclick="closeGastoForm()">Cancelar</button><button class="btn-primary" onclick="submitGasto()">Guardar gasto fijo</button></div>
       </div>`;
     }
-
     function submitGasto() {
       const servicio = (document.getElementById('gas-servicio').value || '').trim();
       if (!servicio) return alert('Escribe el nombre del servicio.');
@@ -931,7 +989,7 @@
         fecha: fechaIso ? fromIsoDate(fechaIso) : ui.editingGasto.fecha
       };
       upsertLocalItem(state.gastos, item);
-      closeGastoForm(); renderGastos();
+      closeGastoForm(); renderAll();
       runServer('saveGasto', item).catch(() => {});
     }
 
