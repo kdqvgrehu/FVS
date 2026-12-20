@@ -48,35 +48,24 @@
 
     :root {
       --bg: #000000;
-      /* Superficies flat-modernas estilo editorial oscuro */
-      --raised: #111114;
-      --raised-sm: #17171B;
-      --recessed: #0C0C0E;
-      --shadow-raised: 0 10px 28px rgba(0, 0, 0, 0.55);
-      --shadow-btn: none;
-      --shadow-recessed: none;
+      /* Bloques sólidos por jerarquía tonal (sin trazos vacíos) */
+      --raised: #141418;
+      --raised-sm: #1E1E24;
+      --raised-hi: #27272F;
+      --recessed: #111115;
 
-      --border: #222228;
-      --border-strong: #32323B;
+      --border: #23232A;
       --text: #FFFFFF;
       --sub: #D4D4D8;
       --muted: #8E8E95;
       --dim: #55555C;
 
-      /* Bloques de color sólido de alto impacto */
+      /* Bloques de color sólido */
       --lime: #5EE600;
-      --lime-key: #5EE600;
-      --shadow-lime: none;
-
       --yellow: #FFE600;
-      --yellow-key: #FFE600;
-      --shadow-yellow: none;
-
       --orange: #FFAA00;
-      --orange-key: #FFAA00;
-      --shadow-orange: none;
-
       --danger: #FF5A5F;
+
       --f-roman: 'HN-Roman', 'Helvetica Neue', Helvetica, Arial, sans-serif;
       --f-med: 'HN-Medium', 'Helvetica Neue', Helvetica, Arial, sans-serif;
       --f-bold: 'HN-Bold', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -105,7 +94,7 @@
 
     button, input { font-family: var(--f-roman); }
 
-    /* Cabecera editorial minimalista (estilo VOLTAIC) */
+    /* Cabecera editorial minimalista */
     .app-header {
       width: 100%; max-width: 465px; padding: 8px 16px 12px 16px;
       display: flex; align-items: center; justify-content: space-between;
@@ -122,15 +111,14 @@
     }
     .live-pill {
       font-family: var(--f-bold); font-size: 10.5px; letter-spacing: 0.8px; text-transform: uppercase;
-      color: var(--muted); background: var(--raised);
-      border: 1px solid var(--border);
+      color: var(--muted); background: var(--raised); border: none;
       padding: 7px 13px; border-radius: 99px;
       display: inline-flex; align-items: center; gap: 7px;
     }
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
-    .live-pill.on { color: var(--lime); border-color: rgba(94, 230, 0, 0.35); background: rgba(94, 230, 0, 0.08); }
+    .live-pill.on { color: var(--lime); background: #14220A; }
     .live-pill.on .live-dot { background: var(--lime); }
-    .live-pill.syncing { color: var(--orange); border-color: rgba(255, 170, 0, 0.4); background: rgba(255, 170, 0, 0.08); }
+    .live-pill.syncing { color: var(--orange); background: #261B07; }
     .live-pill.syncing .live-dot { background: var(--orange); }
 
     /* Carrusel horizontal */
@@ -164,10 +152,7 @@
     }
     .sec-body { display: flex; flex-direction: column; gap: 14px; }
 
-    .label-caps {
-      font-family: var(--f-heavy); font-size: 14px; color: #FFFFFF;
-      letter-spacing: -0.2px;
-    }
+    .label-caps { font-family: var(--f-heavy); font-size: 14px; color: #FFFFFF; letter-spacing: -0.2px; }
     .label-sm { font-family: var(--f-bold); font-size: 12.5px; color: var(--sub); }
     .label-muted { font-family: var(--f-med); font-size: 12.5px; color: var(--muted); }
 
@@ -176,27 +161,27 @@
     .week-label { font-family: var(--f-heavy); font-size: 15px; letter-spacing: -0.3px; color: #FFFFFF; }
     .week-arrows { display: flex; align-items: center; gap: 6px; }
     .week-btn {
-      font-family: var(--f-bold); background: var(--raised-sm); border: 1px solid var(--border);
+      font-family: var(--f-bold); background: var(--raised-sm); border: none;
       color: #FFFFFF; border-radius: 10px; height: 32px; padding: 0 12px; font-size: 13px; cursor: pointer;
-      transition: background 0.12s, border-color 0.12s;
+      transition: background 0.12s, transform 0.1s;
     }
-    .week-btn:hover { background: #222228; border-color: var(--border-strong); }
-    .week-btn:active { transform: scale(0.97); }
+    .week-btn:hover { background: var(--raised-hi); }
+    .week-btn:active { transform: scale(0.96); }
 
-    /* Tiles de días estilo bloques sólidos */
+    /* Tiles de días: bloques sólidos */
     .days-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .day-btn {
       font-family: var(--f-bold); background: var(--raised); color: var(--muted);
-      border: 1px solid var(--border);
+      border: none;
       border-radius: 14px; height: 54px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.4px;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      transition: transform 0.1s, background 0.12s, border-color 0.12s;
+      transition: transform 0.1s, background 0.12s;
     }
     .day-btn:active { transform: scale(0.96); }
     .day-btn .d-num { font-family: var(--f-black); font-size: 15px; letter-spacing: -0.4px; color: #FFFFFF; }
-    .day-btn.has-items { border-color: var(--border-strong); background: var(--raised-sm); color: var(--sub); }
+    .day-btn.has-items { background: var(--raised-sm); color: var(--sub); }
     .day-btn.active {
-      background: var(--lime); border-color: var(--lime); color: #000000;
+      background: var(--lime); color: #000000;
     }
     .day-btn.active .d-num { color: #000000; }
     .dot-amber { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); display: inline-block; }
@@ -204,83 +189,73 @@
 
     .added-title { font-family: var(--f-heavy); font-size: 15px; letter-spacing: -0.3px; color: #FFFFFF; }
     .empty-dashed {
-      font-family: var(--f-roman); background: var(--recessed);
-      border: 1px dashed var(--border-strong);
+      font-family: var(--f-roman); background: var(--recessed); border: none;
       border-radius: 16px; padding: 16px; font-size: 13.5px; color: var(--muted);
     }
     .added-card {
-      background: var(--raised); border: 1px solid var(--border);
+      background: var(--raised); border: none;
       border-radius: 16px; padding: 14px 14px 14px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .added-text { font-family: var(--f-bold); display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: #FFFFFF; line-height: 1.3; letter-spacing: -0.2px; }
     .btn-del {
-      font-family: var(--f-bold); background: #1B1214; border: 1px solid #381C20;
+      font-family: var(--f-bold); background: #2A1417; border: none;
       color: var(--danger);
       border-radius: 10px; width: 30px; height: 30px; font-size: 12px; cursor: pointer; flex-shrink: 0;
       transition: background 0.12s;
     }
-    .btn-del:hover { background: #291619; }
+    .btn-del:hover { background: #3A1A1E; }
 
-    /* Buscador e inputs planos de alto contraste */
+    /* Buscador e inputs en bloque sólido */
     .search-input, .text-input {
-      width: 100%; background: var(--raised);
-      border: 1px solid var(--border);
+      width: 100%; background: var(--raised); border: none;
       border-radius: 14px; padding: 13px 15px; color: #FFFFFF;
       font-family: var(--f-roman); font-size: 14px; outline: none;
-      transition: border-color 0.15s, background 0.15s;
+      transition: background 0.15s, box-shadow 0.15s;
     }
-    .text-input.sm { border-radius: 11px; padding: 10px 13px; font-size: 14px; }
+    .text-input.sm { border-radius: 11px; padding: 10px 13px; font-size: 14px; background: var(--raised-sm); }
     .search-input::placeholder, .text-input::placeholder { color: var(--dim); }
-    .search-input:focus, .text-input:focus { border-color: var(--lime); background: #141418; }
+    .search-input:focus, .text-input:focus { background: var(--raised-hi); box-shadow: inset 0 0 0 2px var(--lime); }
 
-    /* Filtros estilo pills planas vibrantes */
+    /* Filtros estilo bloques sólidos */
     .chips-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
     .chip {
-      font-family: var(--f-med); background: var(--raised); border: 1px solid var(--border);
+      font-family: var(--f-med); background: var(--raised); border: none;
       color: var(--sub); border-radius: 99px; padding: 7px 14px; font-size: 12.5px; cursor: pointer;
-      transition: background 0.12s, color 0.12s, border-color 0.12s;
+      transition: background 0.12s, color 0.12s;
     }
-    .chip:hover { border-color: var(--border-strong); color: #FFFFFF; }
-    .chip.active-amber {
-      font-family: var(--f-black); background: var(--orange); border-color: var(--orange); color: #000000;
-    }
-    .chip.active-blue {
-      font-family: var(--f-black); background: var(--yellow); border-color: var(--yellow); color: #000000;
-    }
-    .chip.active-purple {
-      font-family: var(--f-black); background: var(--orange); border-color: var(--orange); color: #000000;
-    }
-    .chip.active-green {
-      font-family: var(--f-black); background: var(--lime); border-color: var(--lime); color: #000000;
-    }
+    .chip:hover { background: var(--raised-sm); color: #FFFFFF; }
+    .chip.active-amber { font-family: var(--f-black); background: var(--orange); color: #000000; }
+    .chip.active-blue { font-family: var(--f-black); background: var(--yellow); color: #000000; }
+    .chip.active-purple { font-family: var(--f-black); background: var(--orange); color: #000000; }
+    .chip.active-green { font-family: var(--f-black); background: var(--lime); color: #000000; }
 
     .btn-hist {
-      font-family: var(--f-bold); background: var(--raised-sm); border: 1px solid var(--border);
+      font-family: var(--f-bold); background: var(--raised-sm); border: none;
       color: #FFFFFF; border-radius: 99px; padding: 6px 13px; font-size: 12px; cursor: pointer;
       transition: background 0.12s;
     }
-    .btn-hist:hover { border-color: var(--border-strong); }
+    .btn-hist:hover { background: var(--raised-hi); }
     .btn-hist.active {
-      font-family: var(--f-black); background: var(--lime); border-color: var(--lime); color: #000000;
+      font-family: var(--f-black); background: var(--lime); color: #000000;
     }
 
     /* Catálogo */
     .divider-line { border-top: 1px solid var(--border); margin: 4px 0; }
     .catalog-scroll { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 2px 0 6px 0; }
     .dish-item {
-      background: var(--raised); border: 1px solid var(--border);
+      background: var(--raised); border: none;
       border-radius: 16px; padding: 15px 16px; display: flex; flex-direction: column; gap: 11px;
-      transition: border-color 0.15s;
+      transition: background 0.15s;
     }
-    .dish-item.expanded { border-color: var(--yellow); background: #141418; }
+    .dish-item.expanded { background: var(--raised-sm); }
     .dish-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .dish-name { font-family: var(--f-heavy); font-size: 16px; letter-spacing: -0.3px; color: #FFFFFF; }
     .tags-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .tag {
       font-family: var(--f-bold); font-size: 10.5px; letter-spacing: 0.3px; text-transform: uppercase;
       padding: 3px 9px; border-radius: 99px;
-      border: 1px solid var(--border-strong); background: var(--raised-sm); color: var(--muted);
+      border: none; background: var(--raised-hi); color: var(--sub);
     }
 
     .actions-inline { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
@@ -289,24 +264,25 @@
     .btn-add-sm {
       font-family: var(--f-black); background: var(--yellow); border: none; color: #000000;
       border-radius: 99px; padding: 8px 15px; font-size: 12.5px; letter-spacing: -0.1px; cursor: pointer;
-      transition: transform 0.1s, opacity 0.12s;
+      transition: transform 0.1s;
     }
     .btn-add-sm:active { transform: scale(0.96); }
 
     .meal-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .meal-btn {
-      font-family: var(--f-bold); background: var(--raised-sm); border: 1px solid var(--border-strong);
+      font-family: var(--f-bold); background: var(--raised-hi); border: none;
       color: #FFFFFF; border-radius: 12px; height: 42px; font-size: 13px; cursor: pointer;
-      transition: background 0.12s, color 0.12s, border-color 0.12s;
+      transition: background 0.12s, color 0.12s;
     }
-    .meal-btn:hover { background: var(--lime); color: #000000; border-color: var(--lime); font-family: var(--f-black); }
+    .meal-btn:hover { background: var(--lime); color: #000000; font-family: var(--f-black); }
 
+    /* Barra de añadir como bloque sólido */
     .dashed-bar {
-      background: var(--raised); border: 1px dashed var(--border-strong);
+      background: var(--raised-sm); border: none;
       border-radius: 16px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      transition: background 0.15s;
     }
-    .dashed-bar:hover { border-color: var(--yellow); background: #141418; }
+    .dashed-bar:hover { background: var(--raised-hi); }
     .dashed-bar span { font-family: var(--f-bold); font-size: 14px; color: #FFFFFF; letter-spacing: -0.2px; }
     .plus-sq {
       font-family: var(--f-black); width: 38px; height: 30px; border-radius: 99px;
@@ -317,20 +293,20 @@
 
     /* Ítems de Compras, Pendientes y Gastos */
     .item-card {
-      background: var(--raised); border: 1px solid var(--border);
+      background: var(--raised); border: none;
       border-radius: 16px; padding: 14px 15px; display: flex; align-items: center; gap: 12px;
-      transition: border-color 0.15s;
+      transition: background 0.15s;
     }
-    .item-card:hover { border-color: var(--border-strong); }
+    .item-card:hover { background: #18181D; }
     .item-card.done { opacity: 0.55; }
     .chk-box {
       font-family: var(--f-black); width: 24px; height: 24px; border-radius: 8px;
-      border: 1.5px solid var(--border-strong); background: var(--recessed);
+      border: none; background: var(--raised-hi);
       cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
-      color: #000000; font-size: 13px; transition: background 0.12s, border-color 0.12s;
+      color: #000000; font-size: 13px; transition: background 0.12s;
     }
     .chk-box.checked {
-      background: var(--lime); border-color: var(--lime); color: #000000;
+      background: var(--lime); color: #000000;
     }
 
     .item-main { flex: 1; min-width: 0; }
@@ -346,20 +322,20 @@
     .item-meta { font-family: var(--f-roman); display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
     .price-txt { font-family: var(--f-heavy); color: var(--orange); font-size: 13.5px; letter-spacing: -0.2px; }
     .who-badge {
-      font-family: var(--f-bold); background: var(--raised-sm); border: 1px solid var(--border-strong);
+      font-family: var(--f-bold); background: var(--raised-hi); border: none;
       color: var(--sub); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.4px;
-      padding: 2px 9px; border-radius: 99px;
+      padding: 3px 9px; border-radius: 99px;
     }
     .btn-pag {
       font-family: var(--f-black); background: var(--orange); border: none;
       color: #000000; border-radius: 99px; padding: 7px 13px; font-size: 12px; cursor: pointer;
     }
-    .btn-pag.paid { background: var(--raised-sm); border: 1px solid var(--border); color: var(--muted); font-family: var(--f-bold); }
+    .btn-pag.paid { background: var(--raised-hi); border: none; color: var(--muted); font-family: var(--f-bold); }
 
     /* Formularios en flujo */
     .inline-form {
-      background: var(--raised); border-radius: 18px; padding: 18px; border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-raised);
+      background: var(--raised); border-radius: 18px; padding: 18px; border: none;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
       display: flex; flex-direction: column; gap: 11px;
     }
     .form-head { font-family: var(--f-black); letter-spacing: -0.4px; display: flex; justify-content: space-between; align-items: center; font-size: 17px; }
@@ -371,18 +347,18 @@
       color: #000000; border-radius: 11px; padding: 0 15px; font-size: 13px; cursor: pointer; white-space: nowrap;
     }
     .warn-box {
-      font-family: var(--f-bold); background: rgba(255, 170, 0, 0.08); border: 1px solid rgba(255, 170, 0, 0.35);
+      font-family: var(--f-bold); background: #261B07; border: none;
       color: var(--orange); border-radius: 12px; padding: 10px 13px; font-size: 13px;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .seg-btn {
-      font-family: var(--f-bold); background: var(--raised-sm); border: 1px solid var(--border);
+      font-family: var(--f-bold); background: var(--raised-sm); border: none;
       color: var(--sub); border-radius: 11px; height: 38px; font-size: 13px; cursor: pointer;
     }
+    .seg-btn:hover { background: var(--raised-hi); }
     .seg-btn.active-sel {
-      font-family: var(--f-black); background: var(--lime); border-color: var(--lime);
-      color: #000000;
+      font-family: var(--f-black); background: var(--lime); color: #000000;
     }
     .btn-primary {
       font-family: var(--f-black); width: 100%; border: none; border-radius: 12px; height: 45px;
@@ -391,14 +367,15 @@
     }
     .btn-primary:active { transform: scale(0.98); }
     .btn-cancel {
-      font-family: var(--f-bold); background: var(--raised-sm); border: 1px solid var(--border);
+      font-family: var(--f-bold); background: var(--raised-sm); border: none;
       border-radius: 12px; height: 45px; color: var(--sub); font-size: 13.5px; cursor: pointer;
     }
+    .btn-cancel:hover { background: var(--raised-hi); }
     .form-hint { font-family: var(--f-roman); font-size: 12px; color: var(--muted); }
 
-    /* Calendario compilado (Cards estilo Selected Work) */
+    /* Calendario compilado */
     .cal-day-block {
-      background: var(--raised); border: 1px solid var(--border);
+      background: var(--raised); border: none;
       border-radius: 18px; padding: 16px 17px; display: flex; flex-direction: column; gap: 9px;
     }
     .cal-day-head {
@@ -416,17 +393,16 @@
     }
     .cal-tag {
       font-family: var(--f-bold); font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase;
-      color: var(--orange); border: 1px solid rgba(255, 170, 0, 0.3); background: rgba(255, 170, 0, 0.08);
-      padding: 3px 9px; border-radius: 99px; flex-shrink: 0;
+      color: var(--orange); border: none; background: #261C0A;
+      padding: 4px 9px; border-radius: 99px; flex-shrink: 0;
     }
 
-    /* Dock inferior flotante limpio y minimalista */
+    /* Dock inferior flotante sólido */
     .bottom-nav {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
       width: calc(100% - 28px); max-width: 440px;
-      background: #0E0E11;
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+      background: #141418; border: none;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.92);
       border-radius: 99px; padding: 6px;
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; z-index: 90;
     }
@@ -742,7 +718,7 @@
       const html = dates.map(dateStr => {
         const dObj = parseDDMMYYYY(dateStr);
         const title = dObj ? `${DAYS_SHORT[dObj.getDay()]} ${dObj.getDate()} ${MONTHS_SHORT[dObj.getMonth()]}` : dateStr;
-        const badge = dateStr === hoy ? `<span class="cal-badge-today">Hoy</span>` : (dateStr === manana ? `<span class="cal-badge-today" style="background:var(--raised-sm);color:var(--sub);border:1px solid var(--border-strong);">Mañana</span>` : '');
+        const badge = dateStr === hoy ? `<span class="cal-badge-today">Hoy</span>` : (dateStr === manana ? `<span class="cal-badge-today" style="background:var(--raised-hi);color:var(--sub);">Mañana</span>` : '');
         return `<div class="cal-day-block">
           <div class="cal-day-head"><span class="cal-day-title">${title}</span>${badge}</div>
           ${byDate[dateStr].map(ev => `<div class="cal-row"><span>• ${esc(ev.text)}</span><span class="cal-tag">${ev.tag}</span></div>`).join('')}
