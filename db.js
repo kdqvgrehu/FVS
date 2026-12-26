@@ -1,29 +1,56 @@
 /**
- * FVS - Conector Supabase REST + Realtime WebSockets
+ * FVS - Conector Supabase Auth (solo PIN) + REST + Realtime
  */
 
 const SUPABASE_URL = 'https://jvbkvtmwmzffjcxikdrr.supabase.co';
 const SUPABASE_REST_URL = 'https://jvbkvtmwmzffjcxikdrr.supabase.co/rest/v1/';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_3rY_Sdj0pkR1OU_nqBx2cA_DZ1mET2v';
+const AUTH_EMAIL = 'familia@fvs.app';
 
 let _cache = { catalogo: [], calendario: [], compras: [], pendientes: [], gastos: [] };
 let TAREAS_TABLE = 'tareas';
 let _rtChannel = null;
+let _sbClient = null;
+
+function getSbClient() {
+  if (!_sbClient && window.supabase && window.supabase.createClient) {
+    _sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: false,
+        storageKey: 'fvs_auth_session'
+      }
+    });
+  }
+  return _sbClient;
+}
+
+async function getAccessToken() {
+  const client = getSbClient();
+  if (!client) return null;
+  const { data } = await client.auth.getSession();
+  return data && data.session ? data.session.access_token : null;
+}
 
 async function sbRequest(endpoint, method = 'GET', body = null, extraHeaders = {}) {
+  const token = await getAccessToken();
+  if (!token) throw new Error('UNAUTHORIZED');
+
   const headers = {
     'apikey': SUPABASE_PUBLISHABLE_KEY,
+    'Authorization': `Bearer ${token}`,
     'Content-Type': 'application/json',
     ...extraHeaders
   };
-  if (SUPABASE_PUBLISHABLE_KEY.startsWith('eyJ')) {
-    headers['Authorization'] = `Bearer ${SUPABASE_PUBLISHABLE_KEY}`;
-  }
 
   const options = { method, headers };
   if (body !== null) options.body = JSON.stringify(body);
 
   const res = await fetch(`${SUPABASE_REST_URL}${endpoint}`, options);
+  if (res.status === 401 || res.status === 403) {
+    throw new Error('UNAUTHORIZED');
+  }
   if (!res.ok) {
     const errText = await res.text();
     throw new Error(`Supabase ${res.status}: ${errText}`);
@@ -37,6 +64,7 @@ async function safeSelect(endpoint) {
   try {
     return (await sbRequest(endpoint)) || [];
   } catch (e) {
+    if (e.message === 'UNAUTHORIZED') throw e;
     return [];
   }
 }
@@ -93,12 +121,40 @@ function mapGastoRow(r) {
 }
 
 const FVS_DB = {
+  async hasSession() {
+    const token = await getAccessToken();
+    return Boolean(token);
+  },
+
+  async loginWithPin(pin) {
+    const client = getSbClient();
+    if (!client) throw new Error('SDK de Supabase no cargó.');
+    const { data, error } = await client.auth.signInWithPassword({
+      email: AUTH_EMAIL,
+      password: String(pin || '').trim()
+    });
+    if (error || !data.session) throw new Error('PIN incorrecto');
+    return true;
+  },
+
+  async logout() {
+    const client = getSbClient();
+    if (_rtChannel && client) {
+      await client.removeChannel(_rtChannel);
+      _rtChannel = null;
+    }
+    if (client) await client.auth.signOut();
+    _cache = { catalogo: [], calendario: [], compras: [], pendientes: [], gastos: [] };
+    try { localStorage.removeItem('fvs_state_v1'); } catch (e) {}
+  },
+
   async getTareas() {
     let rows;
     try {
       rows = (await sbRequest('tareas?select=*&order=id.asc')) || [];
       TAREAS_TABLE = 'tareas';
     } catch (e) {
+      if (e.message === 'UNAUTHORIZED') throw e;
       rows = await safeSelect('pendientes?select=*&order=id.asc');
       TAREAS_TABLE = 'pendientes';
     }
@@ -152,11 +208,8 @@ const FVS_DB = {
   },
 
   subscribeRealtime(onUpdate, onStatus) {
-    if (!window.supabase || !window.supabase.createClient || _rtChannel) return;
-
-    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-      auth: { persistSession: false, autoRefreshToken: false }
-    });
+    const client = getSbClient();
+    if (!client || _rtChannel) return;
 
     _rtChannel = client
       .channel('fvs-realtime')
@@ -356,6 +409,10 @@ window.runServer = async function(action, ...args) {
     return result;
   } catch (err) {
     if (typeof setLoading === 'function') setLoading(false);
+    if (err.message === 'UNAUTHORIZED') {
+      if (typeof showPinScreen === 'function') showPinScreen(false);
+      throw err;
+    }
     if (typeof showApiWarning === 'function') {
       showApiWarning('Error con Supabase: ' + err.message);
     }
