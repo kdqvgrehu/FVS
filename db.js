@@ -48,7 +48,7 @@ async function sbRequest(endpoint, method = 'GET', body = null, extraHeaders = {
   if (body !== null) options.body = JSON.stringify(body);
 
   const res = await fetch(`${SUPABASE_REST_URL}${endpoint}`, options);
-  if (res.status === 401 || res.status === 403) {
+  if (res.status === 401) {
     throw new Error('UNAUTHORIZED');
   }
   if (!res.ok) {
@@ -133,7 +133,7 @@ const FVS_DB = {
       email: AUTH_EMAIL,
       password: String(pin || '').trim()
     });
-    if (error || !data.session) throw new Error('PIN incorrecto');
+    if (error || !data.session) throw new Error(error ? error.message : 'Sin sesión');
     return true;
   },
 
