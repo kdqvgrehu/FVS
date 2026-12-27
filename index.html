@@ -98,14 +98,14 @@
 
     .masthead {
       grid-column: 2;
-      display: flex; flex-direction: column; align-items: center; line-height: 1;
+      display: inline-flex; flex-direction: column; align-items: stretch; line-height: 1;
     }
     .masthead-sub {
-      font-family: var(--f-heavy); font-size: 11.5px; letter-spacing: 4.5px;
-      padding-left: 4.5px; color: var(--sub); text-transform: uppercase; margin-bottom: 3px;
+      font-family: var(--f-heavy); font-size: 10.5px; color: var(--sub);
+      display: flex; justify-content: space-between; width: 100%; margin-bottom: 3px;
     }
     .brand-title {
-      font-family: var(--f-black); font-size: 30px; letter-spacing: 1px; color: #FFFFFF;
+      font-family: var(--f-black); font-size: 30px; letter-spacing: 0; color: #FFFFFF; text-align: center;
     }
     .live-pill {
       grid-column: 3; justify-self: end;
@@ -425,7 +425,7 @@
       </button>
     </div>
     <div class="masthead">
-      <span class="masthead-sub">HOGAR</span>
+      <span class="masthead-sub"><span>H</span><span>O</span><span>G</span><span>A</span><span>R</span></span>
       <span class="brand-title">FVS</span>
     </div>
     <span class="live-pill" id="live-pill"><span class="live-dot"></span><span id="live-txt">SYNC</span></span>
