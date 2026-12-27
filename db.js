@@ -5,7 +5,7 @@
 const SUPABASE_URL = 'https://jvbkvtmwmzffjcxikdrr.supabase.co';
 const SUPABASE_REST_URL = 'https://jvbkvtmwmzffjcxikdrr.supabase.co/rest/v1/';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_3rY_Sdj0pkR1OU_nqBx2cA_DZ1mET2v';
-const AUTH_EMAIL = 'familia@fvs.app';
+const AUTH_EMAIL = 'hogar@fvs.app';
 
 let _cache = { catalogo: [], calendario: [], compras: [], pendientes: [], gastos: [] };
 let TAREAS_TABLE = 'tareas';
