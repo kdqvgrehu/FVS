@@ -101,8 +101,8 @@
       display: flex; flex-direction: column; align-items: center; line-height: 1;
     }
     .masthead-sub {
-      font-family: var(--f-med); font-size: 10px; letter-spacing: 3px;
-      color: var(--muted); text-transform: uppercase; margin-bottom: 3px;
+      font-family: var(--f-heavy); font-size: 11.5px; letter-spacing: 4.5px;
+      padding-left: 4.5px; color: var(--sub); text-transform: uppercase; margin-bottom: 3px;
     }
     .brand-title {
       font-family: var(--f-black); font-size: 30px; letter-spacing: 1px; color: #FFFFFF;
@@ -420,7 +420,9 @@
 
   <div class="app-header">
     <div class="header-left">
-      <button class="btn-lock" id="btn-lock" onclick="handleLogout()" title="Cerrar sesión">🔒</button>
+      <button class="btn-lock" id="btn-lock" onclick="handleLogout()" title="Cerrar sesión">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </button>
     </div>
     <div class="masthead">
       <span class="masthead-sub">HOGAR</span>
