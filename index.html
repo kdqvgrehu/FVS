@@ -120,7 +120,6 @@
     .live-pill.syncing { color: var(--orange); background: #261B07; }
     .live-pill.syncing .live-dot { background: var(--orange); }
 
-    /* Pantalla de PIN */
     .auth-wrap {
       width: calc(100% - 32px); max-width: 380px; margin-top: 28px;
       background: var(--raised); border-radius: 20px; padding: 24px 20px;
@@ -430,11 +429,11 @@
     <span class="live-pill" id="live-pill"><span class="live-dot"></span><span id="live-txt">SYNC</span></span>
   </div>
 
-  <!-- PANTALLA DE PIN (SOLO SE VE SI NO HAY SESIÓN GUARDADA) -->
+  <!-- PANTALLA DE PIN -->
   <div class="auth-wrap" id="auth-screen">
     <div class="auth-title">PIN de acceso</div>
     <div class="auth-sub">Ingresa el PIN familiar. Tu sesión quedará guardada en este dispositivo.</div>
-    <div id="pin-error" class="warn-box" style="display:none;">PIN incorrecto. Intenta de nuevo.</div>
+    <div id="pin-error" class="warn-box" style="display:none;"></div>
     <input type="password" id="pin-input" class="pin-input" placeholder="Ingresa el PIN..." onkeydown="if(event.key==='Enter') submitPin()" />
     <button class="btn-primary" id="pin-btn" onclick="submitPin()">Entrar</button>
   </div>
@@ -574,7 +573,7 @@
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="db.js?v=7" defer></script>
+  <script src="db.js?v=8" defer></script>
   <script>
     const CACHE_KEY = 'fvs_state_v1';
     const MONTHS_SHORT = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
@@ -615,14 +614,20 @@
       ]).then(() => document.body.classList.add('fonts-ready'));
     }
 
-    function showPinScreen(isErr = false) {
+    function showPinScreen(errMsg = '') {
       document.getElementById('swipe-container').style.display = 'none';
       document.getElementById('bottom-nav').style.display = 'none';
       document.getElementById('live-pill').style.display = 'none';
       document.getElementById('btn-lock').style.display = 'none';
       document.getElementById('api-warning').style.display = 'none';
       document.getElementById('auth-screen').style.display = 'flex';
-      document.getElementById('pin-error').style.display = isErr ? 'block' : 'none';
+      const errBox = document.getElementById('pin-error');
+      if (errMsg) {
+        errBox.textContent = errMsg;
+        errBox.style.display = 'block';
+      } else {
+        errBox.style.display = 'none';
+      }
     }
 
     function showMainApp() {
@@ -645,7 +650,7 @@
         inp.value = '';
         await startAppSession();
       } catch (e) {
-        showPinScreen(true);
+        showPinScreen(e.message || 'PIN incorrecto');
       } finally {
         btn.textContent = 'Entrar';
         btn.disabled = false;
@@ -655,7 +660,7 @@
     async function handleLogout() {
       await FVS_DB.logout();
       state = { catalogo: [], calendario: [], compras: [], pendientes: [], gastos: [] };
-      showPinScreen(false);
+      showPinScreen('');
     }
 
     async function startAppSession() {
@@ -673,7 +678,7 @@
     document.addEventListener('DOMContentLoaded', async function() {
       const ok = await FVS_DB.hasSession();
       if (!ok) {
-        showPinScreen(false);
+        showPinScreen('');
         return;
       }
       await startAppSession();
