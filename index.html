@@ -3,77 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <title>FVS</title>
+  <title>HOGAR FVS</title>
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <style>
-    @font-face {
-      font-family: 'FrauncesApp';
-      src: url('Fraunces_72pt_SuperSoft-Regular.ttf') format('truetype');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'FrauncesApp';
-      src: url('Fraunces_72pt_SuperSoft-SemiBold.ttf') format('truetype');
-      font-weight: 600;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'FrauncesApp';
-      src: url('Fraunces_72pt_SuperSoft-SemiBoldItalic.ttf') format('truetype');
-      font-weight: 600;
-      font-style: italic;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'FrauncesApp';
-      src: url('Fraunces_72pt_SuperSoft-Bold.ttf') format('truetype');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'FrauncesApp';
-      src: url('Fraunces_72pt_SuperSoft-Black.ttf') format('truetype');
-      font-weight: 900;
-      font-style: normal;
-      font-display: block;
-    }
-
     :root {
-      --bg: #000000;
-      --block: #131319;
-      --block-hi: #1D1D26;
-      --block-deep: #0B0B0F;
-      --grid-line: #000000;
-      --hairline: #2B2B36;
+      --bg: #050505;
+      --surface: #0D0D10;
+      --surface-hi: #16161C;
+      --wire: #24242E;
 
       --text: #FFFFFF;
-      --sub: #E2E2EC;
-      --muted: #9898A8;
-      --dim: #5F5F6E;
+      --sub: #D6D6E0;
+      --muted: #8E8E9E;
+      --dim: #5A5A68;
 
-      /* Triada chicha pura */
-      --green: #70f000;
-      --yellow: #f5e600;
-      --pink: #ff007a;
-      --layer-rose: #ff7ab8;
-      --layer-lemon: #fff57a;
+      /* Paleta recalibrada KARTIL */
+      --green: #39FF14;
+      --yellow: #FFFF00;
+      --pink: #FF007A;
 
-      --f-main: 'FrauncesApp', Georgia, serif;
+      --cobalt: #304BFF;
+      --cyan: #00CFE8;
+      --emerald: #00A83B;
+      --red: #F02D20;
+      --orange: #FF641F;
+      --purple: #963BEF;
+
+      --f-corbusier: 'Space Grotesk', system-ui, sans-serif;
+      --f-outfit: 'Outfit', system-ui, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
 
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: var(--f-main);
-      font-weight: 600;
-      font-variant-numeric: lining-nums tabular-nums;
-      padding: 0 0 84px 0;
+      font-family: var(--f-outfit);
+      font-weight: 400;
+      padding: 0 0 76px 0;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -85,76 +55,85 @@
     }
     body.fonts-ready { opacity: 1; }
 
+    .font-corbusier { font-family: var(--f-corbusier); font-weight: 700; }
+    .font-outfit { font-family: var(--f-outfit); }
+
     button {
-      font-family: var(--f-main);
+      font-family: var(--f-corbusier);
       font-weight: 700;
-      font-variant-numeric: lining-nums tabular-nums;
-      transition: transform 0.07s ease, box-shadow 0.07s ease, background-color 0.1s ease;
+      border-radius: 0;
+      transition: transform 0.06s ease, background-color 0.1s ease;
     }
     input {
-      font-family: var(--f-main);
-      font-weight: 600;
-      font-variant-numeric: lining-nums tabular-nums;
+      font-family: var(--f-outfit);
+      font-weight: 400;
+      border-radius: 0;
     }
 
-    /* CABECERA EN BLOQUES */
+    /* CABECERA KARTIL */
     .app-header {
       width: 100%; max-width: 465px;
-      display: grid; grid-template-columns: 52px 1fr auto;
-      border-bottom: 2px solid var(--grid-line);
-      background: var(--grid-line);
-      gap: 2px;
+      padding: 10px 14px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      background: var(--bg);
     }
-    .header-left {
-      background: var(--block);
-      display: flex; align-items: center; justify-content: center;
-      min-height: 54px;
-    }
+    .header-left { grid-column: 1; justify-self: start; display: flex; align-items: center; }
     .btn-lock {
-      background: transparent; border: none; color: var(--sub);
-      width: 100%; height: 100%;
+      background: #141418; border: 1px solid var(--wire); color: var(--sub);
+      width: 34px; height: 34px;
       cursor: pointer; display: none; align-items: center; justify-content: center;
     }
-    .btn-lock:hover { background: var(--block-hi); color: #FFFFFF; }
-    .btn-lock:active { transform: scale(0.92); }
+    .btn-lock:hover { border-color: #FFFFFF; color: #FFFFFF; }
+    .btn-lock:active { transform: translate(1px, 1px); }
 
     .masthead {
-      background: #000000;
-      display: flex; align-items: center; justify-content: center;
-      padding: 6px 12px;
-      min-height: 54px;
+      grid-column: 2;
+      display: flex; flex-direction: column; align-items: center; line-height: 1;
+    }
+    .masthead-sub {
+      font-family: var(--f-outfit); font-weight: 600; font-size: 9.5px;
+      letter-spacing: 3px; color: var(--muted); text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .brand-title {
+      font-family: var(--f-corbusier); font-weight: 700; font-size: 22px;
+      letter-spacing: 1px; color: #FFFFFF;
     }
 
     .live-pill {
-      background: var(--block);
-      color: var(--muted); border: none;
-      font-weight: 900; font-size: 10.5px; letter-spacing: 0.7px; text-transform: uppercase;
-      padding: 0 14px; min-height: 54px;
-      display: none; align-items: center; justify-content: center; gap: 7px; white-space: nowrap;
+      grid-column: 3; justify-self: end;
+      font-family: var(--f-corbusier); font-weight: 700; font-size: 10.5px;
+      letter-spacing: 0.7px; text-transform: uppercase;
+      color: var(--muted); background: #141418; border: 1px solid var(--wire);
+      height: 32px; padding: 0 11px;
+      display: none; align-items: center; gap: 6px; white-space: nowrap;
     }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
-    .live-pill.on { background: var(--green); color: #000000; }
-    .live-pill.on .live-dot { background: #000000; }
-    .live-pill.syncing { background: var(--pink); color: #000000; }
-    .live-pill.syncing .live-dot { background: #000000; }
+    .live-dot { width: 7px; height: 7px; background: var(--dim); }
+    .live-pill.on { color: #FFFFFF; border-color: var(--wire); }
+    .live-pill.on .live-dot { background: var(--green); }
+    .live-pill.syncing { color: #050505; background: var(--yellow); border-color: var(--yellow); }
+    .live-pill.syncing .live-dot { background: #050505; }
 
     /* PANTALLA DE PIN */
     .auth-wrap {
-      width: calc(100% - 24px); max-width: 390px; margin-top: 28px;
-      background: var(--block); border: 2px solid #FFFFFF;
+      width: calc(100% - 28px); max-width: 390px; margin-top: 28px;
+      background: var(--surface); border: 2px solid #FFFFFF;
       box-shadow: 4px 4px 0 var(--pink);
       padding: 22px 18px;
       display: none; flex-direction: column; gap: 14px;
     }
-    .auth-title { font-weight: 900; font-size: 26px; letter-spacing: -0.3px; color: var(--yellow); }
-    .auth-sub { font-weight: 600; font-size: 13.5px; color: var(--sub); line-height: 1.45; }
+    .auth-title {
+      font-family: var(--f-corbusier); font-size: 24px; letter-spacing: -0.4px;
+      color: var(--yellow); text-transform: uppercase;
+    }
+    .auth-sub { font-family: var(--f-outfit); font-size: 13.5px; color: var(--sub); line-height: 1.45; }
     .pin-input {
-      width: 100%; background: var(--block-deep); border: 2px solid var(--hairline);
-      padding: 13px 16px; color: #FFFFFF; font-weight: 900; font-size: 18px;
-      letter-spacing: 4px; text-align: center; outline: none;
+      width: 100%; background: var(--bg); border: 1px solid var(--wire);
+      padding: 13px 16px; color: #FFFFFF; font-family: var(--f-corbusier); font-weight: 700;
+      font-size: 18px; letter-spacing: 4px; text-align: center; outline: none;
     }
     .pin-input:focus { border-color: var(--green); }
-    .pin-input::placeholder { letter-spacing: normal; font-weight: 400; font-size: 14px; color: var(--dim); }
+    .pin-input::placeholder { letter-spacing: normal; font-family: var(--f-outfit); font-size: 14px; color: var(--dim); }
 
     /* CONTENEDOR SWIPE */
     .swipe-container {
@@ -163,463 +142,421 @@
       scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none;
     }
     .swipe-container::-webkit-scrollbar { display: none; }
-    .tab-pane {
-      min-width: 100%; width: 100%; flex-shrink: 0;
-      scroll-snap-align: start; padding: 0;
-    }
+    .tab-pane { min-width: 100%; width: 100%; flex-shrink: 0; scroll-snap-align: start; }
 
     .section-wrap { display: flex; flex-direction: column; gap: 0; }
 
-    /* BANNER DE SECCIÓN CHICHA */
+    /* FRANJAS PRINCIPALES EDGE-TO-EDGE */
     .sec-header {
-      display: flex; align-items: stretch; justify-content: space-between;
-      background: var(--grid-line); gap: 2px;
-      border-bottom: 2px solid var(--grid-line);
+      display: grid; grid-template-columns: 1fr auto; align-items: stretch; width: 100%;
     }
     .sec-title-wrap {
-      background: var(--yellow); color: #000000;
-      display: flex; align-items: center; gap: 10px;
-      padding: 11px 14px; flex: 1; min-width: 0;
+      background: var(--green); color: #050505;
+      padding: 12px 14px; display: flex; align-items: center;
     }
     .sec-title {
-      font-weight: 900; font-size: 26px; letter-spacing: -0.5px; line-height: 1;
-      color: #000000;
+      font-family: var(--f-corbusier); font-weight: 700; font-size: 26px;
+      letter-spacing: -0.4px; line-height: 1; text-transform: uppercase; color: #050505;
     }
     .badge-count {
-      font-weight: 900; color: #000000; font-size: 12.5px;
-      background: var(--pink); border: 2px solid #000000;
-      box-shadow: 2px 2px 0 #000000;
-      min-width: 30px; height: 26px;
-      display: inline-flex; align-items: center; justify-content: center; padding: 0 8px;
+      font-family: var(--f-corbusier); font-weight: 700; font-size: 22px;
+      background: var(--pink); color: #050505;
+      min-width: 96px; padding: 0 16px;
+      display: inline-flex; align-items: center; justify-content: center;
     }
     .header-right {
-      background: var(--block);
-      font-weight: 700; display: flex; align-items: center; gap: 10px;
-      padding: 0 14px; font-size: 14px; color: var(--sub);
-      white-space: nowrap; flex-shrink: 0;
-    }
-    #compras-total, #gastos-total {
-      font-weight: 900; font-size: 17px; letter-spacing: -0.2px; color: var(--green);
+      display: flex; align-items: stretch;
     }
 
-    .sec-body { display: flex; flex-direction: column; gap: 2px; background: var(--grid-line); }
+    /* Variaciones de cabecera por módulo usando paleta recalibrada */
+    .head-cal .sec-title-wrap { background: var(--cyan); }
+    .head-cmp .sec-title-wrap { background: var(--purple); }
+    .head-cmp .sec-title { color: #FFFFFF; }
+    .head-pnd .sec-title-wrap { background: var(--orange); }
+    .head-gas .sec-title-wrap { background: var(--red); }
+    .head-gas .sec-title { color: #FFFFFF; }
 
-    .label-caps {
-      font-weight: 900; font-size: 12px; text-transform: uppercase; letter-spacing: 0.9px;
-      color: var(--yellow); background: var(--block-deep);
-      padding: 9px 14px 7px 14px;
-    }
-    .label-sm { font-weight: 700; font-size: 12.5px; color: var(--sub); }
-    .label-muted {
-      font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px;
-      color: var(--muted); padding: 0 10px; display: inline-flex; align-items: center;
-      background: var(--block-deep); height: 34px;
-    }
+    .sec-body { display: flex; flex-direction: column; gap: 0; }
 
-    /* NAVEGADOR DE SEMANA */
-    .week-nav {
-      display: flex; align-items: stretch; justify-content: space-between;
-      background: var(--grid-line); gap: 2px;
+    /* FRANJA DÍA BASE / SUB-BARRA AMARILLA */
+    .strip-yellow {
+      width: 100%; background: var(--yellow); color: #050505;
+      padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      min-height: 40px;
     }
-    .week-label {
-      background: var(--block); flex: 1;
-      font-weight: 900; font-size: 14.5px; letter-spacing: -0.2px; color: #FFFFFF;
-      display: flex; align-items: center; padding: 0 14px; min-height: 40px;
+    .strip-label {
+      font-family: var(--f-corbusier); font-weight: 700; font-size: 13.5px;
+      text-transform: uppercase; letter-spacing: 0.4px; color: #050505;
     }
-    .week-arrows { display: flex; align-items: stretch; gap: 2px; }
+    .week-arrows { display: flex; align-items: center; gap: 6px; }
+    .week-meta-txt {
+      font-family: var(--f-corbusier); font-weight: 700; font-size: 13px; color: #050505;
+      margin-right: 4px;
+    }
     .week-btn {
-      font-weight: 900; background: var(--block); border: none;
-      color: #FFFFFF; min-width: 42px; height: 40px; padding: 0 12px;
-      font-size: 16px; line-height: 1; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
+      background: #050505; color: #FFFFFF; border: none;
+      min-width: 26px; height: 26px; padding: 0 7px; font-size: 14px; line-height: 1;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
-    .week-btn:hover { background: var(--yellow); color: #000000; }
-    .week-btn:active { background: var(--green); color: #000000; }
+    .week-btn:hover { background: var(--pink); color: #050505; }
+    .week-btn:active { transform: translate(1px, 1px); }
 
-    /* TIRA DE 7 DÍAS */
+    /* SELECTOR L M M J V S D CONTINUO */
     .days-strip {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
-      background: var(--grid-line);
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      width: 100%; background: #141418;
     }
     .day-btn {
-      font-weight: 700; background: var(--block); color: var(--muted); border: none;
-      height: 58px; font-size: 10.5px; letter-spacing: 0.4px;
-      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      background: #141418; color: #FFFFFF; border: none;
+      border-right: 1px solid #050505;
+      height: 50px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-family: var(--f-corbusier); font-size: 12.5px;
     }
-    .day-btn:hover { background: var(--block-hi); color: #FFFFFF; }
-    .day-btn .d-num { font-weight: 900; font-size: 17px; line-height: 1; letter-spacing: -0.3px; color: #FFFFFF; }
-    .day-btn.has-items { background: #1B1B26; }
-    .day-btn.active {
-      font-weight: 900;
-      background: var(--green); color: #000000;
-    }
-    .day-btn.active .d-num { font-weight: 900; color: #000000; }
-    .dot-amber { width: 6px; height: 6px; border-radius: 50%; background: var(--pink); display: inline-block; }
-    .day-btn.active .dot-amber { background: #000000; }
+    .day-btn:last-child { border-right: none; }
+    .day-btn .d-num { font-family: var(--f-outfit); font-size: 11px; color: var(--muted); font-weight: 500; }
+    .day-btn.has-items { background: #1D1D25; }
+    .day-btn.has-items .d-num { color: var(--yellow); font-weight: 700; }
+    .day-btn.active { background: var(--pink); color: #050505; }
+    .day-btn.active .d-num { color: #050505; font-weight: 700; }
+    .dot-amber { width: 4px; height: 4px; background: var(--green); display: inline-block; }
+    .day-btn.active .dot-amber { background: #050505; }
 
-    /* BLOQUE YA AÑADIDO (PINTADO) */
-    .added-title {
-      font-weight: 900; font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px;
-      background: var(--block-deep); color: var(--layer-rose);
-      padding: 8px 14px;
+    /* FRANJA YA AÑADIDO (AZUL COBALTO + CONTADOR AMARILLO) */
+    .strip-split {
+      display: grid; grid-template-columns: 1fr auto; width: 100%;
+    }
+    .strip-cobalt {
+      background: var(--cobalt); color: #FFFFFF;
+      padding: 10px 14px; display: flex; align-items: center;
+      font-family: var(--f-corbusier); font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .strip-count-yellow {
+      background: var(--yellow); color: #050505;
+      min-width: 96px; padding: 0 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--f-corbusier); font-size: 15px;
     }
     .empty-dashed {
-      font-weight: 600; font-style: italic; background: var(--block);
-      padding: 13px 14px; font-size: 13.5px; color: var(--muted);
+      font-family: var(--f-outfit); font-style: italic; font-size: 13.5px;
+      color: var(--sub); background: var(--bg);
+      padding: 14px;
     }
     .added-card {
-      background: var(--pink); color: #000000;
-      min-height: 46px; padding: 8px 10px 8px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface); border-bottom: 1px solid var(--wire);
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .added-text { font-weight: 900; display: flex; align-items: center; gap: 9px; font-size: 14.5px; color: #000000; line-height: 1.3; }
-    .added-text .dot-amber { background: #000000; }
+    .added-text {
+      font-family: var(--f-outfit); font-weight: 600; font-size: 14px; color: #FFFFFF;
+      display: flex; align-items: center; gap: 9px;
+    }
     .btn-del {
-      font-weight: 900; background: #000000;
-      border: 1.5px solid #000000;
-      color: var(--pink);
-      width: 30px; height: 30px; font-size: 12.5px; cursor: pointer; flex-shrink: 0;
+      background: #1A0B12; border: 1px solid var(--pink); color: var(--pink);
+      width: 28px; height: 28px; font-size: 12px; cursor: pointer; flex-shrink: 0;
       display: inline-flex; align-items: center; justify-content: center;
     }
-    .btn-del:hover { background: var(--yellow); color: #000000; }
-    .btn-del:active { transform: scale(0.92); }
+    .btn-del:hover { background: var(--pink); color: #050505; }
 
-    /* BUSCADOR E INPUTS */
-    .search-input, .text-input {
-      width: 100%; background: var(--block-deep); border: none;
-      border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
-      height: 46px; padding: 0 14px; color: #FFFFFF;
-      font-size: 14px; font-weight: 600; outline: none;
+    /* BUSCADOR */
+    .search-wrap { padding: 4px 10px 10px 10px; background: var(--bg); }
+    .search-input {
+      width: 100%; background: var(--surface); border: 1px solid var(--wire);
+      height: 44px; padding: 0 14px; color: #FFFFFF; font-size: 14px; outline: none;
     }
-    .text-input.sm {
-      height: 42px; padding: 0 12px; font-size: 14px;
-      background: var(--block-deep); border: 1.5px solid var(--hairline);
-    }
-    .search-input::placeholder, .text-input::placeholder { color: var(--dim); font-weight: 400; }
-    .search-input:focus, .text-input:focus { border-color: var(--green); background: #091103; }
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus { border-color: var(--cyan); }
 
-    /* FILTROS EN BLOQUES */
+    .text-input {
+      width: 100%; background: var(--bg); border: 1px solid var(--wire);
+      height: 42px; padding: 0 12px; color: #FFFFFF; font-size: 14px; outline: none;
+    }
+    .text-input:focus { border-color: var(--green); }
+    .text-input::placeholder { color: var(--dim); }
+
+    /* FILTROS COMO FRANJAS SÓLIDAS CONTINUAS (REGLA 1) */
     .chips-row {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 2px;
-      background: var(--grid-line);
+      width: 100%;
+      display: flex; align-items: center; justify-content: flex-start;
+      flex-wrap: wrap; gap: 10px 16px;
+      padding: 9px 14px;
     }
+    .chips-cyan { background: var(--cyan); }
+    .chips-purple { background: var(--purple); }
+
     .chip {
-      font-weight: 700; background: var(--block); border: none;
-      color: var(--sub); padding: 0 12px; height: 34px; font-size: 12px; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--f-outfit); font-weight: 600; font-size: 13px;
+      background: transparent; border: none; padding: 3px 2px;
+      cursor: pointer; line-height: 1.2;
     }
-    .chip:hover { background: var(--block-hi); color: #FFFFFF; }
-    .chip.active-amber,
-    .chip.active-green {
-      font-weight: 900; background: var(--green); color: #000000;
+    .chips-cyan .chip { color: #050505; }
+    .chips-purple .chip { color: #FFFFFF; }
+
+    /* Layering SOLO en la opción activa */
+    .chips-cyan .chip.active-amber,
+    .chips-cyan .chip.active-purple,
+    .chips-cyan .chip.active-green {
+      font-weight: 700;
+      background: #050505; color: var(--cyan);
+      padding: 3px 9px;
+      box-shadow: 2px 2px 0 #FFFFFF;
     }
-    .chip.active-blue {
-      font-weight: 900; background: var(--yellow); color: #000000;
-    }
-    .chip.active-purple {
-      font-weight: 900; background: var(--pink); color: #000000;
+    .chips-purple .chip.active-blue,
+    .chips-purple .chip.active-green {
+      font-weight: 700;
+      background: #FFFFFF; color: var(--purple);
+      padding: 3px 9px;
+      box-shadow: 2px 2px 0 #050505;
     }
 
-    .btn-hist {
-      font-weight: 900; background: var(--block-hi);
-      border: 1.5px solid var(--hairline);
-      color: #FFFFFF; height: 30px; padding: 0 11px; font-size: 11.5px; cursor: pointer;
-      white-space: nowrap; flex-shrink: 0;
-      display: inline-flex; align-items: center; justify-content: center;
+    /* FRANJA PLATOS ELEGIBLES (ROSA + VERDE) */
+    .strip-pink {
+      background: var(--pink); color: #050505;
+      padding: 10px 14px; display: flex; align-items: center;
+      font-family: var(--f-corbusier); font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px;
     }
-    .btn-hist:hover { border-color: #FFFFFF; }
-    .btn-hist.active {
-      background: var(--pink); color: #000000; border-color: #000000;
-      box-shadow: 2px 2px 0 var(--layer-lemon);
+    .strip-green-count {
+      background: var(--green); color: #050505;
+      min-width: 96px; padding: 0 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--f-corbusier); font-size: 12.5px; text-transform: uppercase;
     }
 
-    .divider-line { display: none; }
-
-    /* CATÁLOGO DE PLATOS (BLOQUES PINTADOS CHICHA: ROSA + AMARILLO + VERDE) */
+    /* TARJETAS DEL CATÁLOGO Y LISTAS */
     .catalog-scroll {
       max-height: 410px; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 2px;
-      background: var(--grid-line);
+      display: flex; flex-direction: column; gap: 0;
+      background: var(--bg);
     }
     .dish-item {
-      background: var(--pink);
-      display: flex; flex-direction: column;
+      background: var(--surface);
+      border-bottom: 1px solid var(--wire);
+      padding: 14px 14px; display: flex; flex-direction: column; gap: 10px;
     }
-    .dish-item.expanded {
-      background: var(--green);
-    }
-    .dish-top {
-      display: grid; grid-template-columns: 1fr 112px;
-      align-items: stretch; gap: 2px; background: var(--grid-line);
-    }
-    .dish-top > div:first-child {
-      background: var(--pink); color: #000000;
-      padding: 13px 14px;
-      display: flex; flex-direction: column; justify-content: center;
-    }
-    .dish-item.expanded .dish-top > div:first-child {
-      background: var(--green); color: #000000;
-    }
+    .dish-item.expanded { background: #101A09; border-left: 4px solid var(--green); }
+    .dish-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .dish-name {
-      font-weight: 900; font-size: 18px; letter-spacing: -0.25px; line-height: 1.18; color: #000000;
+      font-family: var(--f-corbusier); font-weight: 700; font-size: 18px;
+      letter-spacing: -0.2px; color: #FFFFFF; line-height: 1.2;
     }
-    .tags-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+    .tags-row {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 5px;
+      font-family: var(--f-outfit); font-size: 12px; color: var(--muted);
+    }
     .tag {
-      font-weight: 700; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.4px;
-      padding: 3px 9px;
-      background: #000000; color: #FFFFFF;
+      color: var(--sub); font-size: 12px; font-weight: 500;
+    }
+    .tag:not(:last-child)::after {
+      content: "  |  "; color: var(--dim);
     }
 
-    .actions-inline {
-      background: var(--yellow);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 6px; padding: 8px; position: relative;
-    }
+    .actions-inline { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
     .btn-edit {
-      background: transparent; border: none; color: #000000; font-size: 14px;
-      width: 26px; height: 24px; cursor: pointer;
-      position: absolute; top: 4px; right: 4px;
-      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; border: none; color: var(--muted);
+      font-family: var(--f-outfit); font-weight: 500; font-size: 12.5px;
+      cursor: pointer; padding: 4px;
     }
-    .btn-edit:hover { background: rgba(0,0,0,0.12); }
+    .btn-edit:hover { color: #FFFFFF; }
     .btn-add-sm {
-      font-weight: 900; background: var(--green);
-      border: 2px solid #000000; box-shadow: 2px 2px 0 #000000;
-      color: #000000; height: 34px; padding: 0 11px; font-size: 12.5px; cursor: pointer;
-      margin-top: 12px;
+      font-family: var(--f-corbusier); font-weight: 700; font-size: 12px; text-transform: uppercase;
+      background: var(--yellow); color: #050505; border: none;
+      box-shadow: 3px 3px 0 var(--pink);
+      height: 36px; padding: 0 14px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
     }
-    .btn-add-sm:active { transform: translate(1.5px, 1.5px); box-shadow: 0 0 0 #000000; }
+    .btn-add-sm:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--pink); }
 
-    .meal-btns {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
-      background: var(--grid-line); border-top: 2px solid var(--grid-line);
-    }
+    .meal-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .meal-btn {
-      font-weight: 900; background: #000000; border: none;
-      color: var(--yellow); height: 42px; font-size: 13px; cursor: pointer;
+      font-family: var(--f-corbusier); font-size: 12.5px; text-transform: uppercase;
+      background: #1A1A22; border: 1px solid var(--wire); color: #FFFFFF;
+      height: 38px; cursor: pointer;
     }
-    .meal-btn:hover { background: var(--yellow); color: #000000; }
+    .meal-btn:hover { background: var(--green); color: #050505; border-color: var(--green); }
 
     /* BARRA AÑADIR INFERIOR */
     .dashed-bar {
-      background: var(--yellow); min-height: 52px; padding: 10px 14px;
+      background: #111116; border-top: 1px solid var(--wire); border-bottom: 1px solid var(--wire);
+      min-height: 50px; padding: 8px 14px;
       display: flex; align-items: center; justify-content: space-between; cursor: pointer;
     }
-    .dashed-bar:hover { background: #fff033; }
-    .dashed-bar span { font-weight: 900; font-size: 15px; color: #000000; letter-spacing: -0.2px; }
+    .dashed-bar:hover { background: var(--surface-hi); }
+    .dashed-bar span { font-family: var(--f-corbusier); font-size: 13.5px; text-transform: uppercase; color: #FFFFFF; }
     .plus-sq {
-      font-weight: 900; width: 34px; height: 30px;
-      border: 2px solid #000000; box-shadow: 2px 2px 0 var(--pink);
-      background: var(--green); color: #000000; font-size: 18px; line-height: 1;
+      background: var(--yellow); color: #050505; border: none;
+      box-shadow: 2px 2px 0 var(--pink);
+      width: 34px; height: 28px; font-size: 18px; line-height: 1;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
 
-    /* TARJETAS EN BLOQUES PINTADOS: COMPRAS, PENDIENTES, GASTOS */
-    .item-card {
-      display: grid; grid-template-columns: 46px 1fr 38px auto;
-      align-items: stretch; gap: 2px; background: var(--grid-line);
-    }
-    .item-card.done { opacity: 0.5; }
-    .chk-box {
-      font-weight: 900; width: 100%; height: auto; min-height: 58px; border: none;
-      background: var(--block-hi);
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-      color: #FFFFFF; font-size: 16px;
-    }
-    .chk-box::before {
-      content: ''; width: 20px; height: 20px; border: 2px solid #FFFFFF; background: #000000; display: block;
-    }
-    .chk-box.checked {
-      background: var(--green); color: #000000;
-    }
-    .chk-box.checked::before { display: none; }
-
-    .item-main {
-      background: var(--pink); color: #000000;
-      padding: 11px 13px; min-width: 0;
-      display: flex; flex-direction: column; justify-content: center;
-    }
-    /* Identidad pintada por módulo */
-    #pend-list .item-main { background: var(--green); color: #000000; }
-    #gastos-list .item-main { background: var(--yellow); color: #000000; }
-
-    .item-card.done .item-main { background: var(--block); color: var(--muted); }
-
-    .item-title, .item-link {
-      font-weight: 900; font-size: 15.5px; letter-spacing: -0.2px; color: #000000;
-      text-decoration: none; word-break: break-word; line-height: 1.22; display: inline-block;
-    }
-    .item-link { text-decoration: underline; text-underline-offset: 2px; }
-    .item-card.done .item-title, .item-card.done .item-link {
-      font-weight: 600; text-decoration: line-through; color: var(--muted);
-    }
-    .item-meta {
-      font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
-      margin-top: 6px; font-size: 12px; color: rgba(0, 0, 0, 0.85);
-    }
-    .item-card.done .item-meta { color: var(--muted); }
-    .price-txt {
-      font-weight: 900; background: #000000; color: var(--yellow);
-      font-size: 12.5px; padding: 2px 8px; white-space: nowrap;
-    }
-    #gastos-list .price-txt { color: var(--pink); }
-    .item-card.done .price-txt { background: var(--block-deep); color: var(--muted); }
-    .who-badge {
-      font-weight: 700; background: #000000;
-      color: #FFFFFF; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.3px;
-      padding: 2px 8px; white-space: nowrap;
-    }
-    .item-card.done .who-badge { background: var(--block-deep); color: var(--muted); }
-
-    .item-card .btn-edit {
-      position: static; width: 100%; height: auto;
-      background: var(--yellow); color: #000000; font-size: 15px;
-    }
-    #gastos-list .item-card .btn-edit { background: var(--pink); color: #000000; }
-    .item-card.done .btn-edit { background: var(--block-hi); color: var(--muted); }
-
-    .item-card .btn-del {
-      width: auto; min-width: 42px; height: auto; border: none;
-      background: var(--yellow); color: #000000; font-size: 14px;
-    }
-    .item-card .btn-del:hover { background: var(--pink); color: #000000; }
-    .item-card.done .btn-del { background: var(--block-deep); color: var(--muted); }
-
-    .btn-pag {
-      font-weight: 900; background: var(--pink); border: none;
-      color: #000000; height: auto; min-width: 54px; padding: 0 11px; font-size: 12px; cursor: pointer;
-      white-space: nowrap;
+    /* BOTÓN HISTORIAL EN CABECERAS */
+    .btn-hist {
+      font-family: var(--f-corbusier); font-size: 11.5px; text-transform: uppercase;
+      background: #14141A; color: #FFFFFF; border: none; border-left: 1px solid var(--bg);
+      padding: 0 14px; cursor: pointer; white-space: nowrap;
       display: inline-flex; align-items: center; justify-content: center;
     }
-    .btn-pag:hover { background: var(--green); }
-    .btn-pag.paid { background: var(--block-deep); color: var(--muted); }
+    .btn-hist:hover { background: var(--surface-hi); }
+    .btn-hist.active { background: var(--pink); color: #050505; }
+
+    /* TARJETAS DE COMPRAS / PENDIENTES / GASTOS */
+    .item-card {
+      background: var(--surface); border-bottom: 1px solid var(--wire);
+      padding: 13px 14px; display: flex; align-items: center; gap: 12px;
+    }
+    .item-card.done { opacity: 0.48; background: #08080A; }
+    .chk-box {
+      width: 24px; height: 24px; border: 1.5px solid var(--sub); background: var(--bg);
+      color: #050505; font-size: 13px; cursor: pointer; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .chk-box.checked { background: var(--green); border-color: var(--green); box-shadow: 2px 2px 0 var(--pink); }
+
+    .item-main { flex: 1; min-width: 0; }
+    .item-title, .item-link {
+      font-family: var(--f-corbusier); font-weight: 700; font-size: 16px;
+      color: #FFFFFF; text-decoration: none; word-break: break-word; line-height: 1.25; display: inline-block;
+    }
+    .item-link { text-decoration: underline; text-underline-offset: 2px; color: var(--cyan); }
+    .item-card.done .item-title, .item-card.done .item-link { text-decoration: line-through; color: var(--muted); }
+    .item-meta {
+      font-family: var(--f-outfit); display: flex; align-items: center; flex-wrap: wrap;
+      gap: 8px; margin-top: 4px; font-size: 12.5px; color: var(--muted);
+    }
+    .price-txt { font-family: var(--f-corbusier); font-weight: 700; color: var(--yellow); font-size: 13.5px; white-space: nowrap; }
+    .who-badge {
+      font-family: var(--f-outfit); font-weight: 600; font-size: 11px; text-transform: uppercase;
+      background: #1A1A22; border: 1px solid var(--wire); color: var(--sub);
+      padding: 2px 7px; white-space: nowrap;
+    }
+    .btn-pag {
+      font-family: var(--f-corbusier); font-size: 11.5px; text-transform: uppercase;
+      background: var(--pink); color: #050505; border: none;
+      box-shadow: 2px 2px 0 var(--yellow);
+      height: 30px; padding: 0 11px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .btn-pag:active { transform: translate(1px, 1px); box-shadow: none; }
+    .btn-pag.paid { background: #1A1A22; color: var(--muted); box-shadow: none; border: 1px solid var(--wire); }
 
     /* FORMULARIOS INLINE */
     .inline-form {
-      background: var(--block); border-top: 3px solid var(--yellow);
-      padding: 16px 14px;
-      display: flex; flex-direction: column; gap: 11px;
+      background: var(--surface); border-top: 2px solid var(--yellow); border-bottom: 2px solid var(--yellow);
+      padding: 16px 14px; display: flex; flex-direction: column; gap: 11px;
     }
     .form-head {
-      font-weight: 900; letter-spacing: -0.3px; display: flex; justify-content: space-between; align-items: center;
-      font-size: 18px; color: var(--yellow);
+      font-family: var(--f-corbusier); font-size: 17px; text-transform: uppercase;
+      color: var(--yellow); display: flex; justify-content: space-between; align-items: center;
     }
-    .btn-close-txt { font-weight: 700; background: transparent; border: none; font-size: 13px; cursor: pointer; color: #FFFFFF; padding: 4px 8px; }
+    .btn-close-txt { font-family: var(--f-outfit); font-weight: 600; background: transparent; border: none; font-size: 12.5px; cursor: pointer; color: var(--sub); }
+    .btn-close-txt:hover { color: #FFFFFF; }
+    .label-sm { font-family: var(--f-outfit); font-weight: 600; font-size: 12px; color: var(--sub); }
     .url-row { display: flex; gap: 6px; }
     .btn-fetch {
-      font-weight: 900; background: var(--green);
-      border: 2px solid #000000; box-shadow: 2px 2px 0 var(--layer-rose);
-      color: #000000; padding: 0 14px; font-size: 13px; cursor: pointer; white-space: nowrap;
+      font-family: var(--f-corbusier); font-size: 12px; text-transform: uppercase;
+      background: var(--cyan); color: #050505; border: none; box-shadow: 2px 2px 0 var(--yellow);
+      padding: 0 14px; cursor: pointer; white-space: nowrap;
     }
     .warn-box {
-      font-weight: 700; background: var(--pink);
-      border: 2px solid #000000; box-shadow: 2px 2px 0 var(--layer-lemon);
-      color: #000000; padding: 10px 13px; font-size: 13px;
+      font-family: var(--f-outfit); font-weight: 600; background: #260715;
+      border-left: 3px solid var(--pink); color: #FFFFFF;
+      padding: 10px 13px; font-size: 13px;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--grid-line); }
+    .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
     .seg-btn {
-      font-weight: 700; background: var(--block-deep); border: none;
-      color: var(--sub); height: 40px; font-size: 13px; cursor: pointer;
+      font-family: var(--f-corbusier); font-size: 12.5px; text-transform: uppercase;
+      background: var(--bg); border: 1px solid var(--wire); color: var(--sub);
+      height: 38px; cursor: pointer;
     }
-    .seg-btn:hover { background: var(--block-hi); color: #FFFFFF; }
-    .seg-btn.active-sel { font-weight: 900; background: var(--green); color: #000000; }
+    .seg-btn.active-sel { background: var(--green); color: #050505; border-color: var(--green); }
     .btn-primary {
-      font-weight: 900; width: 100%;
-      border: 2px solid #000000; box-shadow: 3px 3px 0 var(--pink);
-      height: 46px;
-      background: var(--yellow); color: #000000; font-size: 15px; letter-spacing: -0.2px; cursor: pointer;
+      font-family: var(--f-corbusier); font-size: 14px; text-transform: uppercase; letter-spacing: 0.4px;
+      width: 100%; border: none; height: 44px;
+      background: var(--yellow); color: #050505; box-shadow: 3px 3px 0 var(--pink); cursor: pointer;
     }
     .btn-primary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--pink); }
     .btn-cancel {
-      font-weight: 700; background: var(--block-deep);
-      border: 1.5px solid var(--hairline);
-      height: 46px; color: var(--sub); font-size: 13.5px; cursor: pointer;
+      font-family: var(--f-corbusier); font-size: 13px; text-transform: uppercase;
+      background: var(--bg); border: 1px solid var(--wire); height: 44px; color: var(--sub); cursor: pointer;
     }
-    .form-hint { font-weight: 600; font-style: italic; font-size: 12px; color: var(--muted); }
+    .form-hint { font-family: var(--f-outfit); font-style: italic; font-size: 12px; color: var(--muted); }
+    .form-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .form-chip {
+      font-family: var(--f-outfit); font-weight: 600; font-size: 12.5px;
+      background: var(--bg); border: 1px solid var(--wire); color: var(--sub);
+      padding: 6px 11px; cursor: pointer;
+    }
+    .form-chip.active-amber { background: var(--cyan); color: #050505; border-color: var(--cyan); }
+    .form-chip.active-blue { background: var(--purple); color: #FFFFFF; border-color: var(--purple); }
 
-    /* CALENDARIO EN BLOQUES PINTADOS */
-    .cal-day-block {
-      background: var(--grid-line);
-      display: flex; flex-direction: column; gap: 2px; padding: 0;
-    }
+    /* CALENDARIO */
+    .cal-day-block { display: flex; flex-direction: column; border-bottom: 2px solid var(--bg); }
     .cal-day-head {
-      background: var(--yellow); color: #000000;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px;
+      background: var(--cobalt); color: #FFFFFF;
+      padding: 9px 14px; display: flex; align-items: center; justify-content: space-between;
     }
-    .cal-day-title { font-weight: 900; font-size: 17.5px; letter-spacing: -0.2px; color: #000000; }
+    .cal-day-title { font-family: var(--f-corbusier); font-size: 15.5px; text-transform: uppercase; }
     .cal-badge-today {
-      font-weight: 900; font-size: 11px;
-      background: var(--green); border: 2px solid #000000; box-shadow: 2px 2px 0 #000000;
-      color: #000000; padding: 2px 10px;
+      font-family: var(--f-corbusier); font-size: 11px; text-transform: uppercase;
+      background: var(--green); color: #050505; padding: 2px 9px;
+      box-shadow: 2px 2px 0 #050505;
     }
     .cal-row {
-      background: var(--pink); color: #000000;
-      font-weight: 700; font-size: 14px; line-height: 1.3;
-      padding: 10px 14px;
+      background: var(--surface); border-bottom: 1px solid var(--wire);
+      padding: 11px 14px; font-family: var(--f-outfit); font-size: 14px; color: #FFFFFF;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .cal-tag {
-      font-weight: 900; font-size: 10.5px; min-width: 54px; text-align: center; text-transform: uppercase;
-      color: var(--yellow); background: #000000;
-      padding: 3px 8px; flex-shrink: 0;
+      font-family: var(--f-corbusier); font-size: 10.5px; text-transform: uppercase;
+      min-width: 54px; text-align: center; padding: 3px 8px; flex-shrink: 0;
+      background: var(--pink); color: #050505;
     }
 
-    /* DOCK INFERIOR EN BLOQUES */
+    /* NAVBAR INFERIOR DE 5 BLOQUES SÓLIDOS (REGLA 1) */
     .bottom-nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
       width: 100%; max-width: 465px;
-      background: var(--grid-line);
-      border-top: 2px solid var(--hairline);
-      display: none; grid-template-columns: repeat(5, 1fr); gap: 2px; z-index: 90;
+      display: none; grid-template-columns: repeat(5, 1fr); gap: 0; z-index: 90;
     }
     .nav-btn {
-      font-weight: 700; background: var(--block); border: none;
-      padding: 10px 2px 12px 2px; color: var(--muted); cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.4px; line-height: 1;
+      border: none; padding: 5px; height: 60px; cursor: pointer;
+      display: flex; align-items: stretch; justify-content: stretch;
       -webkit-tap-highlight-color: transparent;
     }
-    .nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
-    .nav-btn.active {
-      background: var(--yellow); color: #000000;
-      padding: 6px;
-    }
+    .nav-btn:nth-child(1) { background: var(--cyan); color: #050505; }
+    .nav-btn:nth-child(2) { background: var(--cobalt); color: #FFFFFF; }
+    .nav-btn:nth-child(3) { background: var(--purple); color: #FFFFFF; }
+    .nav-btn:nth-child(4) { background: var(--orange); color: #050505; }
+    .nav-btn:nth-child(5) { background: var(--red); color: #FFFFFF; }
+
     .nav-inner {
       width: 100%; height: 100%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-family: var(--f-corbusier); font-weight: 700; font-size: 10.5px;
+      text-transform: uppercase; letter-spacing: 0.4px; line-height: 1;
+      border: 2px solid transparent;
     }
-    .nav-btn.active .nav-inner {
-      background: var(--green); color: #000000;
-      border: 2px solid #000000;
-      box-shadow: 2px 2px 0 #000000;
-      padding: 5px 2px;
-      font-weight: 900;
-    }
+    .nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Marco interior activo (.nav-active-frame) */
+    .nav-btn.active .nav-inner { border-color: #FFFFFF; }
+    .nav-btn:nth-child(1).active .nav-inner,
+    .nav-btn:nth-child(4).active .nav-inner { border-color: #050505; }
   </style>
 </head>
 <body>
 
-  <div class="app-header">
+  <header class="app-header">
     <div class="header-left">
-      <button class="btn-lock" id="btn-lock" onclick="handleLogout()" title="Cerrar sesión">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <button type="button" class="btn-lock" id="btn-lock" onclick="handleLogout()" title="Cerrar sesión" aria-label="Cerrar sesión">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </button>
     </div>
     <div class="masthead">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="290 230 1160 530" style="height:40px;width:auto;display:block;" aria-label="HOGAR FVS">
-        <g fill="#FFFFFF" stroke-width="0">
-          <path d="M971.5 256.5c5.7 2.8 14 11.7 17.7 19.2 7.4 15.1 2.3 32.8-17.8 60.8-15.7 21.9-29.5 37.6-44.5 50.5-19 16.5-26.5 17.9-34.5 6.7-4.8-6.7-5.6-9.9-4.3-17 .5-3.3.8-6.1.6-6.3-.2-.3-3.9 1.1-8.2 3.1-17.8 8.1-29.4 11.1-46.3 12.2l-10.4.6-3.3 5.1c-17 26.7-30.2 55.2-36.7 79.6-2.4 9-3.2 14.3-3.6 24.2-.5 13.7-.7 13.2 4.8 12.9 12.5-.9 44.3-17.4 72-37.5 13.8-10 34-26 37.5-29.6l2.7-2.8-3.3.7c-1.9.5-9.3 2.5-16.6 4.6-11.2 3.2-13.2 4.1-13.5 5.9-.7 4.7-10 5.6-16.7 1.5-3.4-2-12.1-16.1-12.1-19.6 0-2.6.2-2.7 15.5-4.3 6.1-.6 20.7-2.8 32.5-5 11.8-2.1 24.1-4.1 27.3-4.5 4.3-.6 6.7-1.5 10-4.1 4.6-3.7 7.2-4.2 9.8-1.8 1.4 1.3 2.4 1.4 5.6.5 2.1-.6 7.6-1.4 12.3-1.7 7.8-.6 8.8-.4 12 1.8 4.3 3 7.6 7.7 8.5 12.4.9 4.9-.5 6.1-4.7 4.3-3.4-1.4-16.1-1.8-20.9-.6-2.2.6-2.5 1.1-2.1 3.7s-.6 4-7.3 11.2c-11 11.9-34.8 43.3-50.5 66.8-23.1 34.6-40.4 65.9-48.9 88.8-4 10.6-4.2 11.6-3.6 18.5.7 7.8-.5 17.8-3.3 26-2 6.1-4.5 7.1-9.2 3.7-4.1-2.9-9-11.6-9-16.1 0-1.9 1.1-7.3 2.5-12 1.3-4.6 2.5-10.5 2.5-13.1 0-10.2-7.9-23.7-19.6-33.1-6.6-5.3-24.4-14.5-34.4-17.7-16.1-5.1-26.2-6.5-49.5-6.5-22.8 0-28.2.6-47.2 5.1-13.5 3.2-21.9 5.9-29.9 9.5l-6.7 2.9 4.7 3.6c4.5 3.4 7.6 7.8 7.6 10.8 0 3.1-2.2 2.6-6.5-1.3-5.9-5.4-9.3-6-21.1-3.6-3.8.8-5.4-1.8-2.8-4.6 1.6-1.8 1.5-2.1-1.1-5.9-3.5-5.1-4.5-12.8-2.1-16.4 8.2-12.6 48-22.6 89.6-22.6 18 0 24 .6 24 2.4 0 .8 5.2 2.3 13.3 3.9 23.1 4.5 40.1 11.2 57.1 22.5 8.2 5.4 23.9 20.7 28.1 27.5 1.7 2.6 3.3 4.7 3.6 4.7.4 0 3-5.7 5.9-12.8 5.4-13.1 22.9-48.9 31.6-64.7 9.5-17.1 18.1-32 21.9-38 1.1-1.7-1.9.6-7 5.4-27.7 25.6-52.4 43.7-68.2 49.7-9 3.5-18 3.6-24.2.5-5.8-3-17.2-14.7-19.9-20.5-7.2-15.2-3.2-41.7 11.7-79 4.3-10.6 17.3-35.3 23.4-44.5 3.3-4.9 4.7-7.8 4.1-8.6-.5-.7-3.1-3.9-5.7-7.1-6.2-7.6-10.3-15.7-12.3-24.1-2.1-9-1.4-27 1.5-36.6 4.7-16 15.5-32.5 23.1-35.7 2.8-1.2 3.3-1.1 5.5 1 1.4 1.3 4.1 4.7 6.2 7.7 2 2.9 3.7 5.3 3.8 5.3.2 0 2.3-1.1 4.8-2.5s5.2-2.3 6.1-1.9c3 1.2 1.6 4.6-4.5 11.2-5.5 5.9-11.6 16.1-13.2 22.2-.6 2.5-4.3 2.7-5.1.2-.4-1 0-4 .9-6.7.8-2.7 1.3-5.1 1.1-5.3-1-.9-6.1 7.5-8.7 14.1-6.5 16.9-5.9 38 1.4 47.1l2.3 2.8 1.6-2.3c.8-1.4 7.1-9.2 14-17.4 33.4-40.4 87.9-80.8 122.8-91.1 6.5-1.9 20.5-1.3 25.5 1.1m-263 40.9c30.6 5.4 50.6 22.1 57.7 48.3 2.7 10.3 3 31.8.5 44.3-11.4 56.7-45.3 96-93.8 108.9-16.7 4.4-36.6 5.4-53.6 2.6-18.9-3.1-30.7-8.7-41.8-19.9-13.9-13.9-18.8-27-18.9-50.1-.1-28.6 8.5-56.1 25.5-81.6 18.5-27.6 48.3-46.8 81.3-52.3 10.9-1.9 33.2-1.9 43.1-.2m404.5.6c12.9 2.6 24.3 8.3 30.6 15.3 5.8 6.5 10.2 15.5 11.2 23.3 1.5 11.9 0 18.5-19 84.9-13 45.6-14.3 52-11.1 56.3 1.1 1.5 2.8 4.2 3.7 6.1 3.6 6.9-1 14.3-9.7 15.6-2.3.3-22.1.5-43.9.3-38.5-.3-39.7-.4-42.5-2.4-6.8-5.1-4.9-12 5.5-19.2 3.4-2.4 6.9-5.6 7.6-7.1 1.2-2.3 9.6-29.9 9.6-31.5 0-.3-9.6-.6-21.4-.6-16.1 0-21.7.3-22.3 1.2-2.2 3.7-9.6 21-10.8 25.7-1.8 6.5-1.2 9.4 2.6 14.3 4.2 5.4 5.2 8.4 3.9 12.4-2.2 6.7-3.2 6.9-35.2 7.2-27 .3-29 .2-33.3-1.7-5.7-2.5-8-6.9-6.4-12.4 1.1-4.2 5-7.5 13-11.1 2.9-1.3 7.2-3.7 9.4-5.3 8.6-6.3 10.3-9.4 41.4-74.8 25.9-54.3 30.8-63.5 39-73.9 7.6-9.5 18.1-16.8 29.6-20.6 12.8-4.3 33.4-5.1 48.5-2m-671.2 3.6c4.1 1.6 6.2 4.7 6.2 9.1 0 2.7-.8 3.5-14.3 15.5l-4.8 4.3-7.4 26.4c-4.1 14.5-7.5 26.5-7.5 26.7s11.2.4 25 .4h25l.6-2.8c.4-1.5 3.3-12.2 6.6-23.7 3.2-11.6 6.2-23.3 6.5-26.1.6-5.3-.1-7.2-5.2-14.3-3.1-4.2-3.2-8-.3-11.6 4.2-5.4 5.3-5.5 49.5-5.5 25 0 42.2.4 44.5 1 4.5 1.3 6.8 4.3 6.8 8.8 0 4.9-1.2 6.4-8.9 11.6-10 6.8-10.3 7.4-18.5 37.8-5 18.5-8.9 33-19.2 70.3-2 7.1-5.1 18.2-7 24.6-4.3 14.6-4.4 19.2-.6 23.9 4 4.8 5.2 7.4 5.2 10.9 0 4-4.2 8.8-8.8 10.1-5.1 1.4-82.1 1.4-85.9-.1-4.7-1.8-7.3-4.9-7.3-8.7 0-2.9.8-4.2 4.6-7.6 2.5-2.3 6.7-6.1 9.3-8.6l4.6-4.5 6.9-25c3.8-13.8 7.1-25.8 7.4-26.8.4-1.6-1.1-1.7-24.4-1.5l-24.8.3-1.8 6c-4.7 15.7-12.8 46.5-12.8 48.7 0 1.4 1.8 5.2 4 8.4 6.8 10 4.9 16.7-5.5 19.3-5.7 1.4-79.5 1.5-84.7.1-6.8-1.9-10-9.5-6.2-14.9.9-1.2 4-3.8 7-5.7 9.8-6.2 8.8-4.2 20.4-45.9 7.7-27.5 16.8-60.2 22.6-80.8 6.5-23.1 6.5-22.8 1-31.2-2.6-3.9-4.6-8.1-4.6-9.6 0-3.6 4.3-8.6 8.3-9.8 1.8-.5 21.5-1 43.9-1 34.7-.1 41.3.1 44.6 1.5m881.2-.2c15.1 2.5 25.9 7.3 35.3 15.7 11.1 9.9 15.3 20.1 14.5 35.8-.6 11-2.9 17.3-9.7 26.4-6.9 9.4-14.3 14.5-26.9 18.6l-8.7 2.9 3.8 1.6c14.8 6.1 20.5 20.4 15.9 39.6-4.7 19.5-4.1 22 5.3 22 9.7 0 12.8 5.3 8.6 14.5-2.6 5.7-6.3 9.8-12.9 14.1-22.1 14.7-56.2 13.1-71.2-3.3-9.1-10-10-20-4-43.8 5.9-23.8 3.3-28.5-15.9-28.5h-9l-2 6.7c-4.9 16.6-11.1 41.1-11.1 44.1 0 4.5 1.4 6.8 7.8 12.9 5.3 5 5.5 5.3 4.9 9.5q-1.05 7.95-9.9 9.3c-2.4.3-23.7.5-47.3.3-39.5-.3-43.3-.4-45.8-2.1-6.6-4.3-5.6-12.8 2.1-18 9.4-6.4 11.6-9.4 14.1-19.2 1.3-5 5.8-21.4 10.1-36.5 23.7-84 25-88.7 25-93.7 0-4.8-1-7.2-4.6-11.6-4.9-5.9-2.6-14 5-17.3 4.6-2 114.4-2 126.6 0m44.6 228c6.8 1.7 21.4 6.4 22.9 7.5.6.4 3.1 1.9 5.6 3.4l4.7 2.7 6.8-5.5c8.8-7 16-9.9 23.1-9.2 9.5 1 14.4 5.1 14.5 12.3 0 4.1-13.5 51.7-15.5 54.4-3.8 5.1-10.8 7.1-18 5.1-5.2-1.5-8.7-4.5-16.4-14.1-7.4-9.2-17.7-19-23.9-22.6-6.1-3.6-16.4-4.5-21.9-1.9-4.7 2.3-7.5 6.8-7.5 12.1 0 8.2 7.3 15 33.8 31 23.4 14.1 32.9 22.8 39.5 35.9 11.9 23.7-.7 60-25.8 74.6-13.4 7.8-29.2 11.9-46.2 11.9-23 0-40.9-4.8-53.4-14.2-2.4-1.9-5-3.7-5.7-4.2-.8-.5-3.4 1.2-7.3 4.7-9.9 8.8-15.8 11.9-23.8 12.5-11.6.8-17.1-3.5-17.1-13.2 0-4.7 12.5-45.8 16-52.6 5.1-9.9 16.2-12.6 26.5-6.5 2.6 1.5 7.2 6.4 12.7 13.7 16.5 21.6 22.6 26 37.3 26.6 9.1.3 13-1.3 16.5-7 5.5-9.1-.1-17.4-19.7-29.4-17.1-10.4-30.1-19.5-35.6-25-14.9-14.9-20.1-31.1-16.3-50.5 5.8-29 27.7-48.7 60.1-54 6.9-1.1 26.7-.2 34.1 1.5m-114.5.2c7.6 2.2 15.1 10 17.5 18 3.9 13.5-.4 28.5-11.1 38.2-10.1 9.3-25 9.8-35.8 1.1-2-1.7-4.1-2.8-4.6-2.4-.5.3-2.6 3.6-4.7 7.3-2 3.7-13.6 23.8-25.7 44.7-44.9 77.5-49 83.7-57.2 87.8-7.2 3.6-16.6 2.9-22.7-1.6-6.3-4.6-8.6-11-12.8-35-2.3-13.6-5.1-29.3-8.6-49.7-1.4-8-4.7-27.3-7.4-43-2.8-15.7-5.5-30.5-6.2-32.9-.7-2.8-2.9-6.3-6.3-10-7.9-8.5-8.9-11.4-6-17 3-5.9 4.4-6.1 47.7-6.1 23.8 0 40.8.4 43 1 4.4 1.3 7.8 5.2 7.8 9 0 1.5-1.1 4.2-2.5 6.1-8.3 11.4-8.7 12.1-8 17.4 1.1 9.2 10.3 65.6 10.7 66.1.2.1 3.5-5.4 7.3-12.4 23.3-42.2 33.9-60.8 38.5-67.7 9.7-14.5 19.6-20.3 34.6-20.4 3.9-.1 9.5.6 12.5 1.5m-208.6 1.3c5 2.2 9.1 6.9 10.6 12.2 1.4 4.5.7 8.2-5.9 32.7-2.7 9.7-4.7 15.1-6.2 16.7-3.6 3.8-9.9 5.8-17.2 5.3-11.2-.7-15.3-5.7-19.9-24.2-3.2-12.9-2.6-12.6-22.8-12.6h-16.8l-.7 2.7c-.3 1.6-1.9 7.7-3.6 13.8-5.2 18.9-10 37-10 37.7 0 .5 2.3.8 5 .8 6 0 9.3-1.9 19.9-11.5 10.4-9.4 16.5-11.5 24.4-8.1 9.5 4 9.5 9.6.4 41-3.7 12.6-7.6 24.8-8.6 27.2-2.4 5.4-7 8.4-12.9 8.4-8.6 0-13.5-3.8-19.9-15.5-4.2-7.7-6.7-9.5-13-9.5h-4.2l-2.5 8.2c-1.3 4.6-4.3 15.1-6.5 23.4-4.9 17.9-4.8 18.6 3.9 26.3 5.6 4.8 6 5.5 6 9.5 0 5.3-2.6 8-9 9.5-2.7.6-21.1 1.1-46.3 1.1-46.1 0-47.2-.1-50.2-6-3-5.8 0-10.6 11.5-18.3 4.6-3.1 5-3.8 9.5-20.2 16.4-59.1 26.2-94.2 29.7-106 5.2-17.9 5.3-20.6.8-27-5.7-8.3-3.9-16 4.4-18.4 1.7-.5 35.3-1 74.6-1 67.3-.1 71.7.1 75.5 1.8"/>
-        </g>
-        <g fill="#000000" stroke-width="0">
-          <path d="M959.5 274.7c-17.2 3.8-44.1 18.9-68.5 38.3-12.9 10.3-40.1 37.4-49.4 49.3-3.7 4.9-6.6 9-6.4 9.2 1.1 1.1 19.2-3 27.8-6.2 21.1-7.9 37.3-18.1 46.2-29.2 8.6-10.7 11.9-14.1 13.8-14.1 2 0 11 9.1 11 11.1 0 .9-2.7 4.7-6 8.4s-7.6 9.2-9.5 12.1c-4.3 6.4-12 22.2-11.2 23 .6.7 3.7-1.2 13.7-8.5 14.4-10.4 29.6-26.2 39.4-41.1 13.1-19.8 16.8-28.7 17-40.8.1-7.7-.1-8.5-2.3-10.3-2.3-1.8-10-2.5-15.6-1.2m-282.5 54c-13.7 4.8-25.6 30.3-39 82.7-7.9 31.2-9.4 43.1-6.9 53.2 3.4 13.3 20.1 12.6 30.3-1.3 9.4-12.7 19.2-39.4 28.6-77.5 10-40.5 7.7-58-7.7-57.7-2.1 0-4.5.3-5.3.6m386.5 11.7c-5.4 2.4-9.2 7.8-16.4 22.8-3.9 8.2-10.2 21.3-14 29.3l-7 14.5h38.8l2.5-8.3c15.8-51.2 16.3-54.6 8.9-58.5-2.9-1.6-9.1-1.5-12.8.2m206.2-5.7c-.4.7-5.8 20.1-10.8 38.8-1.1 3.8-2.2 7.8-2.5 8.7-.5 1.6.4 1.8 8.9 1.8 11.4 0 17.5-1.8 21.7-6.6 9.2-10.6 13.1-31.4 6.9-38-1.3-1.5-3.8-3.3-5.6-4-3.4-1.5-17.9-1.9-18.6-.7"/>
-        </g>
-      </svg>
+      <span class="masthead-sub font-outfit">HOGAR</span>
+      <span class="brand-title font-corbusier">FVS</span>
     </div>
-    <span class="live-pill" id="live-pill"><span class="live-dot"></span><span id="live-txt">SYNC</span></span>
-  </div>
+    <span class="live-pill" id="live-pill"><span class="live-dot"></span><span id="live-txt">OFFLINE</span></span>
+  </header>
 
   <!-- PANTALLA DE PIN -->
   <div class="auth-wrap" id="auth-screen">
@@ -627,151 +564,150 @@
     <div class="auth-sub">Ingresa el PIN familiar. Tu sesión quedará guardada en este dispositivo.</div>
     <div id="pin-error" class="warn-box" style="display:none;"></div>
     <input type="password" id="pin-input" class="pin-input" placeholder="Ingresa el PIN..." onkeydown="if(event.key==='Enter') submitPin()" />
-    <button class="btn-primary" id="pin-btn" onclick="submitPin()">Entrar</button>
+    <button type="button" class="btn-primary" id="pin-btn" onclick="submitPin()">Entrar</button>
   </div>
 
   <div id="api-warning" class="warn-box" style="display:none;width:calc(100% - 28px);max-width:437px;"></div>
 
-  <div class="swipe-container" id="swipe-container">
+  <main class="swipe-container" id="swipe-container">
     <!-- TAB 0: CALENDARIO -->
-    <div class="tab-pane">
+    <section class="tab-pane" aria-label="Calendario">
       <div class="section-wrap">
-        <div class="sec-header">
-          <div class="sec-title-wrap">
-            <span class="sec-title">Calendario</span>
-            <span class="badge-count" id="cal-count">0</span>
-          </div>
-          <div class="header-right"><span>Agenda</span></div>
+        <div class="sec-header head-cal">
+          <div class="sec-title-wrap"><span class="sec-title">CALENDARIO</span></div>
+          <span class="badge-count" id="cal-count">0</span>
+        </div>
+        <div class="strip-yellow">
+          <span class="strip-label">AGENDA PROGRAMADA</span>
         </div>
         <div class="sec-body" id="cal-body"></div>
       </div>
-    </div>
+    </section>
 
     <!-- TAB 1: MENÚ POR SEMANAS -->
-    <div class="tab-pane">
+    <section class="tab-pane" aria-label="Menú">
       <div class="section-wrap">
         <div class="sec-header">
-          <div class="sec-title-wrap">
-            <span class="sec-title">Menú</span>
-            <span class="badge-count" id="menu-count">0</span>
-          </div>
-          <div class="header-right" style="padding:0;">
-            <span class="week-label" id="menu-week-label" style="min-height:auto;padding:0 12px;background:transparent;">Día Base</span>
-          </div>
+          <div class="sec-title-wrap"><span class="sec-title">MENÚ</span></div>
+          <span class="badge-count" id="menu-count">0</span>
         </div>
         <div class="sec-body">
-          <div class="week-nav">
-            <span class="week-label">Navegar semana</span>
+          <div class="strip-yellow">
+            <span class="strip-label" id="menu-week-label">DÍA BASE</span>
             <div class="week-arrows">
-              <button class="week-btn" onclick="shiftWeek(-1)">‹</button>
-              <button class="week-btn" id="btn-week-today" onclick="goTodayWeek()" style="display:none;font-size:12px;">Hoy</button>
-              <button class="week-btn" onclick="shiftWeek(1)">›</button>
+              <span class="week-meta-txt" id="menu-week-meta">S1</span>
+              <button type="button" class="week-btn" id="btn-week-today" onclick="goTodayWeek()" style="display:none;font-size:11px;">HOY</button>
+              <button type="button" class="week-btn" onclick="shiftWeek(-1)" aria-label="Semana anterior">&lt;</button>
+              <button type="button" class="week-btn" onclick="shiftWeek(1)" aria-label="Semana siguiente">&gt;</button>
             </div>
           </div>
           <div class="days-strip" id="menu-days-strip"></div>
-          <div class="added-title" id="menu-added-title">Ya Añadido</div>
-          <div id="menu-added-list" style="display:flex;flex-direction:column;gap:2px;background:#000;"></div>
-          <input type="text" class="search-input" id="menu-search" placeholder="Buscar plato o ingrediente (sin tildes)..." oninput="renderMenuCatalog()" />
-          <div class="chips-row" id="menu-prot-chips"></div>
-          <div class="chips-row" id="menu-tipo-chips"></div>
-          <div class="divider-line"></div>
-          <div class="label-caps">Platos Elegibles</div>
+          <div class="strip-split">
+            <span class="strip-cobalt" id="menu-added-title">YA AÑADIDO EN LUN</span>
+            <span class="strip-count-yellow" id="menu-added-count">0</span>
+          </div>
+          <div id="menu-added-list" style="display:flex;flex-direction:column;"></div>
+          <div class="search-wrap">
+            <input type="text" class="search-input" id="menu-search" placeholder="Buscar plato o ingrediente (sin tildes)..." oninput="renderMenuCatalog()" aria-label="Buscar plato" />
+          </div>
+          <div class="chips-row chips-cyan" id="menu-prot-chips"></div>
+          <div class="chips-row chips-purple" id="menu-tipo-chips"></div>
+          <div class="strip-split">
+            <span class="strip-pink">PLATOS ELEGIBLES</span>
+            <span class="strip-green-count" id="menu-eligible-count">0 PLATOS</span>
+          </div>
           <div class="catalog-scroll" id="menu-catalog-list"></div>
           <div id="menu-form-container"></div>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- TAB 2: COMPRAS -->
-    <div class="tab-pane">
+    <section class="tab-pane" aria-label="Compras">
       <div class="section-wrap">
-        <div class="sec-header">
-          <div class="sec-title-wrap">
-            <span class="sec-title">Compras</span>
-            <span class="badge-count" id="compras-count">0</span>
-          </div>
-          <div class="header-right">
-            <span id="compras-total">S/ 0.00</span>
-            <button class="btn-hist" id="compras-hist-btn" onclick="toggleComprasHistory()">Historial (0)</button>
-          </div>
+        <div class="sec-header head-cmp">
+          <div class="sec-title-wrap"><span class="sec-title">COMPRAS</span></div>
+          <span class="badge-count" id="compras-count">0</span>
+        </div>
+        <div class="strip-split">
+          <span class="strip-cobalt" style="background:var(--yellow);color:#050505;">TOTAL: <span id="compras-total" style="margin-left:8px;">S/ 0.00</span></span>
+          <button type="button" class="btn-hist" id="compras-hist-btn" onclick="toggleComprasHistory()">Historial (0)</button>
         </div>
         <div class="sec-body">
-          <div class="chips-row" id="compras-filter-chips"></div>
-          <div id="compras-list" style="display:flex;flex-direction:column;gap:2px;background:#000;"></div>
+          <div class="chips-row chips-cyan" id="compras-filter-chips"></div>
+          <div id="compras-list" style="display:flex;flex-direction:column;"></div>
           <div id="compras-form-container"></div>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- TAB 3: PENDIENTES -->
-    <div class="tab-pane">
+    <section class="tab-pane" aria-label="Pendientes">
       <div class="section-wrap">
-        <div class="sec-header">
-          <div class="sec-title-wrap">
-            <span class="sec-title">Pendientes</span>
-            <span class="badge-count" id="pend-count">0</span>
-          </div>
-          <div class="header-right">
-            <button class="btn-hist" id="pend-hist-btn" onclick="togglePendHistory()">Historial (0)</button>
-          </div>
+        <div class="sec-header head-pnd">
+          <div class="sec-title-wrap"><span class="sec-title">PENDIENTES</span></div>
+          <span class="badge-count" id="pend-count" style="background:var(--cobalt);color:#FFFFFF;">0</span>
+        </div>
+        <div class="strip-split">
+          <span class="strip-cobalt">TAREAS DEL HOGAR</span>
+          <button type="button" class="btn-hist" id="pend-hist-btn" onclick="togglePendHistory()">Historial (0)</button>
         </div>
         <div class="sec-body">
-          <div class="chips-row" id="pend-filter-chips"></div>
-          <div id="pend-list" style="display:flex;flex-direction:column;gap:2px;background:#000;"></div>
+          <div class="chips-row chips-purple" id="pend-filter-chips"></div>
+          <div id="pend-list" style="display:flex;flex-direction:column;"></div>
           <div id="pend-form-container"></div>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- TAB 4: GASTOS -->
-    <div class="tab-pane">
+    <section class="tab-pane" aria-label="Gastos">
       <div class="section-wrap">
-        <div class="sec-header">
-          <div class="sec-title-wrap">
-            <span class="sec-title">Gastos</span>
-          </div>
-          <div class="header-right">
-            <span id="gastos-total">S/ 0.00</span>
-            <button class="btn-hist" id="gastos-hist-btn" onclick="toggleGastosHistory()">Historial (0)</button>
-          </div>
+        <div class="sec-header head-gas">
+          <div class="sec-title-wrap"><span class="sec-title">GASTOS</span></div>
+          <span class="badge-count" id="gastos-total" style="background:var(--yellow);color:#050505;font-size:16px;">S/ 0.00</span>
+        </div>
+        <div class="strip-split">
+          <span class="strip-cobalt" style="background:#141418;">SERVICIOS Y PAGOS FIJOS</span>
+          <button type="button" class="btn-hist" id="gastos-hist-btn" onclick="toggleGastosHistory()">Historial (0)</button>
         </div>
         <div class="sec-body">
-          <div id="gastos-list" style="display:flex;flex-direction:column;gap:2px;background:#000;"></div>
+          <div id="gastos-list" style="display:flex;flex-direction:column;"></div>
           <div id="gastos-form-container"></div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <!-- DOCK INFERIOR -->
-  <nav class="bottom-nav" id="bottom-nav">
-    <button class="nav-btn active" onclick="goToTab(0)">
-      <div class="nav-inner">
+  <!-- DOCK INFERIOR DE 5 BLOQUES SÓLIDOS -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Navegación principal">
+    <button type="button" class="nav-btn active" onclick="goToTab(0)">
+      <div class="nav-inner nav-active-frame">
         <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span>Cal.</span>
       </div>
     </button>
-    <button class="nav-btn" onclick="goToTab(1)">
-      <div class="nav-inner">
+    <button type="button" class="nav-btn" onclick="goToTab(1)">
+      <div class="nav-inner nav-active-frame">
         <svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
         <span>Menú</span>
       </div>
     </button>
-    <button class="nav-btn" onclick="goToTab(2)">
-      <div class="nav-inner">
+    <button type="button" class="nav-btn" onclick="goToTab(2)">
+      <div class="nav-inner nav-active-frame">
         <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         <span>Compras</span>
       </div>
     </button>
-    <button class="nav-btn" onclick="goToTab(3)">
-      <div class="nav-inner">
+    <button type="button" class="nav-btn" onclick="goToTab(3)">
+      <div class="nav-inner nav-active-frame">
         <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         <span>Pend.</span>
       </div>
     </button>
-    <button class="nav-btn" onclick="goToTab(4)">
-      <div class="nav-inner">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9a2 2 0 0 0-1.8-1h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="18"/></svg>
+    <button type="button" class="nav-btn" onclick="goToTab(4)">
+      <div class="nav-inner nav-active-frame">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         <span>Gastos</span>
       </div>
     </button>
@@ -815,7 +751,7 @@
     } else {
       Promise.race([
         document.fonts ? document.fonts.ready : Promise.resolve(),
-        new Promise(r => setTimeout(r, 120))
+        new Promise(r => setTimeout(r, 150))
       ]).then(() => document.body.classList.add('fonts-ready'));
     }
 
@@ -972,10 +908,10 @@
       if (on) {
         pill.classList.remove('on');
         pill.classList.add('syncing');
-        txt.textContent = 'SYNCING...';
+        txt.textContent = 'SYNC...';
       } else {
         pill.classList.remove('syncing');
-        if (rtOnline) { pill.classList.add('on'); txt.textContent = 'SYNC'; }
+        if (rtOnline) { pill.classList.add('on'); txt.textContent = 'EN VIVO'; }
         else { txt.textContent = 'OFFLINE'; }
       }
     }
@@ -985,7 +921,7 @@
       const pill = document.getElementById('live-pill');
       const txt = document.getElementById('live-txt');
       if (!pill.classList.contains('syncing')) {
-        if (rtOnline) { pill.classList.add('on'); txt.textContent = 'SYNC'; }
+        if (rtOnline) { pill.classList.add('on'); txt.textContent = 'EN VIVO'; }
         else { pill.classList.remove('on'); txt.textContent = 'OFFLINE'; }
       }
     }
@@ -1027,10 +963,11 @@
       const html = dates.map(dateStr => {
         const dObj = parseDDMMYYYY(dateStr);
         const title = dObj ? `${DAYS_SHORT[dObj.getDay()]} ${dObj.getDate()} ${MONTHS_SHORT[dObj.getMonth()]}` : dateStr;
-        const badge = dateStr === hoy ? `<span class="cal-badge-today">Hoy</span>` : (dateStr === manana ? `<span class="cal-badge-today" style="background:#000000;color:var(--yellow);box-shadow:none;">Mañana</span>` : '');
+        const badge = dateStr === hoy ? `<span class="cal-badge-today">Hoy</span>` : (dateStr === manana ? `<span class="cal-badge-today" style="background:var(--yellow);box-shadow:none;">Mañana</span>` : '');
+        const tagColor = (t) => t === 'Menú' ? 'background:var(--pink);color:#050505;' : (t === 'Pend.' ? 'background:var(--orange);color:#050505;' : 'background:var(--red);color:#FFFFFF;');
         return `<div class="cal-day-block">
           <div class="cal-day-head"><span class="cal-day-title">${title}</span>${badge}</div>
-          ${byDate[dateStr].map(ev => `<div class="cal-row"><span>• ${esc(ev.text)}</span><span class="cal-tag">${ev.tag}</span></div>`).join('')}
+          ${byDate[dateStr].map(ev => `<div class="cal-row"><span>${esc(ev.text)}</span><span class="cal-tag" style="${tagColor(ev.tag)}">${ev.tag}</span></div>`).join('')}
         </div>`;
       }).join('');
 
@@ -1051,29 +988,33 @@
     function renderMenu(skipOpenForms = false) {
       document.getElementById('menu-count').textContent = state.catalogo.length;
       const wk = getWeekDays(ui.weekOffset);
-      document.getElementById('menu-week-label').textContent = `${wk[0].num} ${wk[0].monthShort} – ${wk[6].num} ${wk[6].monthShort}`;
+      const selObj = wk.find(d => d.dateStr === ui.selectedDate) || { label: ui.selectedDate };
+      const semTag = ui.weekOffset === 0 ? 'S1' : (ui.weekOffset > 0 ? `S+${ui.weekOffset}` : `S${ui.weekOffset}`);
+
+      document.getElementById('menu-week-label').textContent = `DÍA BASE`;
+      document.getElementById('menu-week-meta').textContent = `${wk[0].num} ${wk[0].monthShort} – ${wk[6].num} ${wk[6].monthShort} · ${semTag}`;
       document.getElementById('btn-week-today').style.display = ui.weekOffset === 0 ? 'none' : 'inline-flex';
 
       document.getElementById('menu-days-strip').innerHTML = wk.map(d => {
         const has = state.calendario.some(c => resolveMealDate(c.dia) === d.dateStr);
         const active = ui.selectedDate === d.dateStr;
-        return `<button class="day-btn ${has ? 'has-items' : ''} ${active ? 'active' : ''}" onclick="selectBaseDate('${d.dateStr}')">
-          <span>${d.letter}</span><span class="d-num">${d.num}</span>${has ? '<span class="dot-amber"></span>' : ''}
+        return `<button type="button" class="day-btn ${has ? 'has-items' : ''} ${active ? 'active' : ''}" onclick="selectBaseDate('${d.dateStr}')">
+          <span>${d.letter}</span><span class="d-num">${d.num}</span>
         </button>`;
       }).join('');
 
-      const selObj = wk.find(d => d.dateStr === ui.selectedDate) || { label: ui.selectedDate };
-      document.getElementById('menu-added-title').textContent = `Ya Añadido en ${selObj.label}`;
-
       const dayMeals = state.calendario.filter(c => resolveMealDate(c.dia) === ui.selectedDate);
+      document.getElementById('menu-added-title').textContent = `YA AÑADIDO EN ${selObj.label}`;
+      document.getElementById('menu-added-count').textContent = dayMeals.length;
+
       document.getElementById('menu-added-list').innerHTML = dayMeals.length === 0
         ? `<div class="empty-dashed">Nada añadido para ${selObj.label} todavía.</div>`
-        : dayMeals.map(c => `<div class="added-card"><div class="added-text"><span class="dot-amber" style="width:6px;height:6px;flex-shrink:0;"></span><span>${c.comida}: ${esc(c.platoNombre)}</span></div><button class="btn-del" onclick="removeCalMeal('${c.id}')">✕</button></div>`).join('');
+        : dayMeals.map(c => `<div class="added-card"><div class="added-text"><span class="dot-amber"></span><span>${c.comida}: ${esc(c.platoNombre)}</span></div><button type="button" class="btn-del" onclick="removeCalMeal('${c.id}')" aria-label="Quitar plato">✕</button></div>`).join('');
 
-      document.getElementById('menu-prot-chips').innerHTML = `<span class="label-muted">Prot.</span>` + PROTEINS.map(p =>
-        `<button class="chip ${ui.menuProts.includes(p) ? 'active-amber' : ''}" onclick="toggleProtFilter('${p}')">${p}</button>`).join('');
-      document.getElementById('menu-tipo-chips').innerHTML = `<span class="label-muted">Tipo</span>` + TIPOS.map(t =>
-        `<button class="chip ${ui.menuTipo === t ? 'active-blue' : ''}" onclick="setTipoFilter('${t}')">${t}</button>`).join('');
+      document.getElementById('menu-prot-chips').innerHTML = PROTEINS.map(p =>
+        `<button type="button" class="chip ${ui.menuProts.includes(p) ? 'active-amber' : ''}" onclick="toggleProtFilter('${p}')">${p}</button>`).join('');
+      document.getElementById('menu-tipo-chips').innerHTML = TIPOS.map(t =>
+        `<button type="button" class="chip ${ui.menuTipo === t ? 'active-blue' : ''}" onclick="setTipoFilter('${t}')">${t}</button>`).join('');
 
       renderMenuCatalog();
       if (!(skipOpenForms && ui.menuFormOpen)) renderMenuForm();
@@ -1100,20 +1041,23 @@
         return matchQ && matchProt && matchTipo;
       });
 
+      document.getElementById('menu-eligible-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'PLATO' : 'PLATOS'}`;
+
       document.getElementById('menu-catalog-list').innerHTML = filtered.map(p => {
         const isExp = String(ui.expandedDishId) === String(p.id);
         return `<div class="dish-item ${isExp ? 'expanded' : ''}">
           <div class="dish-top">
-            <div><div class="dish-name">${esc(p.nombre)}</div>
+            <div>
+              <div class="dish-name">${esc(p.nombre)}</div>
               <div class="tags-row">${p.proteinas.map(pr => `<span class="tag">${pr}</span>`).join('')}${(p.tipos || []).map(tp => `<span class="tag">${tp}</span>`).join('')}</div>
             </div>
-            ${isExp ? `<div class="actions-inline" style="background:var(--block-hi);"><button class="btn-close-txt" style="margin:0;" onclick="expandDish(null)">✕</button></div>` :
-              `<div class="actions-inline"><button class="btn-edit" onclick="openPlatoForm('${p.id}')">✎</button><button class="btn-add-sm" onclick="expandDish('${p.id}')">+ Añadir</button></div>`}
+            ${isExp ? `<button type="button" class="btn-close-txt" onclick="expandDish(null)">✕</button>` :
+              `<div class="actions-inline"><button type="button" class="btn-edit" onclick="openPlatoForm('${p.id}')">Editar</button><button type="button" class="btn-add-sm" onclick="expandDish('${p.id}')">+ Añadir</button></div>`}
           </div>
           ${isExp ? `<div class="meal-btns">
-            <button class="meal-btn" onclick="addMealToDay('${p.id}','Desayuno')">Desayuno</button>
-            <button class="meal-btn" onclick="addMealToDay('${p.id}','Almuerzo')">Almuerzo</button>
-            <button class="meal-btn" onclick="addMealToDay('${p.id}','Cena')">Cena</button>
+            <button type="button" class="meal-btn" onclick="addMealToDay('${p.id}','Desayuno')">Desayuno</button>
+            <button type="button" class="meal-btn" onclick="addMealToDay('${p.id}','Almuerzo')">Almuerzo</button>
+            <button type="button" class="meal-btn" onclick="addMealToDay('${p.id}','Cena')">Cena</button>
           </div>` : ''}
         </div>`;
       }).join('') || `<div class="empty-dashed">No hay platos con ese filtro.</div>`;
@@ -1156,18 +1100,18 @@
     }
     function renderMenuForm() {
       const box = document.getElementById('menu-form-container');
-      if (!ui.menuFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openPlatoForm()"><span>+ Crear plato o editar catálogo</span></div>`; return; }
+      if (!ui.menuFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openPlatoForm()"><span>+ Crear plato o editar catálogo</span><button type="button" class="plus-sq" aria-hidden="true">+</button></div>`; return; }
       const p = ui.editingPlato;
       box.innerHTML = `<div class="inline-form">
-        <div class="form-head"><span>${p.id ? 'Editar plato' : 'Nuevo plato'}</span><button class="btn-close-txt" onclick="closePlatoForm()">Cerrar ▲</button></div>
-        <input type="text" id="plato-nombre-inp" class="text-input sm" placeholder="Nombre del plato" value="${esc(p.nombre)}" oninput="ui.editingPlato.nombre=this.value" />
+        <div class="form-head"><span>${p.id ? 'Editar plato' : 'Nuevo plato'}</span><button type="button" class="btn-close-txt" onclick="closePlatoForm()">Cerrar ▲</button></div>
+        <input type="text" id="plato-nombre-inp" class="text-input" placeholder="Nombre del plato" value="${esc(p.nombre)}" oninput="ui.editingPlato.nombre=this.value" />
         <div class="label-sm">Proteínas (múltiple):</div>
-        <div class="chips-row">${PROTEINS.filter(x => x !== 'Todo').map(pr => `<button class="chip ${p.proteinas.includes(pr) ? 'active-amber' : ''}" onclick="togglePlatoFormProt('${pr}')">${pr}</button>`).join('')}</div>
+        <div class="form-chips">${PROTEINS.filter(x => x !== 'Todo').map(pr => `<button type="button" class="form-chip ${p.proteinas.includes(pr) ? 'active-amber' : ''}" onclick="togglePlatoFormProt('${pr}')">${pr}</button>`).join('')}</div>
         <div class="label-sm">Tipo:</div>
-        <div class="chips-row">${['Hacer','Comprar'].map(t => `<button class="chip ${(p.tipos || []).includes(t) ? 'active-blue' : ''}" onclick="togglePlatoFormTipo('${t}')">${t}</button>`).join('')}</div>
+        <div class="form-chips">${['Hacer','Comprar'].map(t => `<button type="button" class="form-chip ${(p.tipos || []).includes(t) ? 'active-blue' : ''}" onclick="togglePlatoFormTipo('${t}')">${t}</button>`).join('')}</div>
         <div style="display:flex;gap:10px;margin-top:4px;">
-          ${p.id ? `<button class="btn-cancel" style="padding:0 15px;color:var(--pink);border-color:var(--pink);" onclick="deleteCurrentPlato('${p.id}')">Eliminar</button>` : ''}
-          <button class="btn-primary" onclick="submitPlato()">Guardar plato</button>
+          ${p.id ? `<button type="button" class="btn-cancel" style="padding:0 15px;color:var(--pink);border-color:var(--pink);" onclick="deleteCurrentPlato('${p.id}')">Eliminar</button>` : ''}
+          <button type="button" class="btn-primary" onclick="submitPlato()">Guardar plato</button>
         </div>
       </div>`;
     }
@@ -1196,8 +1140,8 @@
       hBtn.textContent = ui.comprasShowHistory ? `← Activos (${pending.length})` : `Historial (${bought.length})`;
       hBtn.classList.toggle('active', ui.comprasShowHistory);
 
-      document.getElementById('compras-filter-chips').innerHTML = `<span class="label-muted">Compra</span>` + PEOPLE.map(p =>
-        `<button class="chip ${ui.comprasFilter === p ? 'active-purple' : ''}" onclick="setComprasFilter('${p}')">${p}</button>`).join('');
+      document.getElementById('compras-filter-chips').innerHTML = PEOPLE.map(p =>
+        `<button type="button" class="chip ${ui.comprasFilter === p ? 'active-purple' : ''}" onclick="setComprasFilter('${p}')">${p}</button>`).join('');
 
       const sourceList = ui.comprasShowHistory ? bought : pending;
       const filtered = sourceList.filter(c => ui.comprasFilter === 'Todos' || c.quien === ui.comprasFilter);
@@ -1208,13 +1152,13 @@
           ? `<a href="${esc(c.url.trim())}" target="_blank" rel="noopener noreferrer" class="item-link">${esc(c.nombre)}</a>`
           : `<div class="item-title">${esc(c.nombre)}</div>`;
         return `<div class="item-card ${c.comprado ? 'done' : ''}">
-          <button class="chk-box ${c.comprado ? 'checked' : ''}" onclick="onToggleCompra('${c.id}', ${!c.comprado})">${c.comprado ? '✓' : ''}</button>
+          <button type="button" class="chk-box ${c.comprado ? 'checked' : ''}" onclick="onToggleCompra('${c.id}', ${!c.comprado})" aria-label="Marcar comprado">${c.comprado ? '✓' : ''}</button>
           <div class="item-main">
             ${titleHtml}
             <div class="item-meta"><span class="price-txt">S/ ${(Number(c.precio) || 0).toFixed(2)}</span>${c.comprado ? `<span>· ${c.quien} (Comprado)</span>` : `<span class="who-badge">${c.quien}</span>`}</div>
           </div>
-          <button class="btn-edit" onclick="openCompraForm('${c.id}')">✎</button>
-          <button class="btn-del" onclick="onDeleteCompra('${c.id}')">✕</button>
+          <button type="button" class="btn-edit" onclick="openCompraForm('${c.id}')">Editar</button>
+          <button type="button" class="btn-del" onclick="onDeleteCompra('${c.id}')" aria-label="Eliminar compra">✕</button>
         </div>`;
       }).join('') || `<div class="empty-dashed">${ui.comprasShowHistory ? 'Historial de compras vacío.' : 'Sin compras pendientes.'}</div>`;
       if (!(skipOpenForms && ui.comprasFormOpen)) renderCompraForm();
@@ -1239,17 +1183,17 @@
     function closeCompraForm() { ui.comprasFormOpen = false; ui.editingCompra = null; ui.urlFetchFailed = false; renderCompraForm(); }
     function renderCompraForm() {
       const box = document.getElementById('compras-form-container');
-      if (!ui.comprasFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openCompraForm()"><span>Añadir compra</span><button class="plus-sq">+</button></div>`; return; }
+      if (!ui.comprasFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openCompraForm()"><span>Añadir compra</span><button type="button" class="plus-sq" aria-hidden="true">+</button></div>`; return; }
       const c = ui.editingCompra;
       box.innerHTML = `<div class="inline-form">
-        <div class="form-head"><span>${c.id ? 'Editar compra' : 'Nueva compra por URL'}</span><button class="btn-close-txt" onclick="closeCompraForm()">Cerrar ▲</button></div>
-        <div class="url-row"><input type="text" id="cmp-url" class="text-input sm" placeholder="https://tienda.ejemplo.com/producto..." value="${esc(c.url)}" oninput="ui.editingCompra.url=this.value" /><button class="btn-fetch" onclick="onFetchUrl()">Fetchear</button></div>
+        <div class="form-head"><span>${c.id ? 'Editar compra' : 'Nueva compra por URL'}</span><button type="button" class="btn-close-txt" onclick="closeCompraForm()">Cerrar ▲</button></div>
+        <div class="url-row"><input type="text" id="cmp-url" class="text-input" placeholder="https://tienda.ejemplo.com/producto..." value="${esc(c.url)}" oninput="ui.editingCompra.url=this.value" /><button type="button" class="btn-fetch" onclick="onFetchUrl()">Fetchear</button></div>
         ${ui.urlFetchFailed ? `<div class="warn-box">No logré leer la URL — introduce tú el dato</div>` : ''}
-        <div class="label-sm">Nombre del producto</div><input type="text" id="cmp-nombre" class="text-input sm" placeholder="Ej. Mochila escolar" value="${esc(c.nombre)}" oninput="ui.editingCompra.nombre=this.value" />
-        <div class="label-sm">Precio (S/)</div><input type="number" step="0.01" id="cmp-precio" class="text-input sm" placeholder="S/ 0.00" value="${c.precio}" oninput="ui.editingCompra.precio=this.value" />
+        <div class="label-sm">Nombre del producto</div><input type="text" id="cmp-nombre" class="text-input" placeholder="Ej. Mochila escolar" value="${esc(c.nombre)}" oninput="ui.editingCompra.nombre=this.value" />
+        <div class="label-sm">Precio (S/)</div><input type="number" step="0.01" id="cmp-precio" class="text-input" placeholder="S/ 0.00" value="${c.precio}" oninput="ui.editingCompra.precio=this.value" />
         <div class="label-sm">Quién lo compra:</div>
-        <div class="seg-3">${ASSIGN_PEOPLE.map(p => `<button class="seg-btn ${c.quien === p ? 'active-sel' : ''}" onclick="ui.editingCompra.quien='${p}';renderCompraForm()">${p}</button>`).join('')}</div>
-        <button class="btn-primary" style="margin-top:4px;" onclick="submitCompra()">Guardar en Compras</button>
+        <div class="seg-3">${ASSIGN_PEOPLE.map(p => `<button type="button" class="seg-btn ${c.quien === p ? 'active-sel' : ''}" onclick="ui.editingCompra.quien='${p}';renderCompraForm()">${p}</button>`).join('')}</div>
+        <button type="button" class="btn-primary" style="margin-top:4px;" onclick="submitCompra()">Guardar en Compras</button>
       </div>`;
     }
     async function onFetchUrl() {
@@ -1279,20 +1223,20 @@
       hBtn.textContent = ui.pendShowHistory ? `← Activos (${active.length})` : `Historial (${done.length})`;
       hBtn.classList.toggle('active', ui.pendShowHistory);
 
-      document.getElementById('pend-filter-chips').innerHTML = `<span class="label-muted">Hace</span>` + PEOPLE.map(p =>
-        `<button class="chip ${ui.pendFilter === p ? 'active-green' : ''}" onclick="setPendFilter('${p}')">${p}</button>`).join('');
+      document.getElementById('pend-filter-chips').innerHTML = PEOPLE.map(p =>
+        `<button type="button" class="chip ${ui.pendFilter === p ? 'active-green' : ''}" onclick="setPendFilter('${p}')">${p}</button>`).join('');
 
       const sourceList = ui.pendShowHistory ? done : active;
       const filtered = sourceList.filter(p => ui.pendFilter === 'Todos' || p.quien === ui.pendFilter);
       document.getElementById('pend-list').innerHTML = filtered.map(p => `
         <div class="item-card ${p.hecho ? 'done' : ''}">
-          <button class="chk-box ${p.hecho ? 'checked' : ''}" onclick="onTogglePendiente('${p.id}', ${!p.hecho})">${p.hecho ? '✓' : ''}</button>
+          <button type="button" class="chk-box ${p.hecho ? 'checked' : ''}" onclick="onTogglePendiente('${p.id}', ${!p.hecho})" aria-label="Marcar pendiente">${p.hecho ? '✓' : ''}</button>
           <div class="item-main">
             <div class="item-title">${esc(p.titulo)}</div>
             <div class="item-meta">${p.hecho ? `<span>${p.quien} (Hecho) · ${esc(p.fecha)}</span>` : `<span class="who-badge">${p.quien}</span><span>${esc(p.fecha)}</span>`}</div>
           </div>
-          <button class="btn-edit" onclick="openPendForm('${p.id}')">✎</button>
-          <button class="btn-del" onclick="onDeletePendiente('${p.id}')">✕</button>
+          <button type="button" class="btn-edit" onclick="openPendForm('${p.id}')">Editar</button>
+          <button type="button" class="btn-del" onclick="onDeletePendiente('${p.id}')" aria-label="Eliminar pendiente">✕</button>
         </div>`).join('') || `<div class="empty-dashed">${ui.pendShowHistory ? 'Historial de pendientes vacío.' : 'Sin pendientes activos.'}</div>`;
       if (!(skipOpenForms && ui.pendFormOpen)) renderPendForm();
     }
@@ -1316,20 +1260,20 @@
     function closePendForm() { ui.pendFormOpen = false; ui.editingPend = null; renderPendForm(); }
     function renderPendForm() {
       const box = document.getElementById('pend-form-container');
-      if (!ui.pendFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openPendForm()"><span>Añadir pendiente</span><button class="plus-sq">+</button></div>`; return; }
+      if (!ui.pendFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openPendForm()"><span>Añadir pendiente</span><button type="button" class="plus-sq" aria-hidden="true">+</button></div>`; return; }
       const p = ui.editingPend, hoy = todayDDMMYYYY(0), manana = todayDDMMYYYY(1);
       box.innerHTML = `<div class="inline-form">
-        <div class="form-head"><span>${p.id ? 'Editar pendiente' : 'Nuevo pendiente'}</span><button class="btn-close-txt" onclick="closePendForm()">Cerrar ▲</button></div>
-        <div class="label-sm">Pendiente</div><input type="text" id="pen-titulo" class="text-input sm" placeholder="Ej. Agendar cita con el dentista" value="${esc(p.titulo)}" oninput="ui.editingPend.titulo=this.value" />
+        <div class="form-head"><span>${p.id ? 'Editar pendiente' : 'Nuevo pendiente'}</span><button type="button" class="btn-close-txt" onclick="closePendForm()">Cerrar ▲</button></div>
+        <div class="label-sm">Pendiente</div><input type="text" id="pen-titulo" class="text-input" placeholder="Ej. Agendar cita con el dentista" value="${esc(p.titulo)}" oninput="ui.editingPend.titulo=this.value" />
         <div class="label-sm">Fecha:</div>
         <div style="display:flex;gap:8px;align-items:center;">
-          <button class="seg-btn ${p.fecha === hoy ? 'active-sel' : ''}" style="padding:0 12px;" onclick="ui.editingPend.fecha='${hoy}';renderPendForm()">Hoy</button>
-          <button class="seg-btn ${p.fecha === manana ? 'active-sel' : ''}" style="padding:0 12px;" onclick="ui.editingPend.fecha='${manana}';renderPendForm()">Mañana</button>
-          <input type="date" class="text-input sm" style="flex:1;" value="${toIsoDate(p.fecha)}" onchange="ui.editingPend.fecha=fromIsoDate(this.value);renderPendForm()" />
+          <button type="button" class="seg-btn ${p.fecha === hoy ? 'active-sel' : ''}" style="padding:0 12px;" onclick="ui.editingPend.fecha='${hoy}';renderPendForm()">Hoy</button>
+          <button type="button" class="seg-btn ${p.fecha === manana ? 'active-sel' : ''}" style="padding:0 12px;" onclick="ui.editingPend.fecha='${manana}';renderPendForm()">Mañana</button>
+          <input type="date" class="text-input" style="flex:1;" value="${toIsoDate(p.fecha)}" onchange="ui.editingPend.fecha=fromIsoDate(this.value);renderPendForm()" />
         </div>
         <div class="label-sm">Quién lo hace:</div>
-        <div class="seg-3">${ASSIGN_PEOPLE.map(per => `<button class="seg-btn ${p.quien === per ? 'active-sel' : ''}" onclick="ui.editingPend.quien='${per}';renderPendForm()">${per}</button>`).join('')}</div>
-        <button class="btn-primary" style="margin-top:4px;" onclick="submitPendiente()">Guardar en Pendientes</button>
+        <div class="seg-3">${ASSIGN_PEOPLE.map(per => `<button type="button" class="seg-btn ${p.quien === per ? 'active-sel' : ''}" onclick="ui.editingPend.quien='${per}';renderPendForm()">${per}</button>`).join('')}</div>
+        <button type="button" class="btn-primary" style="margin-top:4px;" onclick="submitPendiente()">Guardar en Pendientes</button>
       </div>`;
     }
     function submitPendiente() {
@@ -1355,13 +1299,13 @@
       const sourceList = ui.gastosShowHistory ? paid : unpaid;
       document.getElementById('gastos-list').innerHTML = sourceList.map(g => `
         <div class="item-card ${g.pagado ? 'done' : ''}">
-          <button class="chk-box ${g.pagado ? 'checked' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">${g.pagado ? '✓' : ''}</button>
+          <button type="button" class="chk-box ${g.pagado ? 'checked' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})" aria-label="Marcar gasto pagado">${g.pagado ? '✓' : ''}</button>
           <div class="item-main">
             <div class="item-title">${esc(g.servicio)}</div>
             <div class="item-meta">${g.pagado ? `<span>S/ ${(Number(g.monto) || 0).toFixed(2)} · Pagado ${esc(g.fecha)} · ${g.quien}</span>` : `<span class="price-txt">S/ ${(Number(g.monto) || 0).toFixed(2)}</span><span>· Fecha: ${esc(g.fecha)} · ${g.quien}</span>`}</div>
           </div>
-          <button class="btn-edit" onclick="openGastoForm('${g.id}')">✎</button>
-          <button class="btn-pag ${g.pagado ? 'paid' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">${g.pagado ? 'React.' : 'Pag.'}</button>
+          <button type="button" class="btn-edit" onclick="openGastoForm('${g.id}')">Editar</button>
+          <button type="button" class="btn-pag ${g.pagado ? 'paid' : ''}" onclick="onToggleGasto('${g.id}', ${!g.pagado})">${g.pagado ? 'React.' : 'Pag.'}</button>
         </div>`).join('') || `<div class="empty-dashed">${ui.gastosShowHistory ? 'Sin pagos registrados en historial.' : 'Todos los gastos del mes están pagados.'}</div>`;
       if (!(skipOpenForms && ui.gastoFormOpen)) renderGastoForm();
     }
@@ -1379,19 +1323,19 @@
     function closeGastoForm() { ui.gastoFormOpen = false; ui.editingGasto = null; renderGastoForm(); }
     function renderGastoForm() {
       const box = document.getElementById('gastos-form-container');
-      if (!ui.gastoFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openGastoForm()"><span>Agregar gasto fijo</span><button class="plus-sq">+</button></div>`; return; }
+      if (!ui.gastoFormOpen) { box.innerHTML = `<div class="dashed-bar" onclick="openGastoForm()"><span>Agregar gasto fijo</span><button type="button" class="plus-sq" aria-hidden="true">+</button></div>`; return; }
       const g = ui.editingGasto;
       box.innerHTML = `<div class="inline-form">
-        <div class="form-head"><span>Editar / Agregar gasto fijo</span><button class="btn-close-txt" onclick="closeGastoForm()">Cerrar ▲</button></div>
-        <div class="label-sm">Servicio</div><input type="text" id="gas-servicio" class="text-input sm" placeholder="Ej. Luz, Gas, Internet" value="${esc(g.servicio)}" oninput="ui.editingGasto.servicio=this.value" />
+        <div class="form-head"><span>Editar / Agregar gasto fijo</span><button type="button" class="btn-close-txt" onclick="closeGastoForm()">Cerrar ▲</button></div>
+        <div class="label-sm">Servicio</div><input type="text" id="gas-servicio" class="text-input" placeholder="Ej. Luz, Gas, Internet" value="${esc(g.servicio)}" oninput="ui.editingGasto.servicio=this.value" />
         <div class="grid-2">
-          <div><div class="label-sm" style="margin-bottom:5px;">Monto exacto (S/)</div><input type="number" step="0.01" id="gas-monto" class="text-input sm" style="color:var(--yellow);font-weight:900;" value="${g.monto}" oninput="ui.editingGasto.monto=this.value" /></div>
-          <div><div class="label-sm" style="margin-bottom:5px;">Fecha de pago</div><input type="date" id="gas-fecha" class="text-input sm" value="${toIsoDate(g.fecha)}" onchange="ui.editingGasto.fecha=fromIsoDate(this.value)" /></div>
+          <div><div class="label-sm" style="margin-bottom:5px;">Monto exacto (S/)</div><input type="number" step="0.01" id="gas-monto" class="text-input" style="color:var(--yellow);font-weight:700;" value="${g.monto}" oninput="ui.editingGasto.monto=this.value" /></div>
+          <div><div class="label-sm" style="margin-bottom:5px;">Fecha de pago</div><input type="date" id="gas-fecha" class="text-input" value="${toIsoDate(g.fecha)}" onchange="ui.editingGasto.fecha=fromIsoDate(this.value)" /></div>
         </div>
         <div class="form-hint">Al marcar pagado o registrar, el día se actualiza automáticamente.</div>
         <div class="label-sm">Quién paga:</div>
-        <div class="seg-3">${ASSIGN_PEOPLE.map(per => `<button class="seg-btn ${g.quien === per ? 'active-sel' : ''}" onclick="ui.editingGasto.quien='${per}';renderGastoForm()">${per}</button>`).join('')}</div>
-        <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:4px;"><button class="btn-cancel" onclick="closeGastoForm()">Cancelar</button><button class="btn-primary" onclick="submitGasto()">Guardar gasto fijo</button></div>
+        <div class="seg-3">${ASSIGN_PEOPLE.map(per => `<button type="button" class="seg-btn ${g.quien === per ? 'active-sel' : ''}" onclick="ui.editingGasto.quien='${per}';renderGastoForm()">${per}</button>`).join('')}</div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:4px;"><button type="button" class="btn-cancel" onclick="closeGastoForm()">Cancelar</button><button type="button" class="btn-primary" onclick="submitGasto()">Guardar gasto fijo</button></div>
       </div>`;
     }
     function submitGasto() {
